@@ -15,7 +15,7 @@ const EVK=Object.keys(EVT),evH=q=>q.h||EVT[q.k].h;
 const CDK={};function ctyD(t){const s=G.st,k=s+t+(G.mv||0)+(PRE[s]?'p':'');if(CDK[k])return CDK[k];const o={},M=sdMap(s)[t]||[];if(PRE[s]&&typeof sdAs=='function'&&PRE[s][sdK[t]]){const D=PRE[s],a=sdAs(s,t),T={};for(let i=0;i<D.n_;i++){const f=D.f[D.c[i]],v=D.d[i]+D.r[i];(o[f]??={})[a[i]-1]=(o[f][a[i]-1]||0)+v;T[f]=(T[f]||0)+v}for(const f in o)for(const d in o[f])o[f][d]/=T[f]||1}else M.forEach((q,i)=>{const n=dInfo(t+'-'+(i+1)).f;(o[n]??={})[q[0]]=.2});return CDK[k]=o}
 const spKey=z=>z.r?'r|'+z.r+'|'+z.id:'s|'+z.s;
 // Party mates on the ballot at a place, most useful first. In a contested primary only someone you back counts.
-function partners(f){const mr=myRace();if(!mr)return[];const y=mr.y,mp=me().p,pr=typ(mr.s)=='p',o=[],seen=new Set;
+function partners(f){const mr=myRace();if(!mr)return[];const y=mr.y,mp=(mine(mr)||me()).p||me().p,pr=typ(mr.s)=='p',o=[],seen=new Set;
  const add=(s,w,z)=>{if(seen.has(s)||s==mr.s)return;const L=Math.abs(G.lean[s]||0);seen.add(s);o.push({s,w,...z,z:(z.end?3:0)+(L<4?1.6:L<10?1.1:L<18?.5:.1)+Math.sqrt(w)*1.3+ORDER.indexOf(typ(s))*.12})};
  const one=(s,w)=>{if(s==mr.s||seen.has(s))return;const r=G.races[raceId(s,y)];if(r&&r.stage!='done'){const l=r.c.filter(c=>!c.out&&c.p==mp&&c.id&&P(c.id)),c=l.find(c=>c.id===r.en||c.id===r.end_||G.prot.some(q=>q.id===c.id))||(l.length==1?l[0]:null);if(c)add(s,w,{r:r.id,id:c.id,p:P(c.id),n:P(c.id).n,end:c.id===r.en||G.prot.some(q=>q.id===c.id)});return}
   const q=G.sh[s];if(q&&q.y==y&&'DR'.includes(mp)&&!(q.f&&q.f[mp]&&q.f[mp].length>1&&q.en!=mp)){const c=q.o[mp];add(s,w,{sh:1,id:c[0],p:typeof c[0]=='number'?P(c[0]):null,n:c[1],end:q.en==mp})}};
