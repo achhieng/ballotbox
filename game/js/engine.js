@@ -14,7 +14,7 @@ const typ=s=>s.split('-')[0],me=()=>G.pols[0],P=id=>G.pols[id],isMe=id=>id===0;
 const PN={D:'Democrat',R:'Republican',L:'Libertarian',G:'Green',I:'Independent'},opp=p=>p=='D'?'R':'D';
 function stOf(seat){const a=seat.split('-');return'hsg'.includes(a[0])&&a.length>1?a[1]:'p vp'.includes(a[0])?null:G.st}
 function seatName(seat){const a=seat.split('-'),t=a[0],s=stOf(seat);
- switch(t){case'cc':return G.city+' City Council, '+(typeof wT=='function'?wT(+a[1]):'Ward '+a[1]);case'my':return'Mayor of '+G.city;case'sh':return SNAME[s]+' House, '+dNum(seat)+dTown(seat);case'ss':return SNAME[s]+(s=='NE'?' Legislature':' Senate')+', '+dNum(seat)+dTown(seat);case'tr':case'sos':case'ag':return SNAME[s]+' '+OFF[t].n.replace('State ','');case'g':return'Governor of '+SNAME[s];case's':return'U.S. Senate, '+SNAME[s];case'h':return'U.S. House, '+(ST[s].h>1?s+'-'+a[2]+dTown(seat):SNAME[s]+' at Large');case'p':return'President of the United States';case'vp':return'Vice President'}}
+ switch(t){case'cc':return G.city+' City Council, '+(typeof wT=='function'?wT(+a[1]):'Ward '+a[1]);case'my':return'Mayor of '+G.city;case'sh':case'ss':return dNum(seat)+dTown(seat);case'tr':case'sos':case'ag':return SNAME[s]+' '+OFF[t].n.replace('State ','');case'g':return'Governor of '+SNAME[s];case's':return'U.S. Senate, '+SNAME[s];case'h':return dNum(seat)+(ST[s].h>1?dTown(seat):'');case'p':return'President of the United States';case'vp':return'Vice President'}}
 const title=p=>{const s=seatOf(p.id);return s?OFF[typ(s)].ti:''};
 function seatOf(id){const p=P(id);return p&&p.o&&G.seats[p.o]===id?p.o:null}
 const has=t=>(me().tr||[]).includes(t),natNR=p=>100*p.fame**3/(p.fame**3+58**3);
@@ -91,7 +91,7 @@ function challenger(s,party,run){const t=typ(s),S=stOf(s),src={p:['s','g','h','v
  const p=newPol(party,t,S||pick(Object.keys(ST)));p.fame*=.55;return p}
 function ensureRace(s,y){const id=raceId(s,y);if(G.races[id])return G.races[id];
  const t=typ(s),run=running(),r={id,s,y,...(G.spec&&G.spec[s]==y?{sp:1}:{}),c:[],stage:'primary',pw:primW(s,y),gw:elecW(y),lean:G.lean[s]||0,log:[],spent:{}};
- const inc=G.seats[s],ip=inc!=null?P(inc):null;const incRuns=ip&&inc!==0&&run[inc]==null&&!termed(ip,s)&&ip.age<79&&rnd()<.9;
+ const inc=G.seats[s],ip=inc!=null?P(inc):null;const incRuns=ip&&inc!==0&&run[inc]==null&&!termed(ip,s)&&ip.age<79&&!quits(ip,s,y);
  G.races[id]=r;if(incRuns)r.c.push({...cand(ip,s),inc:1,org:25});
  for(const pty of'DR'){const strong=(pty=='D'?1:-1)*r.lean;let n=t=='p'?(incRuns&&ip.p==pty?0:RI(4,6)):incRuns&&ip.p==pty?(rnd()<.35?1:0):strong>12?RI(2,3):strong<-15?1:RI(1,3);if(t=='cc'||t=='sh')n=Math.min(n,2);
   if(!n&&!(incRuns&&ip.p==pty))n=1;for(let i=0;i<n;i++){const run2=running();r.c.push(cand(challenger(s,pty,run2),s))}}
@@ -181,18 +181,18 @@ const chName=(l,t)=>t=='cc'?G.city+' City Council':t=='h'?'U.S. House':t=='s'?'U
 function majority(t){const m={D:0,R:0};for(const s of chSeats(t)){const p=P(G.seats[s]);if(p)m[p.p]=(m[p.p]||0)+1}return m}
 const SCOPE=[['Modest',.5,.6],['Standard',1,1],['Sweeping',1.7,1.35]];
 const rsum=(b,i)=>sum((b.rid||[]).map(k=>RIDER[k][i]));
-const bloc_=b=>{if(b.map)return b.loc;let L=clamp(POL[b.pol].loc*SCOPE[b.sc][2]+(b.com||0)+psum(b.pol,b.val,'l'),-100,100);const t=rsum(b,2);L-=Math.sign(L)*Math.min(Math.abs(L),Math.max(0,t));if(t<0)L+=t;return clamp(L+(FUND[b.fund||'general'][2]),-100,100)};
-const bmul=b=>SCOPE[b.sc][1]*(b.rid||[]).reduce((a,k)=>a*RIDER[k][4],1)*Math.max(.05,1+psum(b.pol,b.val,'f')),bcost=b=>{const c=b.map?0:POL[b.pol].cost*SCOPE[b.sc][1]+psum(b.pol,b.val,'c');return(c<0?c*FUND[b.fund||'general'][4]:c)+rsum(b,5)*Math.min(1,Math.abs(c)/1.5)};
+let bloc_=b=>{if(b.map)return b.loc;let L=clamp(POL[b.pol].loc*SCOPE[b.sc][2]+(b.com||0)+psum(b.pol,b.val,'l'),-100,100);const t=rsum(b,2);L-=Math.sign(L)*Math.min(Math.abs(L),Math.max(0,t));if(t<0)L+=t;return clamp(L+(FUND[b.fund||'general'][2]),-100,100)};
+let bmul=b=>SCOPE[b.sc][1]*(b.rid||[]).reduce((a,k)=>a*RIDER[k][4],1)*Math.max(.05,1+psum(b.pol,b.val,'f')),bcost=b=>{const c=b.map?0:POL[b.pol].cost*SCOPE[b.sc][1]+psum(b.pol,b.val,'c');return(c<0?c*FUND[b.fund||'general'][4]:c)+rsum(b,5)*Math.min(1,Math.abs(c)/1.5)};
 const PRE_={cc:'Ord.',sh:'H.B.',ss:'S.B.',h:'H.R.',s:'S.'};
 function mkBill(pol,sc,sp,l){const b={id:G.bid++,pol,sc,sp,l,stage:0,ch:0,w:G.w+RI(2,3),whip:0,st:'committee',log:[],no:RI(12,l=='f'?8900:1900)};G.bills.unshift(b);if(G.bills.length>140){const k=G.bills.map((b,i)=>[b,i]).filter(z=>z[0].done&&z[0].sp!==0&&!z[0].mine).pop();if(k)G.bills.splice(k[1],1)}return b}
 const bnum=b=>b.map?'':(PRE_[order(b)[0]]||'Bill')+' '+b.no;
-const tc_=t=>typeof TC=='function'?TC(t):t,bn=b=>b.ti?b.ti:tc_((b.sc==1?'':SCOPE[b.sc][0]+(/^(Raise|Hire) /.test(POL[b.pol].n)?' plan to ':' '))+POL[b.pol].n),bnA=b=>{const t=bn(b);return/ (Act|Bill|Plan|Bond|Budget|Measure|Amendment|Map|Seats)$|Plan to /i.test(t)?t:t+' Act'};
+const tc_=t=>typeof TC=='function'?TC(t):t;let bn=b=>b.ti?b.ti:tc_((b.sc==1?'':SCOPE[b.sc][0]+(/^(Raise|Hire) /.test(POL[b.pol].n)?' plan to ':' '))+POL[b.pol].n),bnA=b=>{const t=bn(b);return/ (Act|Bill|Plan|Bond|Budget|Measure|Amendment|Map|Seats)$|Plan to /i.test(t)?t:t+' Act'};
 function propose(pol,sc,ex={}){const o=myOff();if(!o)return{e:'You hold no office.'};const cost=[4,7,12][sc]+(ex.rid||[]).length;if(G.pc<cost)return{e:'You need '+cost+' political capital.'};if(G.energy<1)return{e:'Not enough hours left this week.'};if(G.bills.filter(b=>b.sp===0&&!b.done).length>=3)return{e:'You already have three bills moving.'};G.pc-=cost;G.energy--;const b=mkBill(pol,sc,0,myLvl());b.rid=ex.rid||[];b.fund=ex.fund||'general';b.val=ex.val||null;if(ex.ti)b.ti=ex.ti;if(o=='g'||o=='p'||o=='my')b.whip+=6;const t=chambers(b.l);if(t.indexOf(o)>0)b.first=t.indexOf(o);b.order=b.first?[t[1],t[0]]:t;say('You introduce the '+bnA(b)+'.','law');return{m:'Filed. It goes to committee first.'}}
 const order=b=>b.order||chambers(b.l);
 function voteP(p,b){if(b.map){const g=(p.p=='D'?1:-1)*b.tilt;return sig(.55+g*1.5+b.whip*.06+(b.sp===0?p.r*.012:0))}const loc=bloc_(b),sp=P(b.sp),ex=G.pols[G.seats[execSeat(b.l)]];let x=1.25-Math.abs(p.ideo-loc)/42;if(sp){x+=sp.p==p.p?.55:isM(sp.p)||isM(p.p)?-.2:-.55;const a=cauOf(sp),z=cauOf(p);if(a&&z&&sp.p==p.p)x+=a[0]==z[0]?.18:-.06}if(b.sp===0||b.mine)x+=p.r*.012;x+=b.whip*.045+rsum(b,3)*2+FUND[b.fund||'general'][3]*2;for(const k of b.rid||[])if(RIDER[k][6]==p.p)x+=.12;if(b.sp===0&&has('wonk'))x+=.15;if((b.pw||{})[p.id])x+=1.6;x+=needB(b);return sig(x*2)}
 function countVote(b,t,my){const o=[];for(const s of chSeats(t)){const p=P(G.seats[s]);if(!p)continue;let v;if(p.id===0)v=my==null?null:my;else v=rnd()<voteP(p,b)?1:0;o.push([p.id,p.p,v])}return o}
 function expect(b,t){let y=0,n=0;for(const s of chSeats(t)){const p=P(G.seats[s]);if(!p)continue;n++;y+=p.id===0?(b.sp===0?1:.5):voteP(p,b)}return{y:Math.round(y),n,need:need(b,t,n)}}
-const need=(b,t,n)=>t=='s'&&G.fil&&!POL[b.pol].rec?60:Math.floor(n/2)+1;
+let need=(b,t,n)=>t=='s'&&G.fil&&!POL[b.pol].rec?60:Math.floor(n/2)+1;
 function whip(b){if(G.energy<1)return{e:'Not enough hours left this week.'};if(G.pc<2)return{e:'You need 2 political capital.'};G.energy--;G.pc-=2;const l=(G.lead.ldr?1.6:G.lead.wh?1.35:1)*(has('dealmaker')?1.4:1);b.whip+=(3+me().cha*.03)*l;return{m:'You work the phones. A few undecided members soften.'}}
 function persuade(b,id){if(G.energy<.5)return{e:'Not enough hours left this week.'};if(G.pc<1)return{e:'You need 1 political capital.'};G.energy-=.5;G.pc--;const p=P(id),o=clamp(.35+p.r*.008+me().cha*.003+(has('dealmaker')?.18:0)-Math.abs(p.ideo-bloc_(b))*.003,.08,.92);b.ask=b.ask||{};b.ask[id]=1;if(rnd()<o){b.pw=b.pw||{};b.pw[id]=1;p.r=clamp(p.r+3,-100,100);return{m:p.n+' promises you a yes.'}}return{m:p.n+' will not commit.'}}
 function amend(b){if(G.pc<1)return{e:'You need 1 political capital.'};G.pc--;const L=bloc_(b);b.com=(b.com||0)-Math.sign(L)*12;b.whip-=1;return{m:'You move the text toward the center.'}}
@@ -249,7 +249,7 @@ function general(r){r.lead=r.log;const s=shares(r,.35),cs=r.c.map((c,i)=>[c,s[i]
 
  const pr=G.prot.find(x=>r.c.some(c=>c.id==x.id&&!c.out));if(pr){const w=r.win==pr.id;pr.loy=clamp(pr.loy+(w?8:-4),0,100);if(w)G.pc+=8;say('Your protégé '+P(pr.id).n+(w?' wins ':' loses ')+'the race for '+seatName(r.s)+'.','party')}
  settleEnd(r,'general')}
-function shadows(y){G.sh={};for(const s of Object.keys(G.seats))if(['s','g'].includes(typ(s))&&up(s,y)&&!tracked(s)){const i=P(G.seats[s]),run=i&&i.id&&i.age<78&&!termed(i,s)&&rnd()<.88,o={};for(const q of'DR'){if(run&&i.p==q)o[q]=[i.id,i.n,q,0,1];else{const g=rnd()<.6?'m':'f',a=ancOf(stOf(s)),n=mkName(g,a);o[q]=[n,n,q,0,0,g,a]}}G.sh[s]={y,o,inc:run?i.p:0,e:gs(0,2.6),h:[]}}}
+function shadows(y){G.sh={};for(const s of Object.keys(G.seats))if(['s','g'].includes(typ(s))&&up(s,y)&&!tracked(s)){const i=P(G.seats[s]),run=i&&i.id&&i.age<78&&!termed(i,s)&&!quits(i,s,y),o={};for(const q of'DR'){if(run&&i.p==q)o[q]=[i.id,i.n,q,0,1];else{const g=rnd()<.6?'m':'f',a=ancOf(stOf(s)),n=mkName(g,a);o[q]=[n,n,q,0,0,g,a]}}G.sh[s]={y,o,inc:run?i.p:0,e:gs(0,2.6),h:[]}}}
 const shD=(q,s)=>G.lean[s]+G.env*1.05+q.e+(q.inc?(q.inc=='D'?2.4:-2.4):0);
 function quick(s){ // elections nobody is watching closely
  const sh=G.sh[s];if(sh&&sh.y==year()){const d=(typeof shD_=='function'?shD_:shD)(sh,s)+gs(0,sh.z?2:1.5),pty=d>0?'D':'R',D=clamp(50+d,14,86),R_=(P(G.seats[s])||{}).p;for(const q of'DR')if(typeof sh.o[q][0]=='number'&&(!P(sh.o[q][0])))sh.o[q][0]=sh.o[q][1];const o={D:[...sh.o.D],R:[...sh.o.R]};o.D[3]=Math.round(D*100)/100;o.R[3]=Math.round((100-D)*100)/100;G.E.r[s]={st:stOf(s),w:wide(s)?1:0,hold:R_,win:{x:o[pty][0]},c:[o.D,o.R]};G.elect[s]=typeof o[pty][0]=='number'?o[pty][0]:'new:'+pty+':'+o[pty][1]+':'+(o[pty][5]||'m')+':'+(o[pty][6]||'euro');return}
@@ -281,12 +281,12 @@ function setMate(r,id){const c=mine(r)||null;const p=P(id),pty=p.p;r.mate[pty]=i
 /* ---------- weekly tick ---------- */
 function tick(){
  if(G.q.length)return;const RP=autoWeek();runOffices();G.w++;const y=year(),m=me(),D=wdate(G.w),jan=G.w==weekOf(y,1,7);G.energy=5;G.used={};G.stress=clamp(G.stress-(has('tireless')?10:7),0,100);G.pc=clamp(G.pc+(seatOf(0)?.55+ORDER.indexOf(myOff())*.05+(G.lead.ldr?.7:G.lead.chair?.3:0):.15),0,150);
- if(jan){for(const p of Object.values(G.pols))p.age++;swearIn();seatSwap();for(const p of Object.values(G.pols))if(p.id&&p.age>77&&rnd()<.12&&seatOf(p.id)){const s=p.o;say((title(p)+' '+p.n).trim()+' retires.','nation');G.seats[s]=null;p.o=null;if(s=='p'){const v=G.seats.vp;if(v!=null){seat(v,'p');if(v===0)say('You become President of the United States.','you')}else fill('p',p.p)}if(G.seats[s]==null&&s!='p'){vacant(s,y);fill(s,p.p)}}shadows(y);makeRaces(y)}
+ if(jan){for(const p of Object.values(G.pols))p.age++;swearIn();seatSwap();for(const p of Object.values(G.pols))if(p.id&&p.age>77&&rnd()<.12&&seatOf(p.id))leaveSeat(p.o,'age');shadows(y);makeRaces(y)}
  if(G.w==weekOf(y,7,6)){const n=y+1;const l=Object.keys(G.seats).filter(s=>s!='vp'&&up(s,n)&&tracked(s)&&!['cc','my'].includes(typ(s))).sort((a,b)=>ORDER.indexOf(typ(b))-ORDER.indexOf(typ(a)));for(const s of l)ensureRace(s,n)}
  for(const f of G.fx){G.M[f.l][f.k]=clamp(G.M[f.l][f.k]+f.d,2,98);f.n--}G.fx=G.fx.filter(f=>f.n>0);
  condTick();
  const pres=P(G.seats.p);moodTick(pres,y);
- for(const e of[G.seats.p,G.seats['g-'+G.st],G.seats.my]){const p=P(e);if(!p)continue;const l=OFF[typ(p.o)].l,a=sum(Object.values(G.M[l]))/9;p.ap=clamp(p.ap+(a-2-p.ap)*.015+gs(0,.4),10,90)}
+ for(const e of[G.seats.p,G.seats['g-'+G.st],G.seats.my]){const p=P(e);if(!p)continue;const l=OFF[typ(p.o)].l,a=sum(Object.values(G.M[l]))/Object.keys(G.M[l]).length;p.ap=clamp(p.ap+(a-2-p.ap)*.015+gs(0,.4),10,90)}
  for(const s in G.sh){const q=G.sh[s];if(q.z)continue;q.e=clamp(q.e*.995+gs(0,.3),-9,9);if(G.w>=weekOf(y,1,16)&&G.w<=elecW(y)&&(G.w+s.length*3+s.charCodeAt(2))%(G.w>weekOf(y,9,1)?2:4)==0){q.h.push([G.w,Math.round((50+shD_(q,s)+gs(0,1.9))*10)/10]);if(q.h.length>24)q.h.shift()}}
  G.gb.push([G.w,Math.round((50+G.env+gs(0,.8))*10)/10]);G.apl.push([G.w,Math.round(pres.ap),Math.round(m.ap)]);if(G.gb.length>78)G.gb.shift();if(G.apl.length>78)G.apl.shift();
  m.ap=clamp(m.ap+(50-m.ap)*(m.ap>50?.05:.03),5,95);

@@ -33,7 +33,7 @@ function zonesOf(s){const t=typ(s),S=stOf(s),D=PRE[S];if(!D||!['cc','my','sh','s
 const placeV=f=>f[0]=='z'?ZN[f]?ZN[f].V:2e4:(cty(fst(f),f)||[])[4],placeL=f=>f[0]=='z'?ZN[f]?ZN[f].l+drift(G.county)+zAdj(f):0:cbase(f)-50;
 const homeZone=s=>{const w=scope(s);if(!w)return G.county;if(w[G.county]!=null)return G.county;return Object.keys(w).sort((a,b)=>w[b]-w[a])[0]};
 // Hours on the road between two places in the same race
-function travelH(a,b,r){if(!a||!b||a==b)return 0;if(r&&typ(r.s)=='p'){if(!MAPC[a]||!MAPC[b])return 3;const d=Math.hypot(MAPC[a][0]-MAPC[b][0],MAPC[a][1]-MAPC[b][1])*3;return clamp(Math.round(1.5+d/420),2,7)}if(b[0]=='z')return a[0]=='z'?1:1;const p=GEO[fst(b)].c[b],q=a[0]!='z'&&fst(a)&&GEO[fst(a)].c[a];if(!q)return 2;return clamp(Math.round(Math.hypot(p[5]-q[5],p[6]-q[6])*3*1.25/52),1,9)}
+function travelH(a,b,r){if(!a||!b||a==b)return 0;if(r&&typ(r.s)=='p'){if(!MAPC[a]||!MAPC[b])return 3;const d=Math.hypot(MAPC[a][0]-MAPC[b][0],MAPC[a][1]-MAPC[b][1])*3;return clamp(Math.round(1.5+d/420),2,7)}if(b[0]=='z')return a[0]=='z'?1:1;const p=(GEO[fst(b)]||{c:{}}).c[b],q=a[0]!='z'&&fst(a)&&(GEO[fst(a)]||{c:{}}).c[a];if(!q||!p)return 2;return clamp(Math.round(Math.hypot(p[5]-q[5],p[6]-q[6])*3*1.25/52),1,9)}
 const MAPC={};if(typeof MAP!='undefined')for(const k in MAP)MAPC[k]=[MAP[k][1],MAP[k][2]];else for(const s in GEO){const b=GEO[s].b;MAPC[s]=[b[0]+b[2]/2,b[1]+b[3]/2]}
 function moveTo(r,to,h){const t=r.tly||(r.tly=newSt());t.trv=(t.trv||0)+h;const a=G.loc;if(a&&a!=to){(r.trip=r.trip||[]).push([G.w,a,to]);if(r.trip.length>40)r.trip.shift()}G.loc=to}
 /* ---------- the record of one campaign ---------- */
@@ -96,7 +96,7 @@ function leadVote(){const L=G.lr;if(!L)return;const res=[];const N={};if(myOff()
 /* ---------- conditions push and pull on each other ---------- */
 const LINK={econ:[['jobs',.3],['infra',.14],['edu',.12],['afford',.1],['bal',.06]],jobs:[['econ',.52]],crime:[['jobs',.24],['edu',.14],['afford',.1]],edu:[['bal',.14],['afford',.05]],health:[['env',.18],['afford',.14],['jobs',.06]],env:[['econ',-.06]],infra:[['bal',.16]],afford:[['jobs',.12],['econ',.06]],bal:[['econ',.36],['jobs',.12]]};
 const UPL={c:'s',s:'f'};
-const condPull=(l,k)=>[...LINK[k].map(([x,w])=>[MET[x],w*(G.M[l][x]-50)]),...(UPL[l]&&k!='bal'?[[UPL[l]=='s'?SNAME[G.st]:'The country',.38*(G.M[UPL[l]][k]-50)]]:[])];
+let condPull=(l,k)=>[...LINK[k].map(([x,w])=>[MET[x],w*(G.M[l][x]-50)]),...(UPL[l]&&k!='bal'?[[UPL[l]=='s'?SNAME[G.st]:'The country',.38*(G.M[UPL[l]][k]-50)]]:[])];
 function condTick(){for(const l of'fsc')for(const k in MET){const t=50+sum(condPull(l,k).map(p=>p[1]));G.M[l][k]=clamp(G.M[l][k]+(t-G.M[l][k])*.013+gs(0,.3),2,98)}for(const q of[...G.shk||[]]){for(const k in q.fx)G.M[q.l][k]=clamp(G.M[q.l][k]+q.fx[k],2,98);if(--q.n<=0)G.shk=G.shk.filter(z=>z!==q)}
  if(G.w>8&&rnd()<.021*opF('shk')&&(G.shk||[]).length<2){const q=pick(SHK.filter(q=>!(G.shk||[]).some(z=>z.t==q[0])));G.shk.push({t:q[0],d:q[1],l:q[2],n:q[4],n0:q[4],fx:Object.fromEntries(Object.entries(q[3]).map(([k,v])=>[k,v/q[4]])),i:q[5],w:G.w});say(q[1].replace('{S}',SNAME[G.st]).replace('{C}',G.city),q[2]=='f'?'nation':'you')}
  if(G.w%4==0){G.gsh[G.st]=clamp((G.gsh[G.st]||0)+(G.M.s.econ-50)*1.4e-6+(G.M.s.afford-50)*1.1e-6,-.007,.007)}}
@@ -106,12 +106,12 @@ const IMET={econ:['econ','jobs'],tax:['bal','afford'],health:['health'],edu:['ed
 function sal(l='f'){const k=l+G.w+'|'+(G.shk||[]).length;if(sal.k==k&&sal.g===G)return sal.v;const o={};for(const i in ISS){const m=IMET[i],bad=m?sum(m.map(x=>50-(G.M[l][x]*.6+G.M.f[x]*.4)))/m.length:0;o[i]=IBASE[i]*Math.exp(clamp(bad/26,-.9,1.4))*(1+.25*Math.sin(G.w/19+hsh(i)*6))+sum((G.shk||[]).filter(q=>q.i==i).map(q=>1.1*q.n/q.n0))}const T=sum(Object.values(o));for(const i in o)o[i]=o[i]/T*100;sal.k=k;sal.g=G;return sal.v=o}
 const salL=()=>{const r=myRace();return r?OFF[typ(r.s)].l:myLvl()||'f'},topIss=()=>{const s=sal(salL()),p=me().pos||{};return Object.keys(ISS).sort((a,b)=>s[b]*(1+Math.abs(p[b]||0)*.2)-s[a]*(1+Math.abs(p[a]||0)*.2))[0]},salK=i=>clamp(.55+(sal(salL())[i]||8)/15,.6,1.8),econK=()=>clamp(.85+(G.M[salL()].econ-20)/200,.8,1.2);
 const needB=b=>{if(b.map||!POL[b.pol])return 0;let x=0;const p=POL[b.pol];for(const m in p.fx)if(G.M[b.l][m]!=null)x+=clamp((46-G.M[b.l][m])*.014,-.12,.4)*Math.sign(p.fx[m])*Math.min(1,Math.abs(p.fx[m])/3);return clamp(x,-.35,.5)};
-const condEdge=r=>{const t=typ(r.s);return['g','my','p'].includes(t)?clamp((sum(Object.values(G.M[OFF[t].l]))/9-49)*.22,-3,3):0};
+let condEdge=r=>{const t=typ(r.s);return['g','my','p'].includes(t)?clamp((sum(Object.values(G.M[OFF[t].l]))/9-49)*.22,-3,3):0};
 // A small-party nominee pulls more from the side their faction courts: handled by ideology in split(). Majors: a divided caucus costs a point
 function factPull(a,b,r){return 0}
 /* ---------- national mood ---------- */
 function moodTick(pres,y){const M=G.M.f,s=pres&&pres.p=='D'?1:pres&&pres.p=='R'?-1:0,wk=(k,x)=>{G.envd[k]=(G.envd[k]||0)*.98+x;return x};let d=0;d+=wk('eco',s*(M.econ*.6+M.jobs*.4-50)*.003);d+=wk('aff',s*(M.afford-49)*.0024);d+=wk('mid',-s*(y%4==2?.042:.01));d+=wk('pres',s*((pres?pres.ap:44)-43)*.002);d+=wk('shk',s*sum((G.shk||[]).filter(q=>q.l=='f').map(q=>Math.sign(sum(Object.values(q.fx)))*.03)));G.env=clamp(G.env*.98+gs(0,.22)+d,-7,7);if(pres)pres.ap=clamp(pres.ap+((M.econ*.4+M.afford*.35+M.jobs*.25)-47-(pres.ap-44)*.9)*.006,18,82);
- const c=majP('h'),b=majP('s');G.cap_=clamp((G.cap_??22)+(22+(sum(Object.values(M))/9-50)*.7+(c==b?1.5:-2)-(G.cap_??22))*.03+gs(0,.45),6,48);G.rt=clamp((G.rt??30)+(30+(M.econ-50)*.5+(M.afford-50)*.45+((pres?pres.ap:44)-44)*.35-(G.rt??30))*.05+gs(0,.5),8,72)}
+ const c=majP('h'),b=majP('s');G.cap_=clamp((G.cap_??22)+(22+(sum(Object.values(M))/Object.keys(M).length-50)*.7+(c==b?1.5:-2)-(G.cap_??22))*.03+gs(0,.45),6,48);G.rt=clamp((G.rt??30)+(30+(M.econ-50)*.5+(M.afford-50)*.45+((pres?pres.ap:44)-44)*.35-(G.rt??30))*.05+gs(0,.5),8,72)}
 /* ---------- published polls: each firm leans a little, and small samples bounce ---------- */
 const hous_=f=>hsh('house'+f)*3-1.5;
 function apPoll(w,p,u){const n=w<0?1:rnd()<.45?2:1;for(let i=0;i<n;i++){const f=RI(0,POLLR.length-1),m=RI(700,2200),sd=52/Math.sqrt(m)*1.25;G.apv.push([w,f,m,Math.round(clamp(p+hous_(f)+gs(0,sd),8,92)*10)/10,rnd()<(w<0?.3:.42)?Math.round(clamp(u+hous_(f+7)*.8+gs(0,sd*1.5),4,96)*10)/10:null])}if(G.apv.length>520)G.apv.splice(0,G.apv.length-520)}

@@ -1,7 +1,7 @@
 // THE BALLOT BOX: endorsement slates and races for protégés. No DOM access.
 /* ---------- races nobody is watching closely still have names ---------- */
 const inSt=s=>['h','sh','ss','cc'].includes(typ(s))&&(stOf(s)||G.st)==G.st;
-function shadow1(s,y){const i=P(G.seats[s]);if(i&&i.id&&!isM(i.p)&&!'DR'.includes(i.p))return;if(i&&i.id===0)return;const t=typ(s),run=i&&i.id&&'DR'.includes(i.p)&&i.age<78&&!termed(i,s)&&rnd()<.9,o={};
+function shadow1(s,y){const i=P(G.seats[s]);if(i&&i.id&&!isM(i.p)&&!'DR'.includes(i.p))return;if(i&&i.id===0)return;const t=typ(s),run=i&&i.id&&'DR'.includes(i.p)&&i.age<78&&!termed(i,s)&&!quits(i,s,y),o={};
  const mk=q=>{const g=rnd()<.6?'m':'f',a=ancOf(G.st),n=mkName(g,a),l=CAU[q],c=pick([l[0],l[1],l[1],l[2]]);return[n,n,q,0,0,g,a,Math.round(c[3]+gs(0,5))]},f={},np=rules(s).k=='x';
  for(const q of'DR'){const L=(G.lean[s]||0)*(q=='D'?1:-1),l=run&&i.p==q?[[i.id,i.n,q,0,1]]:[mk(q)];if(!np&&G.w<primW(s,y)){let k=l[0][4]?(rnd()<.16?1:0):L>12?RI(1,2):L>-6?RI(0,1):rnd()<.15?1:0;while(k--)l.push(mk(q));if(l.length>1)f[q]=l}o[q]=l[0]}
  G.sh[s]={y,o,inc:run?i.p:0,e:gs(0,t=='h'?1.8:2.4),h:[],z:1,...(Object.keys(f).length?{f}:{})}}

@@ -19,7 +19,10 @@ const sdK={sh:'l',ss:'u'},cfp=(s,n)=>FP2[s]+String(n).padStart(3,'0');
 // name, population, 2020 votes, main town and county of the district behind a seat
 function dInfo(seat){const[t,a,b]=seat.split('-');if(t=='h'){const tn=G&&G.dn&&G.dn[seat]||G&&G.mapx[a]&&G.mapx[a].nm&&G.mapx[a].nm[+b]||(SLD[a]&&SLD[a].h||[])[+b-1]||'';return{n:a+'-'+(ST[a].h>1?b:'AL'),t:tn,pop:popS(a)/ST[a].h}}
  const s=G.st,m=(sdMap(s)[t]||[])[+a-1];if(!m)return{n:a,t:'',pop:0};const X=G.mapx2&&G.mapx2[t],d=SLD[s][sdK[t]][m[0]]||[];return{i:m[0],n:X?String(m[0]+1):d[0],seat:m[1],t:G.dn&&G.dn[t+'#'+m[0]]||(X?X.nm[m[0]]:d[4]),pop:(X?X.p[m[0]]:d[1])*grow(cfp(s,X?X.c[m[0]]:d[5])),D:d[2],R:d[3],f:cfp(s,X?X.c[m[0]]:d[5])}}
-const dTown=s=>{const i=dInfo(s);return i.t?' ('+i.t+')':''},dNum=s=>{const i=dInfo(s);return typ(s)=='h'?i.n:(/^\d/.test(i.n)?'District '+i.n:i.n)+(i.seat?', Seat '+i.seat:'')};
+const dTown=s=>{const i=dInfo(s);return i.t?' ('+i.t+')':''},dShrt=n=>String(n).replace(/^.*District (?=\d+[A-Z]?$)/,''),PB=s=>s?s[0]+'.'+s[1]+'.':'',
+ // Official district names: N.C. District 1, S.D. At-Large District, T.X. House District 1, N.C. Senate District 50
+ dName=(t,s,n)=>PB(s)+(t=='h'?(ST[s].h>1?' District '+n:' At-Large District'):((q,m)=>/^(\d+[A-Z]?|[A-Z])$/.test(m)?' '+q+' District '+m:' '+q+', '+m)(t=='sh'?'House':s=='NE'?'Legislative':'Senate',dShrt(n))),
+ dNum=s=>{const i=dInfo(s),t=typ(s);return t=='h'?dName('h',stOf(s),s.split('-')[2]):dName(t,G.st,i.n)+(i.seat?', Seat '+i.seat:'')};
 function sdLean(t,i){const s=G.st,X=G.mapx2&&G.mapx2[t],d=SLD[s][sdK[t]][i]||[],f=cfp(s,X?X.c[i]:d[5]),v=d[2]+d[3];return(X?X.l[i]:v?100*d[2]/v-NAT20:0)+(cty(s,f)?drift(f):0)}
 /* ---------- population and registration ---------- */
 const yrs=()=>2023+G.w/52.18-2019.5;
