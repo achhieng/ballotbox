@@ -19,7 +19,7 @@ const sdK={sh:'l',ss:'u'},cfp=(s,n)=>FP2[s]+String(n).padStart(3,'0');
 // name, population, 2020 votes, main town and county of the district behind a seat
 function dInfo(seat){const[t,a,b]=seat.split('-');if(t=='h'){const tn=G&&G.dn&&G.dn[seat]||G&&G.mapx[a]&&G.mapx[a].nm&&G.mapx[a].nm[+b]||(SLD[a]&&SLD[a].h||[])[+b-1]||'';return{n:a+'-'+(ST[a].h>1?b:'AL'),t:tn,pop:popS(a)/ST[a].h}}
  const s=G.st,m=(sdMap(s)[t]||[])[+a-1];if(!m)return{n:a,t:'',pop:0};const X=G.mapx2&&G.mapx2[t],d=SLD[s][sdK[t]][m[0]]||[];return{i:m[0],n:X?String(m[0]+1):d[0],seat:m[1],t:G.dn&&G.dn[t+'#'+m[0]]||(X?X.nm[m[0]]:d[4]),pop:(X?X.p[m[0]]:d[1])*grow(cfp(s,X?X.c[m[0]]:d[5])),D:d[2],R:d[3],f:cfp(s,X?X.c[m[0]]:d[5])}}
-const dTown=s=>{const i=dInfo(s);return i.t?' ('+i.t+')':''},dShrt=n=>String(n).replace(/^.*District (?=\d+[A-Z]?$)/,''),PB=s=>s?s[0]+'.'+s[1]+'.':'',
+let dTown=s=>{const i=dInfo(s);return i.t?' ('+i.t+')':''},dShrt=n=>String(n).replace(/^.*District (?=\d+[A-Z]?$)/,''),PB=s=>s?s[0]+'.'+s[1]+'.':'',
  // Official district names: N.C. District 1, S.D. At-Large District, T.X. House District 1, N.C. Senate District 50
  dName=(t,s,n)=>PB(s)+(t=='h'?(ST[s].h>1?' District '+n:' At-Large District'):((q,m)=>/^(\d+[A-Z]?|[A-Z])$/.test(m)?' '+q+' District '+m:' '+q+', '+m)(t=='sh'?'House':s=='NE'?'Legislative':'Senate',dShrt(n))),
  dNum=s=>{const i=dInfo(s),t=typ(s);return t=='h'?dName('h',stOf(s),s.split('-')[2]):dName(t,G.st,i.n)+(i.seat?', Seat '+i.seat:'')};
@@ -95,7 +95,7 @@ function endWeek(R_){const r=R_.r&&G.races[R_.r],c=r&&mine(r),m=me();if(c&&!c.ou
 const lvN=l=>l=='c'?G.city:l=='s'?SNAME[G.st]:'United States',lvPop=l=>l=='c'?popC(G.county)*.55:l=='s'?popS(G.st):335e6*Math.exp(.005*(yrs()-3.5));
 function budInit(){G.bud={};for(const l of'csf'){const B=BD[l],p=lvPop(l),k=()=>R(.94,1.06),ex=B.exp.map(q=>q[1]*p*k()),rv=B.rev.map(q=>q[6]*p*k());let debt={c:1500,s:3600,f:92000}[l]*p;if(l=='s'||l=='c'){const f=sum(rv)*R(.985,1.02)/sum(ex);ex.forEach((v,i)=>ex[i]=v*f)}G.bud[l]={y:2022,rt:B.rev.map(q=>q[1]),rv,ex,debt,law:0,h:[[2022,sum(rv),sum(ex)]]}}}
 function revAt(l,i,rate){const q=BD[l].rev[i],b=G.bud[l],g=1.03+(G.M[l].econ-50)*.0006;const base=q[1]?b.rv[i]/(b.rt[i]||q[1])*q[1]:0;if(!q[2])return b.rv[i]*1.025;if(q[1]==0){return(q[8]||0)*lvPop(l)*rate}if(!b.rt[i])return q[6]*lvPop(l)*rate/q[1]*g;const x=rate/b.rt[i];return b.rv[i]*g*(x>1?1+(x-1)*.93:x)}
-const needAt=(l,i)=>G.bud[l].ex[i]*(BD[l].exp[i][3]?1.042:1.027);
+let needAt=(l,i)=>G.bud[l].ex[i]*(BD[l].exp[i][3]?1.042:1.027);
 function budDraft(l,mode){const b=G.bud[l],B=BD[l],d={l,rt:b.rt.slice(),ex:B.exp.map((q,i)=>needAt(l,i))};if(mode=='last')d.ex=b.ex.slice();if(mode=='bal'){const s=budSum(l,d),fr=sum(d.ex.filter((v,i)=>!B.exp[i][3])),k=clamp((s.rev-(s.exp-fr))/fr,.7,1.15);d.ex=d.ex.map((v,i)=>B.exp[i][3]?v:v*k)}return d}
 function budSum(l,d){const b=G.bud[l],B=BD[l],rv=B.rev.map((_,i)=>revAt(l,i,d.rt[i])),law=b.law||0,ex=d.ex.map((v,i)=>B.exp[i][3]?needAt(l,i):v),rev=sum(rv),exp=sum(ex)+law,man=sum(ex.filter((v,i)=>B.exp[i][3])),bal=rev-exp,fx={};
  let loc=0;B.exp.forEach((q,i)=>{if(q[3])return;const x=clamp(ex[i]/needAt(l,i)-1,-.6,.8),m=q[2],k=q[1]/sum(B.exp.map(z=>z[1]));if(m)fx[m]=(fx[m]||0)+x*100*(.05+k*.55);loc+=(['crime','econ','jobs'].includes(m)?1:-1)*x*100*k*9});B.rev.forEach((q,i)=>{if(!q[2])return;const base=b.rt[i]||q[3],x=q[1]==0?d.rt[i]*3:clamp(d.rt[i]/(b.rt[i]||q[1])-1,-.9,1.5);if(q[7])fx[q[7]]=(fx[q[7]]||0)-x*100*.045;loc-=x*100*.55*(q[6]||400)/sum(B.rev.map(z=>z[6]))*3});
