@@ -1,0 +1,65 @@
+# The Ballot Box
+
+**Version 1.0.** A career in American politics, one week at a time. Start on a city council, or anywhere else, and work toward the White House.
+
+- Real states, counties, precincts, districts and election rules, starting in 2023, with fictional politicians
+- Precinct-level election nights, primaries, conventions, debates, ads, endorsements and TV coverage
+- A campaign you can run by hand, share with your team, or leave on Autopilot
+- Sign studio, ad studio, redistricting desk, legislation and budgets
+
+## Play
+
+**Windows and Mac:** download the installer from [Releases](../../releases).
+
+The installers are not signed, so your computer will warn you the first time.
+
+- Windows: choose **More info**, then **Run anyway**.
+- Mac: open the app once, then go to System Settings, Privacy & Security, and choose **Open Anyway**.
+
+**In a browser:** the `game` folder is the whole game. Serve it with any web server, for example:
+
+    npx serve game
+
+Opening `index.html` straight from the disk does not work, because browsers block the map files.
+
+## Build it yourself
+
+    npm install
+    npm start        # play in a desktop window
+    npm run win      # Windows installer in dist/, run on Windows
+    npm run mac      # Mac disk image in dist/, run on a Mac
+
+Or open the **Actions** tab, choose **Build installers** and press **Run workflow**. It builds both on GitHub. To make a new release, change the version in `package.json` and push a tag such as `v1.0.1`.
+
+To remove the security warnings, buy a Windows code-signing certificate and an Apple Developer membership, then add the credentials that electron-builder asks for.
+
+## How the code is laid out
+
+The game is plain JavaScript with no build step. `game/index.html` loads the scripts in order, and later files extend earlier ones.
+
+| Files in `game/js` | What they do |
+| --- | --- |
+| `data`, `content`, `policy` | Offices, bills, budgets, stories, debate questions |
+| `real`, `geo`, `sld`, `units`, `districts`, `map`, `wardlean` | Real-world places, results and borders |
+| `engine`, `world`, `plus`, `core2` | The simulation: voters, opponents, counting, filing, delegates, conventions |
+| `rules` | Voter loyalty and approval, small parties and where they run, options, who runs again |
+| `team` | The campaign team, Autopilot and ad templates |
+| `vote`, `field`, `stops`, `debate`, `ads`, `local`, `draw` | State election rules, endorsements, itineraries, debates, ads, wards, district drawing |
+| `camp`, `trail`, `panel`, `pips` | The campaign screen and map |
+| `signs`, `signlab` | Campaign signs and the sign editor |
+| `studio`, `adlook` | The ad studio and its template gallery |
+| `night`, `nights`, `prim`, `tv` | Ballots, election nights, primaries, TV coverage |
+| `opts` | Options, party logos, the start screen and the version number |
+| `make`, `hub`, `civic`, `gov2`, `slate`, `wiki`, `dist`, `stage`, `cmap`, `gfx`, `audio`, `portraits`, `ui`, `app` | The other screens, maps, charts and sound |
+
+`game/pre` holds precincts and `game/st` holds county and local borders, one file per state.
+
+## Credits and data
+
+- **Precinct maps:** based on *Better Election Maps* by Juanma, a mod for The Political Process. That mod has no license, so check with its author before you reuse or sell those shapes.
+- **County, congressional and state legislative borders:** US Census Bureau (public domain), partly through us-atlas.
+- **County results:** certified presidential results, compiled by Tony McGovern and contributors. House lean: FiveThirtyEight, 2022.
+- **Towns, suburbs and neighborhoods:** [GeoNames](https://www.geonames.org), CC BY 4.0. Rivers and lakes: Natural Earth (public domain).
+- **Fonts:** Fontsource. SIL Open Font License 1.1, except Roboto Slab and Permanent Marker (Apache 2.0). See `game/fonts/LICENSES.txt`.
+
+Every politician, poll and budget figure is fictional. Party emblems and sign designs were drawn for this game and are not the marks of any real party or campaign.
