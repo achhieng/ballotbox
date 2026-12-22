@@ -50,7 +50,7 @@ const prF=(E,R,j,D,i)=>E.k=='primary'&&!R.j?priF(R,R.c[j][2],100*D.d[i]/(D.d[i]+
 const ntv=E=>E.k=='primary'?.17:E.y%4==0?1.02:E.y%2==0?.74:.46;
 // Votes counted so far inside each district of one layer
 function layRes(E,k,s,L,as){const D=PRE[s],A_=preAll(E,k,s),o=NT.o,id=[k,L,G.mv||0].join();if(layRes.k==id&&layRes.o===o)return layRes.v;layRes.o=o;const R=E.r[k.split('|')[0]],pr=E.k=='primary'&&!R.j,fr=D.f.map(f=>o&&o.cty&&o.cty[f]?o.cty[f].f:0),z={},w=ntv(E);for(let i=0;i<D.n_;i++){const d=as[i];if(!d||D.wa&&D.wa[i])continue;const q=z[d]??={v:new Float64Array(A_.m),a:0,t:0};q.t+=D.t[i];if(A_.th[i]>fr[D.c[i]])continue;q.a+=D.t[i];const ds=D.d[i]/(D.d[i]+D.r[i]||1);for(let j=0;j<A_.m;j++){const p=R.c[j][2];q.v[j]+=A_.v[i*A_.m+j]*D.t[i]*w/100*(pr?priF(R,p,ds*100):1)}}layRes.k=id;return layRes.v=z}
-const layAs=(s,L)=>L=='h'?asgn(s):sdAs(s,L),layN=(s,L,d)=>L=='h'?[dName('h',s,d),s==G.st?dTown('h-'+s+'-'+d).replace(/[()]/g,''):((SLD[s]||{}).h||[])[d-1]||'']:s==G.st&&G.mapx2[L]?[dName(L,s,d),G.mapx2[L].nm[d-1]]:(z=>[dName(L,s,z[0]),z[4]||''])((SLD[s][sdK[L]]||[])[d-1]||[String(d)]);
+const layAs=(s,L)=>L=='h'?asgn(s):sdAs(s,L),layN=(s,L,d)=>{const r=L=='h'?[dName('h',s,d),s==G.st?dTown('h-'+s+'-'+d).replace(/[()]/g,''):((SLD[s]||{}).h||[])[d-1]||'']:s==G.st&&G.mapx2[L]?[dName(L,s,d),G.mapx2[L].nm[d-1]]:(z=>[dName(L,s,z[0]),z[4]||''])((SLD[s][sdK[L]]||[])[d-1]||[String(d)]);return SET.loc===0?[r[0],'']:r};
 const LAYN={cty:'Counties',pre:'Precincts',h:'U.S. House',ss:'State Senate',sh:'State House'};
 const statew=k=>{const t=typ(k.split('|')[0]);return['s','g','tr','sos','ag','p'].includes(t)};
 const nLays=s=>['cty','pre','h','ss','sh'].filter(L=>L=='cty'||L=='pre'||L=='h'&&ST[s]&&ST[s].h>1||L!='h'&&(SLD[s]||{})[sdK[L]]);
