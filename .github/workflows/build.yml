@@ -12,7 +12,7 @@ jobs:
       matrix:
         include:
           - {os: windows-latest, cmd: win}
-          - {os: macos-latest, cmd: mac}
+          - {os: macos-15-intel, cmd: mac}  # builds for both Intel and Apple silicon
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -32,6 +32,7 @@ jobs:
         with: {name: "installer-${{ matrix.cmd }}", path: "dist/*.${{ matrix.cmd == 'win' && 'exe' || 'dmg' }}"}
   release:
     needs: build
+    if: ${{ !cancelled() }}  # release what was built, even if one system failed
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
