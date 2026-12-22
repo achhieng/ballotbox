@@ -2,14 +2,16 @@
 
 ## [▶ Play now in your browser](https://achhieng.github.io/ballotbox/)
 
-**Version 1.1.** A career in American politics, one week at a time. Start on a city council, or anywhere else, and work toward the White House.
+**Version 1.2.** A career in American politics, one week at a time. Start on a city council, or anywhere else, and work toward the White House.
 
 - Real states, counties, precincts, districts and election rules, starting in 2023, with fictional politicians
 - 2024 and 2026 end the way they really did, then every county keeps moving with policy, government and the mood of the country
 - Compare any two elections on the map, down to the precinct
 - Precinct-level election nights, primaries, conventions, debates, ads, endorsements and TV coverage
 - A campaign you can run by hand, share with your team, or leave on Autopilot
-- Sign studio, ad studio, redistricting desk, legislation and budgets
+- 266 policies for city, state and federal government, with vetoes, overrides and court rulings
+- Redraw the U.S. House, State House, State Senate or city council whenever your party has the votes
+- Sign studio, ad studio and yearly budgets
 
 ## Play
 
@@ -30,7 +32,7 @@ The installers are not signed, so your computer will warn you the first time.
     npm run win      # Windows installer in dist/, run on Windows
     npm run mac      # Mac disk image in dist/, run on a Mac
 
-Or open the **Actions** tab, choose **Build installers** and press **Run workflow**. It builds both on GitHub. To make a new release, change the version in `package.json` and push a tag such as `v1.1.1`.
+Or open the **Actions** tab, choose **Build installers** and press **Run workflow**. It builds both on GitHub. To make a new release, change the version in `package.json` and push a tag such as `v1.2.1`.
 
 To remove the security warnings, buy a Windows code-signing certificate and an Apple Developer membership, then add the credentials that electron-builder asks for.
 
@@ -43,15 +45,18 @@ The game is plain JavaScript with no build step. `game/index.html` loads the scr
 | `data`, `content`, `policy` | Offices, bills, budgets, stories, debate questions |
 | `real`, `geo`, `sld`, `units`, `districts`, `map`, `wardlean` | Real-world places, results and borders |
 | `hist` | Real results for 2024 to 2026 |
-| `history` | Follows the real elections, then moves every county each year. Also top-two ticks and the census rule for new maps |
+| `history` | Follows the real elections, then moves every county each year. Also top-two ticks and the optional census rule for new maps |
 | `engine`, `world`, `plus`, `core2` | The simulation: voters, opponents, counting, filing, delegates, conventions |
 | `rules` | Voter loyalty and approval, small parties and where they run, options, who runs again |
+| `laws`, `people` | Policies, laws in force, vetoes and overrides, courts, signature rules, who controls new maps. Retirements, resignations and protégé requests |
 | `team`, `support` | The campaign team, Autopilot, ad templates, and who leads where |
 | `vote`, `field`, `stops`, `debate`, `ads`, `local`, `draw` | State election rules, endorsements, itineraries, debates, ads, wards, district drawing |
 | `camp`, `trail`, `panel`, `pips` | The campaign screen and map |
 | `signs`, `signlab` | Campaign signs and the sign editor |
 | `studio`, `adlook` | The ad studio and its template gallery |
 | `night`, `nights`, `prim`, `tv` | Ballots, election nights, primaries, TV coverage |
+| `bills`, `desk`, `race` | Bill and court pop-ups, the policy catalog, news pop-ups, race and poll pages |
+| `nightmap` | Web results menu, district zoom and locator map. Loads last and starts the game |
 | `moves` | Compare Elections, Voter Shifts and the Shift Editor |
 | `opts` | Options, party logos, the start screen and the version number |
 | `make`, `hub`, `civic`, `gov2`, `slate`, `wiki`, `dist`, `stage`, `cmap`, `gfx`, `audio`, `portraits`, `ui`, `app` | The other screens, maps, charts and sound |
@@ -67,5 +72,6 @@ The game is plain JavaScript with no build step. `game/index.html` loads the scr
 - **House lean:** FiveThirtyEight, 2022.
 - **Towns, suburbs and neighborhoods:** [GeoNames](https://www.geonames.org), CC BY 4.0. Rivers and lakes: Natural Earth (public domain).
 - **Fonts:** Fontsource. SIL Open Font License 1.1, except Roboto Slab and Permanent Marker (Apache 2.0). See `game/fonts/LICENSES.txt`.
+- **State laws in January 2023, veto rules and term limits:** compiled from public summaries, including the National Conference of State Legislatures and Ballotpedia. Simplified.
 
-Every politician, poll and budget figure is fictional. Party emblems and sign designs were drawn for this game and are not the marks of any real party or campaign.
+Every politician, justice, poll and budget figure is fictional. Party emblems and sign designs were drawn for this game and are not the marks of any real party or campaign.

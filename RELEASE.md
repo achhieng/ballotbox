@@ -1,18 +1,24 @@
-Real elections, moving voters, and maps you can compare.
+More laws, bigger fights over them, and new maps at any time.
 
-**New in 1.1**
+**New in 1.2**
 
-- **Follows real life.** The 2024 presidential election and the 2026 midterms end the way they did, state by state and district by district, except in races you run in. You can turn this off
-- **Voters move every year.** Each January every county shifts with new laws, governors, the president and the mood of the country. See why under Nation, Voter Shifts
-- **Compare Elections.** Slide between any two elections, from the whole country down to one precinct
-- **Shift Editor.** An advanced option to move any state, kind of place, county or precinct, once or every year
-- **Campaign map.** Shows who leads where and where your support is growing, in primaries and in November, with a color for each candidate
-- **TV election night.** Full State House, State Senate and council ward maps for your state and city
-- Top-two primaries tick both candidates who advance. Most cities now hold separate Democratic and Republican primaries for mayor
-- New district maps wait for the census: 2031, 2041 and so on
-- Fixed: in some years, including 2025, winners took office a year late
+- **Redistrict at any time, from any job.** If your party holds two of the governor, the State House and the State Senate, you can pass a U.S. House or legislative map, even as a city official or private citizen
+- **266 policies.** Sorted by city, state and federal, under Government, Policies. Laws in force keep moving conditions, growth and approval
+- **Bill pop-ups.** See every vote, veto, override and court ruling, with the justices and how each one voted
+- **Veto overrides** follow each state's own rule
+- **Ballot access laws.** Set how many signatures small parties need. You and the computer's candidates both have to collect them
+- **The Year in Lawmaking.** What you passed each year, and what it did for your approval
+- **News pop-ups** when someone retires, falls ill or resigns, with the open seat and who may run
+- **Swing-seat members** cross the aisle for moderate bills, and for people they trust
+- **Protégés ask to move up,** several at once when seats open
+- **Web results** sorted by Local, State and Federal, with a separate Map View. Zoom in on any district with a locator map, and select its neighbors
+- **Race and poll pages.** A cleaner race page, and a full page with every poll when you select a chart
+- **Campaign map cards** show photo, party, caucus and role
+- **City elections** for mayor and council now share one ballot every four years. Special elections fill the rest of a term
+- **District names** now read N.C. District 1, S.D. At-Large District and T.X. House District 1
+- Fixed: the chief of staff and Campaign in Numbers pop-ups
 
-Careers saved in 1.0 keep working.
+Careers saved in 1.0 and 1.1 keep working. They switch to redistricting at any time, which you can change under Menu, Options.
 
 **Installing**
 

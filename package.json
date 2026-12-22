@@ -1,7 +1,7 @@
 {
  "name": "the-ballot-box",
  "productName": "The Ballot Box",
- "version": "1.1.0",
+ "version": "1.2.0",
  "description": "A career in American politics, one week at a time.",
  "author": "The Ballot Box",
  "main": "main.js",
