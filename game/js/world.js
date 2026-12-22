@@ -9,7 +9,7 @@ const cname=f=>{if(f&&f[0]=='z')return zoneN(f);const c=cty(fst(f),f);return c?c
 const hsh=t=>{let h=2166136261;for(let i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),16777619);h^=h>>>15;h=Math.imul(h,2246822507);h^=h>>>13;return(h>>>0)/4294967296},hg=t=>(hsh(t)+hsh(t+'a')+hsh(t+'b')-1.5)*1.9;
 /* ---------- precinct files ---------- */
 const PRE={},SHP={};// loaded by the page: precinct geometry and state outlines
-const preT=(D,s)=>{const n=D.n_,d=new Float32Array(n),r=new Float32Array(n);const dr=D.f.map(f=>GEO[s].c[f]?drift(f)/100:0);for(let i=0;i<n;i++){const t=D.d[i]+D.r[i],v=t?clamp(D.d[i]/t+dr[D.c[i]],.01,.99):.5;d[i]=t*v;r[i]=t-t*v}return{d,r}};
+let preT=(D,s)=>{const n=D.n_,d=new Float32Array(n),r=new Float32Array(n);const dr=D.f.map(f=>GEO[s].c[f]?drift(f)/100:0);for(let i=0;i<n;i++){const t=D.d[i]+D.r[i],v=t?clamp(D.d[i]/t+dr[D.c[i]],.01,.99):.5;d[i]=t*v;r[i]=t-t*v}return{d,r}};
 /* ---------- trends ---------- */
 function drift(f){const s=fst(f),c=cty(s,f);return G?G.dr[dcl(c[13])]+(G.sdr[s]||0):0}
 const cbase=f=>{const c=cty(fst(f),f);return 100*c[2]/(c[2]+c[3])+drift(f)}; // D share of the two-party vote, trend included
