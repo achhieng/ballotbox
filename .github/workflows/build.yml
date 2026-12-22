@@ -1,0 +1,44 @@
+name: Build installers
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: windows-latest, cmd: win}
+          - {os: macos-latest, cmd: mac}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm install
+      - run: npm run ${{ matrix.cmd }}
+        env: {CSC_IDENTITY_AUTO_DISCOVERY: "false"}
+      - name: Start the finished app and check that the game loads
+        shell: bash
+        run: |
+          if [ "${{ matrix.cmd }}" = win ]; then APP="dist/win-unpacked/The Ballot Box.exe"; else APP="dist/mac-universal/The Ballot Box.app/Contents/MacOS/The Ballot Box"; fi
+          "$APP" --selftest=selftest.txt || true
+          cat selftest.txt
+          grep -q "SELFTEST OK" selftest.txt
+      - uses: actions/upload-artifact@v4
+        with: {name: "installer-${{ matrix.cmd }}", path: "dist/*.${{ matrix.cmd == 'win' && 'exe' || 'dmg' }}"}
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: out, merge-multiple: true}
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          V="v$(node -p "require('./package.json').version")"
+          gh release view "$V" >/dev/null 2>&1 || gh release create "$V" --target "$GITHUB_SHA" --title "The Ballot Box ${V#v}" --notes-file RELEASE.md
+          gh release upload "$V" out/* --clobber
