@@ -1,14 +1,18 @@
-The first full release.
+Real elections, moving voters, and maps you can compare.
 
-**New in 1.0**
+**New in 1.1**
 
-- Autopilot: hand the whole campaign to your team, share the work, or run it all yourself
-- Sign editor with shapes, text, layers, snapping, alignment and new templates. Past signs carry over to your next race
-- Options: random event frequency, election nights, small parties, who runs again, your own party logos
-- Voters with party loyalty, approval that matters, and slow shifts between elections
-- Small parties stay in the states where they make sense, with realistic primary turnout
-- 20 ad templates
-- County, precinct and district borders rebuilt from Census shapes in every state
+- **Follows real life.** The 2024 presidential election and the 2026 midterms end the way they did, state by state and district by district, except in races you run in. You can turn this off
+- **Voters move every year.** Each January every county shifts with new laws, governors, the president and the mood of the country. See why under Nation, Voter Shifts
+- **Compare Elections.** Slide between any two elections, from the whole country down to one precinct
+- **Shift Editor.** An advanced option to move any state, kind of place, county or precinct, once or every year
+- **Campaign map.** Shows who leads where and where your support is growing, in primaries and in November, with a color for each candidate
+- **TV election night.** Full State House, State Senate and council ward maps for your state and city
+- Top-two primaries tick both candidates who advance. Most cities now hold separate Democratic and Republican primaries for mayor
+- New district maps wait for the census: 2031, 2041 and so on
+- Fixed: in some years, including 2025, winners took office a year late
+
+Careers saved in 1.0 keep working.
 
 **Installing**
 
