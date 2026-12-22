@@ -16,7 +16,7 @@ traits=(o=>function(p){const t=o({...p,look:null}),f=p.g=='f',L=p.look||{};let z
  const yo=(p.age||45)<40,dk=t.skin==4||t.skin==5||t.skin==9||t.skin==8,st=p.st||'';t.shape=W([24,16,17,f?14:8,12,9,11,10]);t.wt=W([20,42,20,12,6]);t.bth=f?W([5,4,1,0]):W([1,4,4,2]);t.eys=p.anc=='asian'?W([2,1,6,1,2]):W([8,5,2,3,2]);if(t.nose<4&&n(6)==0)t.nose=4+n(2);
  const hs=f?W(dk?[8,8,4,10,3,5,4,4,8,6,5,3,12,3,6,11,4,2]:[13,12,4,5,8,10,8,9,12,2,6,4,1,7,5,0,4,0]):W(dk?[2,3,1,20,2,14,6,12,4,8,1,1,7,0,1,8,6,1]:[15,13,10,5,7,14,10,9,5,0,2,1,0,5,8,1,0,6]);if(n(5)<2)t.style=hs;
  t.fit=f?W([44,3,0,3,8,2,1,0,3,3,1,2,1,5,0,1,12,7,7,0,1]):W([58,12,5,4,3,4,2,2,4,1,1,1,1,1,2,2,0,0,0,1,1]);t.top=n(TOPC.length);t.pant=t.fit==0?W([3,3,2,1]):n(PANTC.length);
- const cow='TX MT WY OK NM AZ NV ID ND SD NE KS CO UT'.includes(st)&&st;t.hat=!f&&cow&&n(14)==0?1:f&&(p.anc=='mena'||p.anc=='south')&&n(9)==0?7:!f&&p.anc=='south'&&n(9)==0?8:n(60)==0?[3,2,4,5][n(4)]:0;t.hatc=n(HATC.length);
+ const cow='TX MT WY OK NM AZ NV ID ND SD NE KS CO UT'.includes(st)&&st;t.hat=!f&&cow&&n(14)==0?1:f&&(p.anc=='mena'||p.anc=='south')&&n(9)==0?7:!f&&p.anc=='south'&&n(9)==0?8:n(60)==0?[3,2,4,5][n(4)]:0;t.hatc=n(HATC.length);if(t.hat>1&&t.hat<6&&!/^(cc|my|sh)/.test(p.o||''))t.hat=0;
  if(!f){if(t.beard&&n(3)==0)t.beard=5+n(6);if(t.beard==10&&(p.age||45)<50)t.beard=2}else t.beard=0;if(t.glass)t.glass=1+W(f?[4,3,4,5,1,2,3]:[5,4,3,0,2,3,2]);
  t.ear=f?W([6,7,4,5,3]):0;t.neck=f?W([13,4,4,3,1]):0;t.lips=f?W([5,4,3,2,2,3]):0;t.eym=f?W([5,6,1,2]):0;t.blush=f?n(3)>0?1:0:0;if(t.mark==0&&n(12)==0)t.mark=3+n(3);if(n(7)==0)t.smile=4+n(3);
  if(L.style!=null||L.hat!=null)t.sty0=1;return{...t,...L}})(traits);
