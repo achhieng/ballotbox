@@ -1,24 +1,49 @@
-More laws, bigger fights over them, and new maps at any time.
+The game has been updated to Version 1.3.
 
-**New in 1.2**
+This update focuses primarily on the people, money and moments of politics, adding deep character and family options, a working state economy, conventions, speeches and Ballot Box News, and adding more: clearer results, ranked-choice counts and district maps with full reports.
 
-- **Redistrict at any time, from any job.** If your party holds two of the governor, the State House and the State Senate, you can pass a U.S. House or legislative map, even as a city official or private citizen
-- **266 policies.** Sorted by city, state and federal, under Government, Policies. Laws in force keep moving conditions, growth and approval
-- **Bill pop-ups.** See every vote, veto, override and court ruling, with the justices and how each one voted
-- **Veto overrides** follow each state's own rule
-- **Ballot access laws.** Set how many signatures small parties need. You and the computer's candidates both have to collect them
-- **The Year in Lawmaking.** What you passed each year, and what it did for your approval
-- **News pop-ups** when someone retires, falls ill or resigns, with the open seat and who may run
-- **Swing-seat members** cross the aisle for moderate bills, and for people they trust
-- **Protégés ask to move up,** several at once when seats open
-- **Web results** sorted by Local, State and Federal, with a separate Map View. Zoom in on any district with a locator map, and select its neighbors
-- **Race and poll pages.** A cleaner race page, and a full page with every poll when you select a chart
-- **Campaign map cards** show photo, party, caucus and role
-- **City elections** for mayor and council now share one ballot every four years. Special elections fill the rest of a term
-- **District names** now read N.C. District 1, S.D. At-Large District and T.X. House District 1
-- Fixed: the chief of staff and Campaign in Numbers pop-ups
+**Characters and Family**
 
-Careers saved in 1.0 and 1.1 keep working. They switch to redistricting at any time, which you can change under Menu, Options.
+- Many more face shapes, hairstyles, beards, glasses, makeup, hats and outfits
+- 65 jobs and backgrounds, a political compass, ideology labels, and traits that can turn against you
+- Choose a spouse, have children, and back them when they run
+- Edit the look, name and views of any politician
+
+**Money and the Economy**
+
+- The Economy Desk shows what pushes each number up or down. Open any law from there to amend or repeal it
+- State debt, bonds, a credit rating, reserves, and a wealth fund you set up by law
+
+**Elections and Results**
+
+- Soft colors for each primary candidate, and party colors in general elections
+- Ranked-choice results with a flow diagram and a table of every round
+- The Capitol inside a ring of electoral votes, on the web page, on TV and in the archive
+- Archive pages with map buttons, full tables, enrolled voters, turnout and spoiled ballots
+- Independent and write-in runs after a lost primary, term limits, delegate rules and required voting, all of which laws can change
+
+**Big Moments**
+
+- Running mate news with a new sign, conventions with a roll call, and victory and concession speeches
+- Leadership elections that show how every member voted
+
+**Ballot Box News**
+
+- Short articles on bills, court fights, elections, budgets and leaders, with quotes, pictures and links
+
+**Redistricting**
+
+- Straighter, more compact maps
+- Independent commissions draw three maps, and lawmakers choose one
+- State House, State Senate and U.S. House maps in one bill, and Senate districts built from two House districts
+- District names in words, and a report you can print or save as a PDF for every plan
+
+**Fixes**
+
+- Kentucky, Mississippi and Louisiana governor races in 2023
+- Turnout closer to real elections, and low-funded programs no longer earn money
+
+Careers saved in 1.0, 1.1 and 1.2 keep working. Select the version number on the title screen to read the full change log.
 
 **Installing**
 

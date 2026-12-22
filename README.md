@@ -2,14 +2,17 @@
 
 ## [▶ Play now in your browser](https://achhieng.github.io/ballotbox/)
 
-**Version 1.2.** A career in American politics, one week at a time. Start on a city council, or anywhere else, and work toward the White House.
+**Version 1.3.** A career in American politics, one week at a time. Start on a city council, or anywhere else, and work toward the White House.
 
 - Real states, counties, precincts, districts and election rules, starting in 2023, with fictional politicians
 - 2024 and 2026 end the way they really did, then every county keeps moving with policy, government and the mood of the country
 - Compare any two elections on the map, down to the precinct
-- Precinct-level election nights, primaries, conventions, debates, ads, endorsements and TV coverage
+- Precinct-level election nights, ranked-choice counts, conventions with roll calls, debates, ads, endorsements and TV coverage
+- Characters with families, traits and reputations, drawn in detail and yours to edit
+- A working economy, with state debt, reserves, a wealth fund and a screen that shows what drives every number
+- Ballot Box News, with articles about your bills, races and rivals
 - A campaign you can run by hand, share with your team, or leave on Autopilot
-- 266 policies for city, state and federal government, with vetoes, overrides and court rulings
+- 286 policies for city, state and federal government, with vetoes, overrides and court rulings
 - Redraw the U.S. House, State House, State Senate or city council whenever your party has the votes
 - Sign studio, ad studio and yearly budgets
 
@@ -32,7 +35,7 @@ The installers are not signed, so your computer will warn you the first time.
     npm run win      # Windows installer in dist/, run on Windows
     npm run mac      # Mac disk image in dist/, run on a Mac
 
-Or open the **Actions** tab, choose **Build installers** and press **Run workflow**. It builds both on GitHub. To make a new release, change the version in `package.json` and push a tag such as `v1.2.1`.
+Or open the **Actions** tab, choose **Build installers** and press **Run workflow**. It builds both on GitHub. To make a new release, change the version in `package.json` and push a tag such as `v1.3.1`.
 
 To remove the security warnings, buy a Windows code-signing certificate and an Apple Developer membership, then add the credentials that electron-builder asks for.
 
@@ -56,6 +59,13 @@ The game is plain JavaScript with no build step. `game/index.html` loads the scr
 | `studio`, `adlook` | The ad studio and its template gallery |
 | `night`, `nights`, `prim`, `tv` | Ballots, election nights, primaries, TV coverage |
 | `bills`, `desk`, `race` | Bill and court pop-ups, the policy catalog, news pop-ups, race and poll pages |
+| `faces`, `kin13`, `make13` | Faces, hair, outfits and hats. Names, jobs, traits, ideologies and families. The character editor |
+| `econ`, `eco13` | The economy model, and the Economy Desk and Treasury screens |
+| `rule13`, `rul13` | Delegate rules, term limits, required voting, turnout, independent and write-in runs |
+| `red13` | Commissions, combined map bills, district names in words and map reports |
+| `ring13`, `arch13` | The Capitol ring, primary colors, ranked-choice diagrams, results tables and archive pages |
+| `show13` | Running mates, conventions, speeches and leadership votes |
+| `bbn`, `log13` | Ballot Box News and the change log |
 | `nightmap` | Web results menu, district zoom and locator map. Loads last and starts the game |
 | `moves` | Compare Elections, Voter Shifts and the Shift Editor |
 | `opts` | Options, party logos, the start screen and the version number |
@@ -72,6 +82,6 @@ The game is plain JavaScript with no build step. `game/index.html` loads the scr
 - **House lean:** FiveThirtyEight, 2022.
 - **Towns, suburbs and neighborhoods:** [GeoNames](https://www.geonames.org), CC BY 4.0. Rivers and lakes: Natural Earth (public domain).
 - **Fonts:** Fontsource. SIL Open Font License 1.1, except Roboto Slab and Permanent Marker (Apache 2.0). See `game/fonts/LICENSES.txt`.
-- **State laws in January 2023, veto rules and term limits:** compiled from public summaries, including the National Conference of State Legislatures and Ballotpedia. Simplified.
+- **State laws in January 2023, veto rules, term limits and delegate rules:** compiled from public summaries, including the National Conference of State Legislatures and Ballotpedia. Simplified.
 
 Every politician, justice, poll and budget figure is fictional. Party emblems and sign designs were drawn for this game and are not the marks of any real party or campaign.
