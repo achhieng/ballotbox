@@ -1,8 +1,10 @@
 # The Ballot Box
 
+[![The Ballot Box](art/link-preview.jpg)](https://achhieng.github.io/ballotbox/)
+
 ## [▶ Play now in your browser](https://achhieng.github.io/ballotbox/)
 
-**Version 1.3.1.** A career in American politics, one week at a time. Start on a city council, or anywhere else, and work toward the White House.
+**Version 1.3.2.** A turn-based game of American politics. Start on a city council, or anywhere else, and work toward the White House.
 
 - Real states, counties, precincts, districts and election rules, starting in 2023, with fictional politicians
 - 2024 and 2026 end the way they really did, then every county keeps moving with policy, government and the mood of the country
@@ -12,7 +14,9 @@
 - A working economy, with state debt, reserves, a wealth fund and a screen that shows what drives every number
 - Voters who join, leave and switch parties, and parties that move to win them back
 - A swearing-in for every office, conventions with roll calls, and speeches at the podium
-- Ballot Box News, with articles about your bills, races and rivals
+- The Elected Times, a newspaper about your bills, races and rivals, with search and tags
+- Rivals who read the race, change plans, answer your ads and make mistakes
+- A House vote for President, state by state, when nobody reaches 270
 - A campaign you can run by hand, share with your team, or leave on Autopilot
 - 286 policies for city, state and federal government, with vetoes, overrides and court rulings
 - Redraw the U.S. House, State House, State Senate or city council whenever your party has the votes
@@ -53,6 +57,9 @@ The game is plain JavaScript with no build step. `game/index.html` loads the scr
 | `hist` | Real results for 2024 to 2026 |
 | `history` | Follows the real elections, then moves every county each year. Also top-two ticks and the optional census rule for new maps |
 | `engine`, `world`, `plus`, `core2` | The simulation: voters, opponents, counting, filing, delegates, conventions |
+| `sim32`, `rivals32` | Independent runs and tickets, the House vote when nobody reaches 270, rival campaign plans, and census seat counts |
+| `sign32`, `art32`, `oath32`, `cont32`, `home32` | Ticket signs, the White House and Capitol, party logos, seat rings, Inauguration Day, the House vote screen, and the way to the title screen |
+| `times32` | The Elected Times: front page, search, tags and the copy desk |
 | `rules` | Voter loyalty and approval, small parties and where they run, options, who runs again |
 | `laws`, `people` | Policies, laws in force, vetoes and overrides, courts, signature rules, who controls new maps. Retirements, resignations and protégé requests |
 | `team`, `support` | The campaign team, Autopilot, ad templates, and who leads where |
@@ -73,7 +80,7 @@ The game is plain JavaScript with no build step. `game/index.html` loads the scr
 | `arch31` | General and primary views in the results archive |
 | `hov31` | Place names on or off, and the redistricting hover card |
 | `how` | The How-To, the guided tour and word meanings |
-| `bbn`, `log13` | Ballot Box News and the change log |
+| `bbn`, `log13` | News stories and the change log |
 | `nightmap` | Web results menu, district zoom and locator map. Loads last and starts the game |
 | `moves` | Compare Elections, Voter Shifts and the Shift Editor |
 | `opts` | Options, party logos, the start screen and the version number |
