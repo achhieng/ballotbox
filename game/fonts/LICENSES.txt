@@ -8,4 +8,6 @@ Alfa Slab One, Lobster, Pacifico, Abril Fatface, Righteous, Bungee, Saira Stenci
 Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0):
 Permanent Marker, Roboto Slab.
 
+UnifrakturCook: Copyright (c) 2010 j. mach wust, SIL Open Font License 1.1.
+
 Packaged by Fontsource (https://fontsource.org).
