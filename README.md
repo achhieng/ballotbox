@@ -1,5 +1,7 @@
 # The Ballot Box
 
+## [▶ Play now in your browser](https://achhieng.github.io/ballotbox/)
+
 **Version 1.0.** A career in American politics, one week at a time. Start on a city council, or anywhere else, and work toward the White House.
 
 - Real states, counties, precincts, districts and election rules, starting in 2023, with fictional politicians
@@ -16,16 +18,13 @@ The installers are not signed, so your computer will warn you the first time.
 - Windows: choose **More info**, then **Run anyway**.
 - Mac: open the app once, then go to System Settings, Privacy & Security, and choose **Open Anyway**.
 
-**In a browser:** the `game` folder is the whole game. Serve it with any web server, for example:
-
-    npx serve game
-
-Opening `index.html` straight from the disk does not work, because browsers block the map files.
+**In a browser:** open [achhieng.github.io/ballotbox](https://achhieng.github.io/ballotbox/). Nothing to install, and your career saves in that browser.
 
 ## Build it yourself
 
     npm install
     npm start        # play in a desktop window
+    npx serve game   # play in a browser at the address it prints
     npm run win      # Windows installer in dist/, run on Windows
     npm run mac      # Mac disk image in dist/, run on a Mac
 
