@@ -4,13 +4,13 @@ const NYCF=['36005','36047','36061','36081','36085'],isNYC=(f=G.county)=>NYCF.in
 // About one council member for every 10,000 registered voters, from 5 up to 50. New York City keeps its 51.
 const nWard=f=>isNYC(f)?51:clamp(Math.round(cty(fst(f),f)[1]*.67/1e4),5,50),nW=()=>G.nW||9;
 const WCH='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-const locK=()=>G.st+G.county+'|'+(G.wv||0)+'|'+nW()+'|'+(PRE[G.st]?1:0)+(SHP[G.st]&&SHP[G.st].cw?1:0)+(G.pols[0].f||''),LOC={};
+const locK=()=>G.st+G.county+'|'+(G.wv||0)+'|'+nW()+'|'+(PRE[G.st]?PRE[G.st].n_:0)+(SHP[G.st]&&SHP[G.st].cw?1:0)+(G.pols[0].f||''),LOC={};
 const loc1=(k,f)=>{const q=locK();if(LOC.k!=q){for(const z in LOC)delete LOC[z];LOC.k=q}return LOC[k]??=f()};
 const locI=()=>loc1('ids',()=>{const D=PRE[G.st],S=new Set(locF().map(f=>D.f.indexOf(f))),o=[];for(let i=0;i<D.n_;i++)if(S.has(D.c[i])&&!(D.wa&&D.wa[i]))o.push(i);return o});
 // Older saves were built around nine wards cut in strips, so they keep them
 function wards9(D,ids){const w={},sp=(l,k,b)=>{if(k==1){l.forEach(i=>w[i]=b);return}const xs=l.map(i=>D.x[i]),ys=l.map(i=>D.y[i]),h=Math.max(...xs)-Math.min(...xs)>Math.max(...ys)-Math.min(...ys),q=l.slice().sort((a,c)=>h?D.x[a]-D.x[c]:D.y[a]-D.y[c]),k1=k>>1,T=sum(q.map(i=>D.q[i]+1));let p=0,i=0;while(i<q.length-1&&p<T*k1/k)p+=D.q[q[i++]]+1;sp(q.slice(0,i),k1,b);sp(q.slice(i),k-k1,b+k1)};sp(ids,9,1);const ce={};for(const i in w){const c=ce[w[i]]??=[0,0,0];c[0]+=D.x[i];c[1]+=D.y[i];c[2]++}const ys=Object.values(ce).map(c=>c[1]/c[2]),band=(Math.max(...ys)-Math.min(...ys))/3||1,y0=Math.min(...ys),od=Object.keys(ce).sort((a,b)=>Math.min(2,Math.floor((ce[a][1]/ce[a][2]-y0)/band))-Math.min(2,Math.floor((ce[b][1]/ce[b][2]-y0)/band))||ce[a][0]/ce[a][2]-ce[b][0]/ce[b][2]),nn={};od.forEach((k,i)=>nn[k]=i+1);for(const i in w)w[i]=nn[w[i]];return w}
 // Precinct to ward number. Null while the files are still loading.
-function wards(){const s=G.st,D=PRE[s];if(!D)return null;return loc1('w',()=>{const ids=locI(),w={};if(G.cw){const a=unrle0(G.cw,D.n_);ids.forEach(i=>w[i]=a[i]);return w}if(!G.nW)return wards9(D,ids);const t=SHP[s]&&SHP[s].cw;if(!t)return null;ids.forEach(i=>{const c=WCH.indexOf(t[i]);if(c>=0)w[i]=c+1});return w})}
+function wards(){const s=G.st,D=PRE[s];if(!D)return null;return loc1('w',()=>{const ids=locI(),w={};if(G.cw){const a=unrle0(G.cw,D.n_);ids.forEach(i=>w[i]=a[i]);return w}const up=o=>{if(D.pa)ids.forEach(i=>{if(i>=D.n0)o[i]=o[D.pa[i]]});return o};if(!G.nW)return up(wards9(D.B||D,D.pa?ids.filter(i=>i<D.n0):ids));const t=SHP[s]&&SHP[s].cw;if(!t)return null;ids.forEach(i=>{const c=WCH.indexOf(t[D.pa?D.pa[i]:i]);if(c>=0)w[i]=c+1});return w})}
 const wardL=()=>loc1('wl',()=>{const W=wards(),o={};if(!W)return null;for(const i in W)(o[W[i]]??=[]).push(+i);return o});
 // Tiny counties have more seats than precincts. The extra members are elected by everyone.
 const wAL=w=>{const L=wardL();return!!L&&!L[w]},wIds=w=>{const L=wardL();return L?L[w]||locI():[]};

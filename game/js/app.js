@@ -11,10 +11,16 @@ function polish(el){for(const n of el.querySelectorAll('h1,h2,h3,button:not(.opt
 /* ---------- settings ---------- */
 let SET={mode:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light',cities:1};{const h=document.documentElement.dataset.theme;if(h)SET.mode=h}try{Object.assign(SET,JSON.parse(localStorage.getItem('ballotbox.set')||'{}'))}catch(e){}
 function theme(){document.documentElement.dataset.mode=SET.mode;try{localStorage.setItem('ballotbox.set',JSON.stringify(SET))}catch(e){}}theme();
-function setG(g){G=g;setH();syncP();pstyle();scope.k={};for(const m of[memo,pmemo])for(const k in m)delete m[k];mig();applyTrend();preL(G.st)}
+function setG(g){G=g;setH();syncP();pstyle();scope.k={};for(const s in PRE)delete PRE[s];wipe();for(const s in PBS)preL(s);for(const m of[memo,pmemo])for(const k in m)delete m[k];mig();applyTrend();preL(G.st)}
 /* ---------- map loading ---------- */
-const wait={};function get(u,k,store,f){if(store[k]||wait[u])return!!store[k];wait[u]=fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{store[k]=f?f(j):j;delete wait[u];if(V.v!='make'||V.mt=='loc')draw()}).catch(()=>{setTimeout(()=>delete wait[u],3000)});return false}
-const shp=s=>get('st/'+s+'.json',s,SHP),preL=s=>get('pre/'+s+'.json',s,PRE,prepPre);
+// Files from an older version must not be mixed with new ones
+const QV=()=>window.claude?'':'?v='+VERSION;const wait={};function get(u,k,store,f,g){if(store[k]||wait[u])return!!store[k];wait[u]=fetch(u+QV()).then(r=>r.ok?r:fetch(u)).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>j.more?fetch(j.more+QV()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(m=>Object.assign(j,m)):j).then(j=>{store[k]=f?f(j):j;delete wait[u];if(g)g();if(V.v!='make'||V.mt=='loc')draw()}).catch(()=>{setTimeout(()=>delete wait[u],3000)});return false}
+const shp=s=>get('st/'+s+'.json',s,SHP);
+// Precincts: the file as shipped, plus every split this career has made. Splits are listed in order, so precinct numbers never change
+const PBS={},BGF={},HWY={},bgOf=j=>{const m=new Map;for(const c of j.c)m.set(c[0],c);return m},bgL=s=>get('bg/'+s+'.json',s,BGF,bgOf,()=>preL(s)),hwL=s=>get('rd/'+s+'.json',s,HWY,hwOf);
+const hwOf=j=>{const o=[];for(const[k,w]of[['i',.9],['u',.6],['s',.25]])for(const[n,a]of j[k]){const p=new Array(a.length);let x=a[0],y=a[1];p[0]=x/10;p[1]=y/10;for(let i=2;i<a.length;i+=2){x+=a[i];y+=a[i+1];p[i]=x/10;p[i+1]=y/10}o.push([n,k,p,w])}return{l:o,ll:j.ll,g:j.g,n:j.n||[]}};
+function preL(s){if(PRE[s])return true;if(!get('pre/'+s+'.json',s,PBS,prepPre,()=>preL(s)))return false;const c=G&&G.cut&&G.cut[s];if(c&&c.length){if(!bgL(s))return false;const L=c.map(i=>BGF[s].get(i)).filter(Boolean),n=G.cutn&&G.cutn[s];let D=cutD(PBS[s],L);if(n&&D.n_!=n){D=PBS[s];let z=0;for(const b of G.cutb&&G.cutb[s]||[L.length]){D=cutD(D,L.slice(z,z+b));z+=b}}PRE[s]=D}else PRE[s]=PBS[s];return true}
+const wipe=()=>{for(const k in once)delete once[k]};
 const MC={},PEND=[];
 function mapBox(key,build,cls='mh'){PEND.push([key,build]);return`<div class="${cls}" data-mk="${key}"></div>`}
 function mount(){for(const h of document.querySelectorAll('[data-mk]')){const p=PEND.find(q=>q[0]==h.dataset.mk);if(!p)continue;const sp=p[1]();if(!sp){h.innerHTML='<div class="cmap"><div class="ld">Loading Map</div></div>';continue}sp.key??=p[0];const hk=h.dataset.mk.split(':')[0];if(hk=='night'||hk=='trail'||hk=='draw')sp.padT=54;if(hk=='draw'&&innerWidth>700)sp.padL=78;let m=MC[hk];if(m){m.set(sp)}else m=MC[hk]=new CMap(sp);m.noc=!SET.cities;h.append(m.el);m.size()}PEND.length=0;tip()}
