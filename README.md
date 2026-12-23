@@ -4,7 +4,7 @@
 
 ## [▶ Play now in your browser](https://achhieng.github.io/ballotbox/)
 
-**Version 1.3.2.** A turn-based game of American politics. Start on a city council, or anywhere else, and work toward the White House.
+**Version 1.3.3.** A turn-based game of American politics. Start on a city council, or anywhere else, and work toward the White House.
 
 - Real states, counties, precincts, districts and election rules, starting in 2023, with fictional politicians
 - 2024 and 2026 end the way they really did, then every county keeps moving with policy, government and the mood of the country
@@ -16,10 +16,12 @@
 - A swearing-in for every office, conventions with roll calls, and speeches at the podium
 - The Elected Times, a newspaper about your bills, races and rivals, with search and tags
 - Rivals who read the race, change plans, answer your ads and make mistakes
+- Polls, trends and projected county maps for every state's presidential primary
+- An archive of every primary and general election, with large maps and map modes
 - A House vote for President, state by state, when nobody reaches 270
 - A campaign you can run by hand, share with your team, or leave on Autopilot
 - 286 policies for city, state and federal government, with vetoes, overrides and court rulings
-- Redraw the U.S. House, State House, State Senate or city council whenever your party has the votes
+- Redraw the U.S. House, State House, State Senate or city council whenever your party has the votes, starting with the next election
 - Sign studio, ad studio and yearly budgets
 - A How-To with a guided tour for new players
 
@@ -60,6 +62,9 @@ The game is plain JavaScript with no build step. `game/index.html` loads the scr
 | `sim32`, `rivals32` | Independent runs and tickets, the House vote when nobody reaches 270, rival campaign plans, and census seat counts |
 | `sign32`, `art32`, `oath32`, `cont32`, `home32` | Ticket signs, the White House and Capitol, party logos, seat rings, Inauguration Day, the House vote screen, and the way to the title screen |
 | `times32` | The Elected Times: front page, search, tags and the copy desk |
+| `next33`, `ward33` | New maps that wait for the next election, seats that end or open, ward names and ward reports |
+| `spoll33`, `stp33` | State polls in presidential primaries and the page for each state |
+| `big33` | Large maps, primary maps in the archive and their map modes |
 | `rules` | Voter loyalty and approval, small parties and where they run, options, who runs again |
 | `laws`, `people` | Policies, laws in force, vetoes and overrides, courts, signature rules, who controls new maps. Retirements, resignations and protégé requests |
 | `team`, `support` | The campaign team, Autopilot, ad templates, and who leads where |
