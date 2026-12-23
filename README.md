@@ -4,7 +4,7 @@
 
 ## [▶ Play now in your browser](https://achhieng.github.io/ballotbox/)
 
-**Version 1.3.3.** A turn-based game of American politics. Start on a city council, or anywhere else, and work toward the White House.
+**Version 1.7.** A turn-based game of American politics. Start on a city council, or anywhere else, and work toward the White House.
 
 - Real states, counties, precincts, districts and election rules, starting in 2023, with fictional politicians
 - 2024 and 2026 end the way they really did, then every county keeps moving with policy, government and the mood of the country
@@ -21,9 +21,12 @@
 - A House vote for President, state by state, when nobody reaches 270
 - A campaign you can run by hand, share with your team, or leave on Autopilot
 - 286 policies for city, state and federal government, with vetoes, overrides and court rulings
+- A redistricting tool that splits precincts along Census block group lines, follows highways and rivers, tests a map against hundreds of neutral ones, and prints official maps
 - Redraw the U.S. House, State House, State Senate or city council whenever your party has the votes, starting with the next election
 - Sign studio, ad studio and yearly budgets
 - A How-To with a guided tour for new players
+
+[Read what each update changed](CHANGELOG.md)
 
 ## Play
 
@@ -44,7 +47,7 @@ The installers are not signed, so your computer will warn you the first time.
     npm run win      # Windows installer in dist/, run on Windows
     npm run mac      # Mac disk image in dist/, run on a Mac
 
-Or open the **Actions** tab, choose **Build installers** and press **Run workflow**. It builds both on GitHub. To make a new release, change the version in `package.json` and push a tag such as `v1.4.0`.
+Or open the **Actions** tab, choose **Build installers** and press **Run workflow**. It builds both on GitHub. To make a new release, change the version in `package.json` and push a tag such as `v1.8.0`.
 
 To remove the security warnings, buy a Windows code-signing certificate and an Apple Developer membership, then add the credentials that electron-builder asks for.
 
@@ -85,18 +88,24 @@ The game is plain JavaScript with no build step. `game/index.html` loads the scr
 | `arch31` | General and primary views in the results archive |
 | `hov31` | Place names on or off, and the redistricting hover card |
 | `how` | The How-To, the guided tour and word meanings |
-| `bbn`, `log13` | News stories and the change log |
+| `bbn` | News stories |
+| `cut17`, `bg17`, `red17` | Splitting precincts along block group lines, and the Refine, Analyze and map file tools of the redistricting desk |
+| `rep17` | Partisan lean maps, official maps and page layout in the boundary reports |
+| `char17`, `prot17` | Your own money in campaigns, the Values and Positions editor, and the seat picker for protégés |
+| `log17` | What each update brought |
 | `nightmap` | Web results menu, district zoom and locator map. Loads last and starts the game |
 | `moves` | Compare Elections, Voter Shifts and the Shift Editor |
 | `opts` | Options, party logos, the start screen and the version number |
 | `make`, `hub`, `civic`, `gov2`, `slate`, `wiki`, `dist`, `stage`, `cmap`, `gfx`, `audio`, `portraits`, `ui`, `app` | The other screens, maps, charts and sound |
 
-`art` holds the link preview, Steam store images and wallpapers. `game/pre` holds precincts and `game/st` holds county and local borders, one file per state.
+`art` holds the link preview, Steam store images and wallpapers. `game/pre` holds precincts, `game/bg` holds the block group lines inside them, `game/rd` holds highways and neighboring land, and `game/st` holds county and local borders, one file per state.
 
 ## Credits and data
 
 - **Precinct maps:** based on *Better Election Maps* by Juanma, a mod for The Political Process. That mod has no license, so check with its author before you reuse or sell those shapes.
 - **County, congressional and state legislative borders:** US Census Bureau (public domain), partly through us-atlas.
+- **Block groups:** borders, 2020 population, race and income from the US Census Bureau (public domain). Votes inside a split precinct are estimates.
+- **Highways and neighboring land:** Natural Earth (public domain).
 - **Party registration:** Ballotpedia, June 2025.
 - **County results:** certified presidential results, compiled by Tony McGovern and contributors, 2016 to 2024.
 - **Real results for 2024 to 2026:** Wikipedia, CC BY-SA 4.0. Names of real candidates are not used.
