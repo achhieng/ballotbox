@@ -40,7 +40,7 @@ aiRace=(o=>function(r){o(r);const my=mine(r);if(!my||my.out||r.stage=='done')ret
 act=(o=>function(k,x){const r=o(k,x),q=k=='neg'&&!r.e&&myRace();if(q){const c=mine(q);if(c)c.hitw=G.w}return r})(act);
 /* ---------- the census ---------- */
 // New seat counts apply the week the count comes out, so new districts can be drawn right away
-census=(o=>function(){o();if(year()%10==0&&G.cen&&G.cen.y==year()&&!G.cen.ok&&G.w>=weekOf(year(),12,18)){const s=G.st,c=G.cen.ch[s];reapply();if(c&&c[1]>1)G.cen.nw=c}})(census);
+census=(o=>function(){o();if(year()%10==0&&G.cen&&G.cen.y==year()&&!G.cen.ok&&G.w>=weekOf(year(),12,18)){const c=G.cen.ch[G.st];if(c&&c[1]>1)G.cen.nw=c}})(census);
 // A map drawn in the last days of a census year counts as the new one
 enactMap=(o=>function(a,by,S,k='h',nm,n_){const r=o(a,by,S,k,nm,n_);if(k=='h'&&(!S||S==G.st)&&G.cen){if(year()%10==0&&G.cen.y==year())G.redY=year()+1;G.cen.nw=null}return r})(enactMap);
 tick=(o=>function(){const v=o.apply(this,arguments),y=year();if(G&&y%10==1&&G.w>=weekOf(y,10,1)&&G.redY!=y&&G.redY!=y+0&&COMMISSION.includes(G.st)&&ST[G.st].h>1&&G.cen&&G.cen.y==y-1&&!G.redo){G.redY=y;G.redo={mode:'fair'}}return v})(tick);
