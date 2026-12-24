@@ -41,5 +41,11 @@ jobs:
       - env: {GH_TOKEN: "${{ github.token }}"}
         run: |
           V="v$(node -p "require('./package.json').version")"
-          gh release view "$V" >/dev/null 2>&1 || gh release create "$V" --target "$GITHUB_SHA" --title "The Ballot Box ${V#v}" --notes-file RELEASE.md
+          if gh release view "$V" >/dev/null 2>&1; then
+            # same version again: point the tag at this commit and refresh the notes
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/$V" -f sha="$GITHUB_SHA" -F force=true >/dev/null || true
+            gh release edit "$V" --title "The Ballot Box ${V#v}" --notes-file RELEASE.md
+          else
+            gh release create "$V" --target "$GITHUB_SHA" --title "The Ballot Box ${V#v}" --notes-file RELEASE.md
+          fi
           gh release upload "$V" out/* --clobber
