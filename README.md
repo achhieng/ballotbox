@@ -24,6 +24,10 @@
 - Committees and caucuses you can join and lead, and executive orders for mayors, governors and presidents
 - A redistricting tool that splits precincts along Census block group lines, follows highways and rivers, tests a map against hundreds of neutral ones, and prints official maps
 - Redraw the U.S. House, State House, State Senate or city council whenever your party has the votes, starting with the next election
+- Track records: years of good governing win independents and some voters from the other party
+- The U.S. House maps redrawn in 2025 and 2026, on the dates they changed, with the backlash that followed
+- A treasury with exact amounts, a yearly plan that pays down debt by itself, and charts that look ahead 20 years
+- A political compass with 45 schools of thought that you can drag yourself across
 - Sign studio, ad studio and yearly budgets
 - A How-To with a guided tour for new players
 
@@ -96,6 +100,12 @@ The game is plain JavaScript with no build step. `game/index.html` loads the scr
 | `com18`, `leg18`, `cau18`, `book18` | Committees, bills with several sections, votes and filibusters, caucuses, the bill builder, the Law Book and the archive |
 | `tax18`, `pol18`, `exo18` | Income groups, the tax code, the Federal Reserve and other measures, new policies, and executive orders |
 | `elx18`, `face18`, `gen18`, `opt18` | Ranked-choice and multi-member rules, the redistricting commission, more face options, protégés and turnout, and options with fixes for older saves |
+| `mid26`, `maps26` | The House maps redrawn in 2024, 2025 and 2026, and the swings that follow |
+| `trk18` | Track records, personal brands and how long protégés stay in a seat |
+| `tre18` | The treasury, the yearly plan, and the economy drawn as circles |
+| `cham18`, `ord18` | The chambers side by side, and city ordinances |
+| `mk18` | The four steps of creating a candidate, and the political compass |
+| `chief18`, `lead18`, `prim18` | The chief of staff report, leadership stories, and primary nights |
 | `log18` | What each update brought |
 | `nightmap` | Web results menu, district zoom and locator map. Loads last and starts the game |
 | `moves` | Compare Elections, Voter Shifts and the Shift Editor |
@@ -106,6 +116,7 @@ The game is plain JavaScript with no build step. `game/index.html` loads the scr
 
 ## Credits and data
 
+- **U.S. House maps of 2024 and 2026:** Census Bureau boundaries for the 119th and 120th Congress, matched to precincts, so an edge can sit a precinct away from the legal line. Dates and outcomes come from state legislatures, courts and news reports.
 - **Precinct maps:** based on *Better Election Maps* by Juanma, a mod for The Political Process. That mod has no license, so check with its author before you reuse or sell those shapes.
 - **County, congressional and state legislative borders:** US Census Bureau (public domain), partly through us-atlas.
 - **Block groups:** borders, 2020 population, race and income from the US Census Bureau (public domain). Votes inside a split precinct are estimates.
