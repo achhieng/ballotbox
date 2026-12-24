@@ -141,4 +141,5 @@ archive=(o=>function(E){o(E);if(E.k=='primary')for(const s in E.r)if(E.r[s].av)(
 // A tick for the winner, or for everyone who moves on
 // A top-two race is settled once every place in November is taken
 const callOf=g=>!g?null:g.av>1?advL(g).length>=g.av&&g.called?g.called.n:null:g.called?g.called.n:g.ro?'ro':null;
+const wnT=g=>g.av>1&&advL(g).length?advN(g)+(advL(g).length>1?' advance':' advances'):nm1(g.called.n)+' wins';
 const tkOf=(g,c)=>!!c&&(!!c.adv||!!(g&&g.called&&g.called.n==c.n)),advL=g=>g&&g.l?g.l.filter(c=>c.adv):[],advN=g=>(l=>l.length>1?l.slice(0,-1).join(', ')+' and '+l[l.length-1]:l[0]||'')(advL(g).map(c=>c.n.replace(/^\S+ /,'')));

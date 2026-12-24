@@ -11,12 +11,12 @@ const ptCity=()=>G.st=='SC'?G.city=='Greenville':PCITY.includes(G.city)||PCST.in
 function rules(s){const t=typ(s);if(t=='p')return{k:'p',ro:0};if(t=='cc'||t=='my')return{k:noPri()?'x':partisanCity()?('cso'.includes(PRT[G.st])?PRT[G.st]:'c'):G.st=='LA'?'j':'n',ro:0};
  const S=stOf(s),W=S==G.st&&G.law&&G.law.s.prim,y=nextUp(s,year());if(W)return{k:W,ro:'tfjn'.includes(W)?0:PRO[S]||0};
  let k=PRT[S]||'o',ro=PRO[S]||0;if(S=='LA'&&OFF[t].l=='f'&&y>=2026){k='c';ro=50}if(S=='NM'&&y>=2026)k='s';if(S=='NE'&&t=='ss')k='n';if(S=='SD'&&!['s','h','g'].includes(t))ro=0;return{k,ro}}
-const ruleTx=s=>{const r=rules(s);return RULE[r.k]+(r.ro?`. A runoff follows if nobody passes ${r.ro}%`:'')+'.'};
+let ruleTx=s=>{const r=rules(s);return RULE[r.k]+(r.ro?`. A runoff follows if nobody passes ${r.ro}%`:'')+'.'};
 function sysOf(s){const t=typ(s),S=stOf(s),l=OFF[t].l,W=G.law||{c:{},s:{},f:{}},home=l=='c'||S==G.st;let g='fptp',ch=['cc','sh','ss','h'].includes(t)?'smd':null;
  if(l=='c')g=W.c.g||(noPri()?'rcv':'fptp');else if(t!='p')g=(home&&W.s.g)||(l=='f'&&W.f.g)||(S=='ME'&&l=='f'||S=='AK'?'rcv':S=='GA'||S=='LA'||S=='MS'&&['g','tr','sos','ag'].includes(t)?'ro':'fptp');
  if(ch)ch=(l=='c'?W.c.ch:l=='s'?W.s.ch:W.f.ch)||'smd';return{g,ch}}
 // Party primaries counted by ranked choice: all of Maine's, and New York City's
-const priRcv=s=>{const t=typ(s);return t!='p'&&(['cc','my'].includes(t)?G.city=='New York':stOf(s)=='ME')};
+let priRcv=s=>{const t=typ(s);return t!='p'&&(['cc','my'].includes(t)?G.city=='New York':stOf(s)=='ME')};
 // State primary days: presidential years, midterm years, and the few states that vote in odd years
 const pd_=t=>Object.fromEntries(t.split(' ').map(q=>{const[s,d]=q.split(':');return[s,d.split('/').map(Number)]}));
 const PD4=pd_('AL:3/5 AR:3/5 CA:3/5 NC:3/5 TX:3/5 MS:3/12 IL:3/19 OH:3/19 PA:4/23 IN:5/7 MD:5/14 NE:5/14 WV:5/14 GA:5/21 ID:5/21 KY:5/21 OR:5/21 IA:6/4 MT:6/4 NJ:6/4 NM:6/4 SD:6/4 ME:6/11 NV:6/11 ND:6/11 SC:6/11 OK:6/18 VA:6/18 CO:6/25 NY:6/25 UT:6/25 AZ:7/30 TN:8/1 KS:8/6 MI:8/6 MO:8/6 WA:8/6 HI:8/10 CT:8/13 MN:8/13 VT:8/13 WI:8/13 AK:8/20 FL:8/20 WY:8/20 MA:9/3 DE:9/10 NH:9/10 RI:9/10 LA:10/8');

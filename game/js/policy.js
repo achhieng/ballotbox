@@ -133,7 +133,7 @@ Overtime pay expansion: Salary Threshold,$K,36,120,1,58,0,.7,-16`.split('\n').ma
 {// policies without a list of their own get a funding or start-date line
  const fund={n:'Funding per Resident',u:'$',a:1,b:120,st:1,d:20,c:-3,f:1,l:-6},start={n:'Months Until It Takes Effect',u:'mo',a:0,b:36,st:1,d:6,c:0,f:-.3,l:0},pen={n:'Largest Fine',u:'$K',a:1,b:250,st:1,d:25,c:0,f:.3,l:0};
  for(const p of POL)if(!PRM[p.n])PRM[p.n]=p.cost<0?[fund,start]:p.sy?[start]:[start,pen]}
-const pfmt=(q,v)=>{const u=q.u,n=v=>(+v).toLocaleString('en-US',{maximumFractionDigits:2});return u=='$'||u=='$1'?'$'+n(v):u=='$2'?'$'+(+v).toFixed(2):u=='$K'?'$'+n(v)+'K':u=='%'?n(v)+'%':u=='pt'?n(v)+' points':u=='year'?String(v):u=='age'?'age '+v:n(v)+({wk:v==1?' week':' weeks',yr:v==1?' year':' years',day:v==1?' day':' days',mo:v==1?' month':' months',hr:' hours',mi:' miles',emp:' employees'}[u]||'')};
+let pfmt=(q,v)=>{const u=q.u,n=v=>(+v).toLocaleString('en-US',{maximumFractionDigits:2});return u=='$'||u=='$1'?'$'+n(v):u=='$2'?'$'+(+v).toFixed(2):u=='$K'?'$'+n(v)+'K':u=='%'?n(v)+'%':u=='pt'?n(v)+' points':u=='year'?String(v):u=='age'?'age '+v:n(v)+({wk:v==1?' week':' weeks',yr:v==1?' year':' years',day:v==1?' day':' days',mo:v==1?' month':' months',hr:' hours',mi:' miles',emp:' employees'}[u]||'')};
 const pdef=pol=>PRM[POL[pol].n].map(q=>q.d);
 const pT=(q,v)=>v>=q.d?(v-q.d)/((q.b-q.d)||1):(v-q.d)/((q.d-q.a)||1);
 const psum=(pol,val,k)=>{const Q=PRM[POL[pol].n];return val?Q.reduce((a,q,i)=>a+(val[i]==null?0:q[k]*pT(q,val[i])),0):0};

@@ -50,7 +50,7 @@ function ecTick(){if(!G.ec)ecInit();const E=G.ec,F=E.f,st=(l,k,sp,n,a,b)=>{const
  for(const l of'sc'){st(l,'un',.05,.035,1.2,18);st(l,'gr',.07,.1,-9,11);E[l].inc*=Math.exp(sum(ecPull(l,'inc').map(z=>z[1]))/100/52)}
  fundWeek();if(G.w%4==0)ecRec()}
 // One point a month for every figure
-function ecRec(){const H=G.ech??={w:[],f:{},s:{},c:{}},E=G.ec,n=H.w.length;H.w.push(G.w);const pt=(l,k,v)=>{const a=H[l][k]??=[];while(a.length<n)a.unshift(null);a.push(v)};for(const l of'fsc'){for(const k in ECO)if(ECO[k][3].includes(l))pt(l,k,k=='sp'||k=='inc'?Math.round(E[l][k]):Math.round(E[l][k]*100)/100);for(const k in MET)pt(l,'m_'+k,Math.round(G.M[l][k]*10)/10);const b=G.bud&&G.bud[l];if(b){pt(l,'debt',Math.round(b.debt/1e6));pt(l,'res',Math.round((b.res||0)/1e6));pt(l,'swf',Math.round((b.swf?b.swf.v:0)/1e6))}}
+function ecRec(){const H=G.ech??={w:[],f:{},s:{},c:{}},E=G.ec,n=H.w.length;H.w.push(G.w);const pt=(l,k,v)=>{const a=H[l][k]??=[];while(a.length<n)a.unshift(null);a.push(v)};for(const l of'fsc'){for(const k in ECO)if(ECO[k][3].includes(l))pt(l,k,E[l][k]==null?null:k=='gdp'?Math.round(E[l][k]/1e6)*1e6:k=='sp'||k=='inc'?Math.round(E[l][k]):Math.round(E[l][k]*100)/100);for(const k in MET)pt(l,'m_'+k,Math.round(G.M[l][k]*10)/10);const b=G.bud&&G.bud[l];if(b){pt(l,'debt',Math.round(b.debt/1e6));pt(l,'res',Math.round((b.res||0)/1e6));pt(l,'swf',Math.round((b.swf?b.swf.v:0)/1e6))}}
  if(H.w.length>420){H.w.shift();for(const l of'fsc')for(const k in H[l])if(H[l][k].length>H.w.length)H[l][k].shift()}}
 /* ---------- the economy pushes back on daily life ---------- */
 condPull=(o=>(l,k)=>{const r=o(l,k),E=G.ec;if(!E)return r;const F=E.f,b=G.bud&&G.bud[l],a=(n,v)=>{if(Math.abs(v)>.05)r.push([n,v])};
