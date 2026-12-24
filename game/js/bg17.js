@@ -5,14 +5,16 @@ const natL=s=>[...(SHP[s]&&SHP[s].r||[]),...(HWY[s]?HWY[s].l.filter(r=>r[1]!='s'
 function prepS(s){const D=PRE[s];if(!D||!SHP[s])return null;hwL(s);comOf(D,SHP[s].p||[]);if(!D.jl||!D.jb||!D.jn||HWY[s]&&!D.hw){delete D.jo;prepBord(D,natL(s));D.hw=HWY[s]?1:0}return D}
 geoReady=s=>prepS(s);
 /* ---------- which precincts can split, and which already have ---------- */
-const cutDone=s=>{const c=G&&G.cut&&G.cut[s]||[],D=PRE[s];if(!D)return new Set(c);if(!D.cs_||D.cs_.n!=c.length){D.cs_=new Set(c);D.cs_.n=c.length}return D.cs_};
+const cutDone=s=>{const c=G&&G.cut&&G.cut[s]||[],D=PRE[s];if(!D)return new Set(c);if(!D.cs_||D.cs_.n!=c.length){D.cs_=new Set(c.map(z=>typeof z=='number'?z:z[0]));D.cs_.n=c.length}return D.cs_};
 const bgHas=(s,i)=>{const D=PRE[s],B=BGF[s];return!!(D&&B&&i<(D.n0||D.n_)&&B.has(i)&&!cutDone(s).has(i)&&!(D.wa&&D.wa[i]))};
 // Split precincts for good. Every map in this career that was drawn before keeps its lines, because each part takes the district its precinct had
-function addCut(s,ids){const B=BGF[s];if(!B||!PRE[s])return 0;const l=[...new Set(ids)].filter(i=>bgHas(s,i));if(!l.length)return 0;const O=PRE[s],D=cutD(O,l.map(i=>B.get(i)));if(D===O)return 0;/* only the ones that worked are written down, with the size of this batch, so the same numbers come back on loading */const ok=[];for(let z=O.n_;z<D.n_;z++)if(ok[ok.length-1]!==D.pa[z])ok.push(D.pa[z]);((G.cut??={})[s]??=[]).push(...ok);((G.cutb??={})[s]??=[]).push(ok.length);{const S=new Set(ok);for(const i of l)if(!S.has(i))B.delete(i)}(G.cutn??={})[s]=D.n_;PRE[s]=D;if(G.map[s])G.map[s]=Array.from(fitAs(G.map[s],D));
+function addCut(s,ids){const B=BGF[s];if(!B||!PRE[s])return 0;const l=[...new Set(ids)].filter(i=>bgHas(s,i));if(!l.length)return 0;const O=PRE[s],D=cutD(O,l.map(i=>B.get(i)));if(D===O)return 0;/* only the ones that worked are written down, with the size of this batch, so the same numbers come back on loading */const ok=[];for(let z=O.n_;z<D.n_;z++)if(ok[ok.length-1]!==D.pa[z])ok.push(D.pa[z]);{const S=new Set(ok);for(const i of l)if(!S.has(i))B.delete(i)}cutKeep(s,D,ok);return ok.length}
+// Write a batch of splits into the career, and carry every map over to the new parts
+function cutKeep(s,D,ok){const c=(G.cut??={})[s]??=[],b=(G.cutb??={})[s]??=[],h=sum(b);if(h<c.length)b.unshift(c.length-h);c.push(...ok);b.push(ok.length);(G.cutn??={})[s]=D.n_;PRE[s]=D;if(G.map[s])G.map[s]=Array.from(fitAs(G.map[s],D));
  if(s==G.st){for(const k in G.map2)if(G.map2[k])G.map2[k]=Array.from(fitAs(G.map2[k],D));for(const b of G.bills)if(Array.isArray(b.map)&&b.map.length)b.map=Array.from(fitAs(b.map,D));if(V.rpk&&V.rpk.s==s)for(const k in V.rpk.m)V.rpk.m[k].a=fitAs(V.rpk.m[k].a,D)}
- wipe();for(const z in LOC)delete LOC[z];if(G.rsd)G.rsd=null;if(typeof RD!='undefined'&&RD&&RD.s==s)rdGrow();return ok.length}
+ wipe();for(const z in LOC)delete LOC[z];if(G.rsd)G.rsd=null;if(typeof RD!='undefined'&&RD&&RD.s==s)rdGrow()}
 // The open drawing takes on the new parts
-function rdGrow(){const o=RD.S,D=PRE[RD.s];RD.S=rdGeo(RD.s,RD.k);const S=RD.S,N=S.n_;let up;if(S.ids){const at=new Map;o.ids.forEach((j,z)=>at.set(j,z));up=j=>at.get(D.pa[S.ids[j]])}else up=j=>D.pa[j];const grow=a=>{if(!a||a.length>=N)return a;const q=new Uint16Array(N);q.set(a);for(let j=a.length;j<N;j++)q[j]=q[up(j)]??0;return q};RD.grow=grow;
+function rdGrow(){const o=RD.S,D=PRE[RD.s];RD.S=rdGeo(RD.s,RD.k);const S=RD.S,N=S.n_;let up;if(S.ids){const at=new Map;o.ids.forEach((j,z)=>at.set(j,z));up=j=>at.get((D.pr||D.pa)[S.ids[j]])}else up=j=>(D.pr||D.pa)[j];const grow=a=>{if(!a||a.length>=N)return a;const q=new Uint16Array(N);q.set(a);for(let j=a.length;j<N;j++)q[j]=q[up(j)]??0;return q};RD.grow=grow;
  RD.as=grow(RD.as);if(RD.sv)RD.sv=grow(RD.sv);RD.un=RD.un.map(grow);RD.re=RD.re.map(grow);RD.T=rdT();RD.q=null;RD.nwT=null;RD.ca=null;RD.ed=null;RD.hd=null;RD.so=null}
 /* ---------- a drawing made of parts, without splitting anything yet ---------- */
 // Splits a list of precincts on a copy, so the tool can try the parts and keep only the ones it uses

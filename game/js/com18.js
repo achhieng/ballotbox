@@ -23,9 +23,9 @@ const cmtFor=(t,b)=>{const D=cmtDef(t),L=secs(b),n={};if(!D.length)return null;f
 /* ---------- seats ---------- */
 // Small councils meet as one committee. Everywhere else the seats follow the chamber: change its size or its majority and the committees change too
 const cmtWhole=t=>chSeats(t).length<9,cmtSz=(t,f)=>{const n=chm(t).length,v=Math.max(5,Math.round(chSeats(t).length*f));return Math.min(n,v%2?v:v+1)};
-function cmtSplit(t,sz){const m=majority(t),n=sum(Object.values(m))||1,mj=majP(t),o={};for(const p in m)if(isMaj(p))o[p]=0;const D=(m.D||0)+(m.R||0)||1;o[mj]=clamp(Math.round(sz*(m[mj]||0)/D),Math.floor(sz/2)+1,sz-(m[opp(mj)]?1:0));o[opp(mj)]=sz-o[mj];return o}
-const cmtSide=p=>isMaj(p.p)?p.p:p.cwt||(p.ideo<0?'D':'R');
-function cmtSeat(t,full){const C=(G.cmt??={}),S=chm(t),n=S.length;if(!n)return;const old=C[t]||{c:{}},m=majority(t),mj=majP(t),sig_=[chSeats(t).length,m.D||0,m.R||0,mj].join('-');const c={},load={};if(cmtWhole(t)){C[t]={k:sig_,w:G.w,c:{all:{m:S.map(p=>p.id),ch:(G.ldr[t]||{}).sp??S[0].id,rk:null}}};return cmtSync()}
+function cmtSplit(t,sz){const m=cMaj(t),n=sum(Object.values(m))||1,mj=majP(t),o={};for(const p in m)if(isMaj(p))o[p]=0;const D=(m.D||0)+(m.R||0)||1;o[mj]=clamp(Math.round(sz*(m[mj]||0)/D),Math.floor(sz/2)+1,sz-(m[opp(mj)]?1:0));o[opp(mj)]=sz-o[mj];return o}
+const cmtSide=p=>cwP(p);
+function cmtSeat(t,full){const C=(G.cmt??={}),S=chm(t),n=S.length;if(!n)return;const old=C[t]||{c:{}},m=cMaj(t),mj=majP(t),sig_=[chSeats(t).length,m.D||0,m.R||0,mj].join('-');const c={},load={};if(cmtWhole(t)){C[t]={k:sig_,w:G.w,c:{all:{m:S.map(p=>p.id),ch:(G.ldr[t]||{}).sp??S[0].id,rk:null}}};return cmtSync()}
  const ids=new Set(S.map(p=>p.id)),bySide={D:S.filter(p=>cmtSide(p)=='D'),R:S.filter(p=>cmtSide(p)=='R')};
  const D=cmtDef(t).slice().sort((a,b)=>b[3]-a[3]);
  // People who already serve keep their seats while there is room for their party
@@ -39,7 +39,7 @@ const cmtSync=()=>{const t=myOff();if(!G.lead)return;const on=t&&(G.cmt||{})[t]&
 const cmtOf=(t,k)=>{const C=(G.cmt||{})[t];return C?C.c[k]||C.c.all:null},cmtsIn=(t,id)=>{const C=(G.cmt||{})[t];return C?Object.keys(C.c).filter(k=>C.c[k].m.includes(id)):[]};
 const cmtMax=t=>t=='h'||t=='sh'?2:3,cmtPost=p=>{if(!p||!p.o)return'';const t=typ(p.o),C=(G.cmt||{})[t];if(!C)return'';for(const k in C.c){if(C.c[k].ch===p.id)return(k=='all'?'':cmtNm(t,k)+' ')+'Chair';if(C.c[k].rk===p.id)return cmtNm(t,k)+' Ranking Member'}return''};
 const CTL=()=>['cc',...(ST[G.st].sh?['sh']:[]),'ss','h','s'];
-function cmtWeek(){for(const t of CTL()){const C=(G.cmt||{})[t],m=majority(t);const sg=[chSeats(t).length,m.D||0,m.R||0,majP(t)].join('-');if(!C||C.k!=sg){cmtSeat(t);continue}
+function cmtWeek(){for(const t of CTL()){const C=(G.cmt||{})[t],m=cMaj(t);const sg=[chSeats(t).length,m.D||0,m.R||0,majP(t)].join('-');if(!C||C.k!=sg){cmtSeat(t);continue}
   // A seat opens when a member leaves
   if(G.w%2==0)for(const k in C.c){const q=C.c[k],al=q.m.filter(i=>P(i)&&P(i).o&&typ(P(i).o)==t);if(al.length<q.m.length||q.ch!=null&&!al.includes(q.ch)){cmtSeat(t);break}}}
  // The player’s own race for a chair

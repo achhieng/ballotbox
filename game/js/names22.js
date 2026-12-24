@@ -1,0 +1,12 @@
+// THE BALLOT BOX: what your campaign and your PAC are called. "Bishop for Mayor" until you say otherwise
+const NMP='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16l.8-3.600L13 4.200l2.800 2.800-8.200 8.200zM11.400 5.800l2.800 2.800" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round"/></svg>';
+const cpDf=(r,p=me())=>`${last(p)} for ${offFor(r?r.s:'cc-1')}`,cpNm=r=>{r=r||myRace();return r&&(G.cnm||{})[r.id]||cpDf(r)},pacDf=()=>`${last(me())} Leadership PAC`,pacNm=()=>G.pnm||pacDf(),
+ nmClean=(v,n=40)=>String(v||'').replace(/[<>]/g,'').replace(/\s+/g,' ').trim().slice(0,n),
+ cpH1=r=>`<button class="raw nmh" ${x('nmed')} title="Rename your campaign">${esc(cpNm(r))}${NMP}</button>`;
+// Names that fit the person and the place
+const cpIdeas=r=>{const p=me(),l=last(p),f=p.nick||p.n.split(' ')[0],t=typ(r.s),pl=t=='p'?'America':['cc','my'].includes(t)?G.city:t=='h'||t=='sh'||t=='ss'?(dTown(r.s).replace(/[()]/g,'').split(/[-,]/)[0].trim()||SNAME[G.st]):SNAME[stOf(r.s)||G.st];return[...new Set([cpDf(r),`${f} for ${pl}`,`Friends of ${p.n}`,`Team ${l}`,`${l} ${r.y}`,`${pl} for ${l}`])].filter(q=>q.length<=40)},
+ pacIdeas=()=>{const l=last(me()),s=SNAME[G.st];return[...new Set([pacDf(),`${s} Rising PAC`,`${l} Victory Fund`,'Next Chapter PAC',`${G.city} Tomorrow PAC`,'Common Ground PAC'])].filter(q=>q.length<=40)};
+const nmF=(id,lab,v,d,l,no='')=>`<label class="f"><span>${lab}</span><input type="text" id="${id}" maxlength="40" value="${esc(v)}" placeholder="${esc(d)}" autocomplete="off"></label><div class="nmix">${l.map(q=>`<button class="q sm" ${x('nmpk',id,q)}>${esc(q)}</button>`).join('')}</div>${no?`<small>${no}</small>`:''}`;
+Object.assign(A,{nmed(){const r=myRace(),m=r&&mine(r)?r:null;open(hd('Names','What voters see on polls, ads and reports')+(m?nmF('nmc','Your Campaign',cpNm(m),cpDf(m),cpIdeas(m)):'')+nmF('nmp','Your PAC',pacNm(),pacDf(),pacIdeas(),'Your PAC gives money to your protégés and allies, never to your own race.')+`<div class="row nmr">${btn('Save','nmsv',[],'go')}${btn('Cancel','close',[],'q')}</div>`)},
+ nmpk(id,v){const e=document.getElementById(id);if(e){e.value=v;e.focus()}Snd.fx('tab')},
+ nmsv(){const r=myRace(),a=$('#nmc'),b=$('#nmp');if(a&&r){const v=nmClean(a.value);G.cnm??={};if(v&&v!=cpDf(r))G.cnm[r.id]=v;else delete G.cnm[r.id]}if(b){const v=nmClean(b.value);G.pnm=v&&v!=pacDf()?v:undefined}for(const k in G.cnm||{})if(!G.races[k])delete G.cnm[k];save();A.close();draw();toast(a?cpNm(r):pacNm())}});

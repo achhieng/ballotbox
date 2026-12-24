@@ -136,57 +136,7 @@ WEEKLY.push(()=>{const m=me(),B=G.beh??={},o=myOff(),r=myRace(),n0=G.bh0??={};fo
 // Across: public on the left, market on the right. Up: order. Down: personal freedom
 const posXY=pos=>{const v=k=>(pos||{})[k]||0,x=(v('econ')*1.4+v('tax')*1.3+v('health')*1.1+v('labor')*1.1+v('hous')*.8+v('infra')*.6+v('env')*.7+v('edu')*.6)/7.6/3*100,y=(v('crime')*1.4+v('imm')*1.3+v('vote')*.9-v('gun')*.45-v('labor')*.15+v('edu')*.25-v('econ')*.2)/3.6/3*100;return[Math.round(posC(clamp(x,-100,100),0)),Math.round(posC(clamp(y,-100,100),1))]};
 // Ordinary platforms sit well inside the square. Only a full set of extreme views reaches the edge
-const posC=(v,a)=>{const p=Math.abs(v)/100;return v*(a?.55+.45*p**6:.68+.32*p**4)};
-const cmpOf=p=>p.id===0||p.pos?posXY(p.pos):[Math.round(clamp(p.ideo*1.05+(hsh('cx'+p.f)-.5)*24,-98,98)),Math.round(clamp((p.p=='L'?-48:p.p=='G'?-26:p.ideo*.42)+(hsh('cy'+p.f)-.5)*46,-98,98))];
-// key|label|across|up|small pull with urban, suburban, rural, seniors, young, working-class voters
-const IDL=Object.fromEntries(`marx|Marxist-Leninist|-96|70|0 -1.4 -1.2 -1 .6 .4
-ancom|Libertarian Socialist|-86|-72|.5 -.8 -.8 -.8 1 .1
-eco|Eco-Socialist|-82|-34|.8 -.4 -.9 -.4 1.2 0
-demsoc|Democratic Socialist|-78|-18|.9 -.5 -.7 -.4 1.3 .5
-state|State Socialist|-88|36|.2 -.9 -.6 -.2 .2 .7
-leftpop|Left Populist|-68|8|.4 -.4 .2 0 .6 1
-labour|Labor Democrat|-58|12|.4 -.1 .1 .2 .1 1.2
-csoc|Christian Socialist|-60|24|.3 -.2 .2 .5 0 .6
-socdem|Social Democrat|-56|-10|.6 .1 -.4 .1 .6 .5
-green|Green|-62|-44|.6 -.1 -.6 -.3 1.1 -.2
-prog|Progressive|-66|-26|.8 -.1 -.7 -.3 1.1 .2
-modlib|Modern Liberal|-44|-14|.6 .4 -.5 .1 .4 .1
-soclib|Social Liberal|-28|-38|.5 .4 -.4 -.1 .6 -.1
-southpop|Southern Populist|-28|34|-.2 -.1 .9 .5 -.2 .9
-agrar|Agrarian|-14|22|-.6 -.2 1.5 .3 -.2 .4
-region|Regionalist|0|0|0 0 .5 .3 0 .3
-digi|Digital Libertarian|10|-62|.3 .3 -.2 -.5 1.1 -.1
-leftlib|Left-Libertarian|-46|-66|.4 0 -.2 -.4 .9 .1
-blue|Blue Dog|-10|20|-.3 .4 .8 .4 -.2 .4
-third|Third Way|-15|0|.2 .8 -.1 .2 0 0
-cent|Centrist|0|4|.1 .7 .1 .3 0 .1
-radcent|Radical Centrist|2|-14|.2 .6 -.1 0 .3 0
-techno|Technocrat|6|12|.3 .7 -.3 .1 .1 -.2
-commu|Communitarian|-18|46|.1 .3 .4 .6 -.2 .3
-georg|Georgist|-6|-30|.4 .3 0 0 .4 0
-authdem|Authoritarian Democrat|-34|58|.1 -.2 .1 .4 -.4 .3
-chrdem|Christian Democrat|8|32|0 .4 .5 .7 -.2 .2
-onena|One-Nation Conservative|18|22|.1 .7 .3 .5 -.1 .2
-rocke|Rockefeller Republican|26|-6|.4 1 -.2 .3 .1 -.1
-main|Mainstream Conservative|48|20|-.3 .5 .6 .4 -.2 .1
-fisc|Fiscal Conservative|58|2|-.1 .8 .3 .3 0 -.2
-classic|Classical Liberal|52|-32|.1 .7 .1 0 .3 -.2
-ordo|Ordoliberal|34|8|.1 .7 0 .2 0 -.1
-libcon|Libertarian Conservative|66|-24|-.2 .4 .7 0 .3 -.1
-libert|Libertarian|74|-58|0 .3 .4 -.3 .8 -.3
-paleolib|Paleolibertarian|80|-34|-.4 0 .9 .1 .2 0
-ancap|Anarcho-Capitalist|96|-88|-.3 -.6 .2 -.8 .7 -.6
-trad|Traditional Conservative|44|42|-.5 .1 .9 .8 -.5 .2
-relig|Religious Conservative|40|58|-.6 -.1 1.1 .9 -.6 .3
-neocon|Neoconservative|42|50|-.3 .3 .3 .6 -.4 0
-natcon|National Conservative|34|64|-.7 -.2 1.1 .5 -.4 .7
-paleo|Paleoconservative|52|68|-.8 -.4 1.3 .5 -.5 .5
-rpop|Right-Wing Populist|30|56|-.7 -.2 1.2 .4 -.2 1
-authnat|Authoritarian Nationalist|38|88|-1 -1.1 1.1 .3 -.7 .7
-theo|Theocratic Conservative|48|90|-1.1 -1 1.2 .8 -1 .3`.split('\n').map(l=>{const[k,n,x,y,b]=l.split('|');return[k,{n,x:+x,y:+y,b:b.split(' ').map(Number)}]}));
-const idNear=(c,n=6)=>Object.keys(IDL).map(k=>[k,Math.hypot(IDL[k].x-c[0],(IDL[k].y-c[1])*.8)]).sort((a,b)=>a[1]-b[1]).slice(0,n).map(z=>z[0]);
-const idOf=p=>{if(p.il&&IDL[p.il])return p.il;const c=cmpOf(p);let l=idNear(c,3);if(p.id!==0){if(p.p=='G')return'green';if(p.p=='D'){const S='AL AR GA KY LA MS NC OK SC TN TX WV'.split(' ').includes(p.st);if(S&&p.ideo>-34)return hsh('dl'+p.f)<.6?'blue':'southpop';l=l.filter(k=>IDL[k].x<14)}if(p.p=='R')l=l.filter(k=>IDL[k].x>4);return l[Math.floor(hsh('il'+p.f)*Math.min(2,l.length))]||(p.p=='D'?'modlib':p.p=='R'?'main':'cent')}if((p.p=='D'||p.p=='R')&&p.cau){const d=k=>Math.hypot(IDL[k].x-c[0],(IDL[k].y-c[1])*.8),q=idNear(c,99).find(k=>ilCau(p.p,k)==p.cau);if(q&&d(q)-d(l[0])<12)return q}return l[0]};
-const idName=p=>IDL[idOf(p)].n;
+const posC=(v,a)=>{const p=Math.abs(v)/100;return v*(a?.55+.45*p**14:.68+.32*p**4)};
 cand=(o=>function(p,s){const c=o(p,s),b=IDL[idOf(p)].b,t=c.bl;for(let i=0;i<6;i++)t[i]+=b[i]*.7;for(const k of trOf(p)){const e=TR2[k];if(e&&e[3].bl)e[3].bl.forEach((v,i)=>t[i]+=v)}return c})(cand);
 /* ---------- family ---------- */
 // G.kin: sp the spouse, kids, a partner you are seeing, and a baby on the way

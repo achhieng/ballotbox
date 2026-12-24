@@ -273,7 +273,7 @@ const legO=l=>{const o=myOff();return o&&OFF[o].l==l&&OFF[o].k=='leg'?o:null},ho
 const bEv=(b,k,x={})=>{(b.hs??=[]).push([G.w,k,x.n||'']);if(isMyB(b)||x.f)G.q.push({t:'bo',b:b.id,k,...x})};
 kill=(o=>function(b,t,quiet){const c=b.st=='committee';o(b,t);(b.hs??=[]).push([G.w,'dead',t]);if(c&&isMyB(b)&&!quiet)G.q.push({t:'bo',b:b.id,k:'cmte'});if(isMyB(b))accNote(b,'fail',t)})(kill);
 stepBill=function(b,my){if(b.done)return;const ch=order(b),t=ch[b.ch];
- if(b.st=='committee'){const m=majority(t),sp=P(b.sp),pty=sp?sp.p:'D',n=sum(Object.values(m));let c=.34+((m[pty]||0)>n/2?.3:-.05)+b.whip*.012-(Math.abs(bloc_(b))-30)*.003+(lawPop(b)-50)*.004;if(b.sp===0&&G.lead.chair&&myOff()==t)c+=.25;const L=(G.ldr||{})[t],ml=L&&L.ml!=null&&P(L.ml);if(L&&sp&&(L.sp===sp.id||L.ml===sp.id))c+=.22;else if(ml){c-=Math.max(0,Math.abs(ml.ideo-bloc_(b))-70)*.003;c+=isMyB(b)?ml.r*.002:sp?aiR(ml,sp)*.06:0}
+ if(b.st=='committee'){const m=cMaj(t),sp=P(b.sp),pty=sp?cwP(sp):'D',n=sum(Object.values(m));let c=.34+((m[pty]||0)>n/2?.3:-.05)+b.whip*.012-(Math.abs(bloc_(b))-30)*.003+(lawPop(b)-50)*.004;if(b.sp===0&&G.lead.chair&&myOff()==t)c+=.25;const L=(G.ldr||{})[t],ml=L&&L.ml!=null&&P(L.ml);if(L&&sp&&(L.sp===sp.id||L.ml===sp.id))c+=.22;else if(ml){c-=Math.max(0,Math.abs(ml.ideo-bloc_(b))-70)*.003;c+=isMyB(b)?ml.r*.002:sp?aiR(ml,sp)*.06:0}
   if(rnd()<clamp(c,.06,.96)){b.st='floor';b.w=G.w+2;(b.hs??=[]).push([G.w,'out',t]);if(b.sp===0)say('Committee clears your '+bnA(b)+'.','law')}else if((b.tries=(b.tries||0)+1)>=3)kill(b,'Died in Committee');else b.w=G.w+3;return}
  if(b.st=='floor'||b.st=='override'){const ov=b.st=='override',o=myOff();if(o==t&&my===undefined){G.q.push({t:'vote',b:b.id});return}
   const v=countVote(b,t,my),y=v.filter(z=>z[2]===1).length,n=v.filter(z=>z[2]===0).length,nd=need(b,t,v.length),ok=ov?y>=nd:t=='s'&&nd==60?y>=60:y>n||(y==n&&t=='s'&&P(G.seats.vp)&&P(G.seats.vp).p==(P(b.sp)||{}).p);
@@ -353,7 +353,7 @@ function accNote(b,k,how){const y=year(),A_=(G.acc??={})[y]??={l:[],f:[]};if(!is
 function yearEnd(){const y=year();if(G.w!=weekOf(y,12,18))return;const A_=(G.acc||{})[y];for(const k in G.acc||{})if(+k<y-12)delete G.acc[k];if(!A_||!A_.l.length&&!A_.f.length){if(myOff())G.q.push({t:'yearend',y});return}const g=clamp(sum(A_.l.map(z=>Math.max(0,z.cr||0)*(z.my?.35:.2)))-A_.f.length*.15,-1,5);A_.g=Math.round(g*10)/10;me().ap=clamp(me().ap+g,5,95);G.pc=clamp(G.pc+A_.l.filter(z=>z.my).length,0,150);G.q.push({t:'yearend',y})}
 /* ---------- conditions and laws move approval ---------- */
 const avgM=l=>sum(Object.values(G.M[l]))/Object.keys(MET).length;
-condEdge=r=>{const t=typ(r.s),v=clamp((avgM(OFF[t].l)-49)*.22,-3,3);if(['g','my','p'].includes(t))return v;if(!['cc','sh','ss','h','s'].includes(t))return v*.3;const p=P(G.seats[r.s]);return p?v*(majP(t)==p.p?.4:-.2):0};
+condEdge=r=>{const t=typ(r.s),v=clamp((avgM(OFF[t].l)-49)*.22,-3,3);if(['g','my','p'].includes(t))return v;if(!['cc','sh','ss','h','s'].includes(t))return v*.3;const p=P(G.seats[r.s]);return p?v*(majP(t)==cwP(p)?.4:-.2):0};
 // Someone in office is judged on conditions, on what they passed, and on the job itself
 WEEKLY.push(()=>{const o=myOff(),m=me();if(o){const v=avgM(OFF[o].l)-49;m.ap=clamp(m.ap+(G.acb||0)*.035+clamp(v*(OFF[o].k=='ex'?.022:.008),-.18,.18),5,95)}G.acb=(G.acb||0)*.988;for(const s in G.seats){const p=P(G.seats[s]);if(p&&p.id&&p.ac){p.ap=clamp((p.ap??50)+p.ac*.03,10,90);p.ac=Math.abs(p.ac)<.05?0:p.ac*.985}}courtWeek();mapQ();yearEnd()});
 /* ---------- term limits and donor limits ---------- */
