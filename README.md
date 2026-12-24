@@ -9,8 +9,9 @@
 - Real states, counties, precincts, districts and election rules, starting in 2023, with fictional politicians
 - 2024 and 2026 end the way they really did, then every county keeps moving with policy, government and the mood of the country
 - Compare any two elections on the map, down to the precinct
-- Precinct-level election nights, ranked-choice counts, debates, ads, endorsements and TV coverage
-- Characters with families, traits and reputations, drawn in detail and yours to edit
+- Precinct-level election nights where every race moves from too early, to too close, to called
+- TV coverage with a live ticker, a national exit poll, and a full-screen projection for every President, Senate, Governor and key House race
+- Characters with families, traits and reputations, drawn in detail, with 58 portrait backgrounds, and yours to edit
 - A working economy, with ten income groups, 36 taxes, income tax brackets, tariffs, a Federal Reserve, debt, reserves and a screen that shows what drives every number
 - Voters who join, leave and switch parties, and parties that move to win them back
 - A swearing-in for every office, conventions with roll calls, and speeches at the podium
@@ -27,11 +28,24 @@
 - Track records: years of good governing win independents and some voters from the other party
 - The U.S. House maps redrawn in 2025 and 2026, on the dates they changed, with the backlash that followed
 - A treasury with exact amounts, a yearly plan that pays down debt by itself, and charts that look ahead 20 years
-- A political compass with 45 schools of thought that you can drag yourself across
-- Sign studio, ad studio and yearly budgets
+- A political compass with 48 schools of thought that you can drag yourself across
+- An ad workshop with 126 designs and scripts for 29 places, from yard signs and newspapers to radio, TV and phone feeds, and a design studio where every part can be moved, restyled or replaced
+- Independents who choose a caucus, earn committee seats and gavels, and can win a party's backing for re-election
+- A page for every chamber election, shift maps, and results by county, district or precinct
+- Yearly budgets for cities, states and the country
 - A How-To with a guided tour for new players
 
 [Read what each update changed](CHANGELOG.md)
+
+## Screenshots
+
+| | |
+| --- | --- |
+| ![A full-screen projection](art/steam/screenshots/09_full_screen_projection.jpg)<br>A full-screen projection | ![Election night on TV](art/steam/screenshots/01_election_night_tv.jpg)<br>Election night on TV |
+| ![The campaign map](art/steam/screenshots/02_campaign_map.jpg)<br>The campaign map | ![The ad workshop](art/steam/screenshots/10_ad_workshop.jpg)<br>The ad workshop |
+| ![The design studio](art/steam/screenshots/11_design_studio.jpg)<br>The design studio | ![Your portrait and its background](art/steam/screenshots/12_portrait_backgrounds.jpg)<br>Your portrait and its background |
+| ![Redistricting](art/steam/screenshots/06_redistricting.jpg)<br>Redistricting | ![The political compass](art/steam/screenshots/13_political_compass.jpg)<br>The political compass |
+| ![Results on the web page](art/steam/screenshots/03_results_web.jpg)<br>Results on the web page | ![The Elected Times](art/steam/screenshots/04_the_elected_times.jpg)<br>The Elected Times |
 
 ## Play
 
@@ -106,6 +120,25 @@ The game is plain JavaScript with no build step. `game/index.html` loads the scr
 | `cham18`, `ord18` | The chambers side by side, and city ordinances |
 | `mk18` | The four steps of creating a candidate, and the political compass |
 | `chief18`, `lead18`, `prim18` | The chief of staff report, leadership stories, and primary nights |
+| `fix18`, `help18`, `focus22` | Campaign areas, slates, helping other candidates, and how a week is split between the race, allies and the office |
+| `mm18`, `chel22` | Districts that elect several members, and a page for every chamber election |
+| `res18`, `hov23`, `hov24`, `tag23`, `case18` | Result boxes, hover cards, party tags, winner marks and capitals in labels |
+| `lay23`, `cmp22`, `shf24` | Results by county, district or precinct, votes by year, and shift maps |
+| `poll18`, `xp23`, `xp24` | Exit polls |
+| `cnt23`, `nt23` | How votes arrive and when races are called, and a state's primaries on one board |
+| `tv24`, `say24` | The TV ticker, winner strips, full-screen projections, and what the panel talks about |
+| `cut23`, `ln23` | Districts that hold together, and the line tool that cuts precincts |
+| `names22`, `nam24` | Names of campaigns, PACs, pollsters, wards and districts |
+| `org22`, `cmt25` | Leaders, chairs, committees and the budget each January, and the committee page |
+| `rev22` | Revenue that follows the economy |
+| `idl24`, `cmp24` | The 48 ideologies and the political compass |
+| `idp25` | Independents: caucuses, committees and party backing |
+| `art24` | Election stories |
+| `ads18`, `out22`, `adw25`, `aws25` | Ad scenes, sounds and scripts, where ads run, and the ad workshop |
+| `dz25`, `dzt25`, `dzs25` | The design studio, its ready-made designs and its editor |
+| `trv25` | The week on the road, stop by stop, on the campaign map |
+| `bkd26` | Portrait backgrounds |
+| `r25` | Small fixes |
 | `log18` | What each update brought |
 | `nightmap` | Web results menu, district zoom and locator map. Loads last and starts the game |
 | `moves` | Compare Elections, Voter Shifts and the Shift Editor |

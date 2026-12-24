@@ -6,11 +6,11 @@ Versions count 1.0, 1.1, 1.2 and so on. Three older updates were renumbered: 1.3
 
 ![Version 1.8: The People’s Business](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/18-hero.jpg)
 
-The game has been updated to **Version 1.8**. This update focuses primarily on how laws are made, adding bills with several parts, real committees with chairs, filibusters, live roll calls and executive orders, and adding more: a rebuilt tax code and economy, a stronger voice in redistricting, caucuses you can join, slates of your own candidates, a map for helping other people win, track records that win voters across the aisle, the new House maps of 2025 and 2026, a treasury with a yearly plan, and a political compass you can drag.
+The game has been updated to **Version 1.8**. This update focuses primarily on how laws are made, adding bills with several parts, real committees with chairs, filibusters, live roll calls and executive orders, and adding more: a rebuilt tax code and economy, a stronger voice in redistricting, caucuses you can join, slates of your own candidates, a map for helping other people win, track records that win voters across the aisle, the new House maps of 2025 and 2026, a treasury with a yearly plan, a political compass you can drag, an ad workshop with a design studio, independents who choose a side, and election nights with full-screen calls.
 
-| **387** | **68** | **36** | **29** | **52** | **27** |
+| **387** | **68** | **36** | **29** | **126** | **58** |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| policies, with 592 settings | committees across five kinds of chamber | taxes at three levels of government | executive orders | ad templates, in 18 looks | ad scenes and 15 pieces of music |
+| policies, with 592 settings | committees across five kinds of chamber | taxes at three levels of government | executive orders | ad designs and scripts, for 29 places | portrait backgrounds |
 
 ### Highlights
 
@@ -27,11 +27,181 @@ The game has been updated to **Version 1.8**. This update focuses primarily on h
 | **Your Slate** | Your own candidates in every seat |
 | **Help Others Win** | A campaign map for your allies |
 | **One Primary Day** | Every race in a state, one ballot |
-| **52 Ad Templates** | New looks, music and sounds |
+| **126 Ad Designs** | For 29 places, from lawns to phones |
 | **Track Records** | Win voters from both sides |
 | **New House Maps** | Redrawn in 2025 and 2026 |
 | **Both Chambers** | Side by side, caucus by caucus |
-| **Political Compass** | 45 labels you can move through |
+| **Political Compass** | 48 ideologies, linked to every caucus |
+| **Design Studio** | Every part of an ad or sign |
+| **Independents** | Pick a side to caucus with |
+| **Full-Screen Calls** | Every state, senator and governor |
+| **Portrait Backgrounds** | Capitol Hill, farms, cities, skies |
+
+### Every Big Call Fills the Screen
+
+![Every Big Call Fills the Screen](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/18-calls.jpg)
+
+When a state is called for President, the whole screen shows its outline, its electoral votes, both candidates, their share and the margin. So does every race for the Senate and for governor, and the House districts to watch, picked before the count from how each one votes, who holds it and who is running.
+
+- States called at the same moment share one screen, with each outline and its electoral votes
+- House races are marked as a bellwether, a swing district, a crossover district or an open seat
+- The running count for President, the Senate, the House or the governors stays along the bottom
+- Close one call, or skip them all. Choose all calls, only the biggest or none under Menu, Options
+
+### A Ticker That Picks a Winner
+
+![A Ticker That Picks a Winner](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/18-ticker.jpg)
+
+Two candidates share one bar and their numbers meet in the middle. While a race is open, a yellow panel rises from below with Too Early to Call or Too Close to Call. When it is called, the state turns the winner’s color, and the winner drives the other candidate off the bar.
+
+- Margins read the same everywhere, such as D +4.2 or R +4.2
+- President, Senate, House and Governors show two banners, with a thin line above them for seats called, leads and the number to reach
+- A news line runs along the bottom with the latest calls, close races and seats still to win
+- Slow Motion stretches out the closest moments
+
+### Election Night on the Big Screen
+
+![Election Night on the Big Screen](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/18-screen.jpg)
+
+TV coverage has a new look. A slim ticker moves through the presidency, the Senate, the House and the governors, and other winners slide across the map, Democrats from the left and Republicans from the right.
+
+- A national exit poll before the first results: the generic ballot or the race for President, how groups voted, the top issues and the direction of the country
+- The panel talks to each other, with more than 70 new exchanges built from the count
+- Five speeds, from Slow Motion to a whole night in a minute
+
+### A Workshop for Every Ad
+
+![A Workshop for Every Ad](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/18-ads.jpg)
+
+Making an ad now fits on one screen. See it where voters will see it, try other designs below, and set the place, the message, the look and the schedule in four short tabs. There are 29 places to run one, in three groups: Physical, Traditional and Digital.
+
+- Physical: billboards, yard signs, corflutes, posters, flyers, brochures, pamphlets and direct mailouts
+- Traditional: television, campaign broadcasts, radio, sponsored segments, newspapers, magazines and newsletters
+- Digital: organic posts, Facebook, Instagram, TikTok, X, display, banner and search ads, YouTube, connected TV and streaming
+- A test score, what helps or hurts, and what a week should bring, always in view
+
+### Design Studio
+
+![Design Studio](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/18-studio.jpg)
+
+Open any ad or campaign sign and change every part of it. Text boxes, portraits, scenes, fades, patterns, shapes and backgrounds can be moved, resized, turned, recolored or replaced.
+
+- 74 designs for signs, posters, posts, stories, mailers and banners, filled in with your face, your promises and your record
+- Highlight words, cut a portrait to a shape, or turn it black and white
+- Backgrounds blend two colors and carry their own artwork
+- Undo, layers, guides and your own pictures work as before
+
+### Independents Pick a Side
+
+![Independents Pick a Side](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/18-caucus.jpg)
+
+Win as an independent and you choose who to caucus with: Democrats, Republicans or neither. Caucusing opens committee seats, chairs and leadership races, and the party can back you when you run again, the way it does for independents in the real Senate.
+
+- Compare what each side offers before you decide, and set your terms
+- Results show you as Independent-D or Independent-R, and majorities count you with your side
+- Ask for the party’s backing, and it may stand down its own candidate
+- Vermont and Maine start with independent senators who caucus with Democrats
+
+### Hand Out the Gavels
+
+![Hand Out the Gavels](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/18-gavels.jpg)
+
+At the start of a session, pick your own committees. Lead your party in the chamber and you also name the chairs and the senior members. Everyone else can back a candidate for chair.
+
+- One table for every committee, with who wants each gavel and why
+- Ask for a seat, and see your odds before you do
+- You can change it later on the Committees page
+
+### Your Campaign Hits the Road
+
+![Your Campaign Hits the Road](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/18-travel.jpg)
+
+End a week and watch your candidate go. Presidents fly, statewide candidates take the bus, and local ones walk, from one stop to the next, with a trail behind them. Rivals are on the move too.
+
+- Works with Autopilot, by hand or with your team
+- Presidential primaries tour the states that vote next
+
+### What Stands Behind You
+
+![What Stands Behind You](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/18-behind.jpg)
+
+Choose the background of your portrait from 58: shades of your party, Capitol Hill, the White House, city skylines, small towns, farms, mountains, coasts and skies.
+
+- Under Appearance, Background, when you create a candidate or edit one
+
+### See Where the Vote Moved
+
+![See Where the Vote Moved](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/18-shift.jpg)
+
+Every general election map can now be colored by Shift: how far each state, county, district or precinct moved since the last comparable election, in five steps for each party. Exit polls show the same story by group, from two elections ago to now.
+
+- Under Color By on election night, and beside the map in every past election
+- Compares with the same office last time, or the last vote for President when there was none
+- Works on TV with the Shift Map button
+- Point at a county in a past election for every candidate’s votes and percentage
+
+### Election Night, Batch by Batch
+
+![Election Night, Batch by Batch](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/18-count.jpg)
+
+Votes now arrive the way they do in real life. Small counties post everything in one or two batches, big ones keep going past midnight, and the numbers hold still in between. Every race moves from Too Early to Call, to Too Close to Call or a lean, to a winner.
+
+- Point at any map for the share of votes counted, the winner in the party’s color and each candidate’s votes
+- The newest batch is named, and its counties flash on the map
+- See U.S. House, State House and State Senate results by district, county or precinct
+- State primaries fit on one board, with a graphic for the big races and groups that open and close
+
+### Draw a Line, Split a Precinct
+
+![Draw a Line, Split a Precinct](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/18-line.jpg)
+
+Line Cut splits every precinct along a straight line you draw. Each side gets its own name, people and votes, taken from the block groups on that side. Give a side to a district, or undo it.
+
+- Splits stay in your career, with every map you draw
+- Districts no longer have stray pieces: a precinct in several places is separated, and each loose bit joins the district around it
+- Works for Congress, both chambers and city wards
+
+### A Page for Every Chamber Election
+
+![A Page for Every Chamber Election](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/18-elections.jpg)
+
+The city council, the State House and Senate, the U.S. House and the U.S. Senate each get an election page. See who led each party, since when, how many seats they had, what they won and how far the vote moved.
+
+- Leader, leader’s seat and the date they took over, with a link to the vote that chose them
+- Seats before, won and gained, popular vote, percentage, swing and turnout
+- A map, the new seating chart and a table for every party
+- Step from one election to the next with the arrows
+
+### Housekeeping Comes First
+
+![Housekeeping Comes First](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/18-house.jpg)
+
+Every January a government settles its own affairs before it takes up bills. Members elect their leaders, fill the committees, vote on each chair and pass the budget. You can run for leadership or for a gavel while the seats are open.
+
+- A checklist on the Legislation page shows what is done and what is next
+- Every chair is elected, and you can see the votes
+- New members start with a committee seat
+- Works for the council, the legislature and Congress, and can be turned off in Options
+
+### Ads on Paper, on Streets and on Screens
+
+![Ads on Paper, on Streets and on Screens](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/18-outdoor.jpg)
+
+Every place reaches different voters, costs a different amount, and has its own scene and sound. A billboard goes up over the highway, corflutes hang on a fence, and a post lands on a phone.
+
+- Paste and brush for posters, turning pages for newspapers, a mallet for yard signs
+- Organic posts cost almost nothing, and reach the people who already follow you
+- Rivals buy them too
+
+### A Budget That Follows the Economy
+
+![A Budget That Follows the Economy](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/18-revenue.jpg)
+
+Growth, jobs, new residents and business now decide what a tax brings in. A good year leaves more than planned, and a recession leaves a hole. The difference goes to reserves or debt when the year ends.
+
+- A forecast for each tax, and a running count of how the year is going
+- Raise every department by the same amount, or set a cap that none can pass
+- Booms and recessions for the city, the state and the country
 
 ### A Record Voters Remember
 
@@ -81,8 +251,10 @@ Local, State and Federal each have a page with their chambers next to each other
 
 ![Find Your Place on the Compass](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/18-compass.jpg)
 
-Drag the marker across 45 schools of thought and your positions follow. The compass shows who likes where you stand, which issues put you there, and where caucuses and your voters are.
+The compass is a mosaic of 48 ideologies, from Social Democracy to National Conservatism. Drag the marker and your positions follow. Each part belongs to the caucuses that share its ideas, and some belong to several.
 
+- Color the compass by the caucuses of any party
+- Every caucus lists the ideologies at home there and the ones that overlap
 - Creating a candidate takes four steps, with one subject on each page
 - Party and caucus, compass and positions, strengths and flaws each have a page
 - A summary of your candidate stays beside every step
@@ -204,7 +376,14 @@ The character editor has new tabs for eyes, nose and mouth. There are 12 more ha
 - Mix These tries a new combination of one group at a time
 - People already in your career keep their faces
 
-### Added (31)
+### Added (42)
+
+**Maps**
+
+- Give wards, State House districts and State Senate districts new names at any time, without a new map
+- Color the state map by any election, with U.S. House, State House and State Senate votes for every year
+- Compare two of them and see who gained, down to the precinct
+- Point at a county, precinct or district for its people, growth, registration, income and race
 
 **Lawmaking**
 
@@ -228,7 +407,8 @@ The character editor has new tabs for eyes, nose and mouth. There are 12 more ha
 - Two to seven members per district, shared in proportion or won outright
 - Voting laws change turnout county by county
 - Exit polls for every general election: who voted and which way each group went, by race, gender, age and education
-- Election stories with a results card, a table and a map
+- Election stories say how many terms the winner has won, who lost a seat, which counties decided it and how far the vote moved
+- Stories on control of every chamber, on governors, and on where the country shifted
 - Archive pages with registered voters, turnout and its change beside the portraits
 - Primary night has one delegate table: share of the vote, total and gained, with bars that glide and circles that fly in from each state
 - A short primary summary with every candidate and state on one grid
@@ -243,7 +423,13 @@ The character editor has new tabs for eyes, nose and mouth. There are 12 more ha
 
 **Campaigns**
 
-- 32 new ad templates, 12 looks, 8 scenes, 11 pieces of music, opening and closing sounds, and narrators
+- Name your campaign and your PAC, or keep Last Name for Office
+- Pollsters with new names
+- Help allies while you run yourself, with hours split between your race, your friends and your office
+- Switch hours to allies by itself when your seat is safe
+- A thin weekly strip shows where your hours went and what they did
+- 32 new scripts for television and radio, 12 looks, 9 scenes, 11 pieces of music, opening and closing sounds, and narrators
+- Your party can back you, or an independent, in a race without its own candidate
 - Rivals make ads in their own style
 
 **Your Career**
@@ -255,10 +441,38 @@ The character editor has new tabs for eyes, nose and mouth. There are 12 more ha
 - Easy or Normal economy, and a setting for long-run growth
 - Options for filibusters, leaders’ influence, new bills and the archive
 
-### Changed (18)
+### Changed (35)
+
+**Caucuses**
+
+- Nationalist Republicans are now Right Populist Republicans
+- Greens and Libertarians have new names for their wings
+
+**Exit Polls**
+
+- One line for each group, with an arrow on the side it moved to, and a chart of how far each group shifted since the last election
+
+**Maps**
+
+- States use their two letters everywhere, such as TX and NC
+
+**Redistricting**
+
+- Set the population limit anywhere from 0% to 5%. The commission and the legislature follow it
+- Extreme maps for either party snake across county lines, precinct by precinct
+- Insets in reports carry the name of the city they show, and every big city gets one
+
+**Election Night**
+
+- Small buttons for play, pause, five speeds, the next poll closing and the end
+- A party that already led says Retain Control
+- Lists show the winner’s share without a margin
+- Races carry short names, such as NC Senate and NC Governor
+- One round check in the party’s color marks every winner, and a small tag such as DEM or REP follows each last name
 
 **Primaries**
 
+- The short summary has the same look as the primary page
 - No candidate in a contested primary wears party red or blue. Someone with no opponent wears the party color
 
 **Protégés**
@@ -269,9 +483,16 @@ The character editor has new tabs for eyes, nose and mouth. There are 12 more ha
 
 - The chief of staff report fits on one screen, with three charts and more to open
 - Percentages in the archive count valid votes only
+- Past elections spell out each party. Short tags such as DEM and REP are for election night
+- Winner banners use the full name of the race and the winner’s color
+
+**Budget**
+
+- Wealth fund earnings have their own line under Money In
 
 **Economy**
 
+- Numbers sit beside their rings and never run over them
 - Unemployment, poverty and minimum wages match each state in 2023
 - State income, sales, business and fuel taxes match real rates
 - The budget lists every tax, and law and budget use the same rates
@@ -287,7 +508,7 @@ The character editor has new tabs for eyes, nose and mouth. There are 12 more ha
 - Most states start with early voting, as they do in real life
 - When two or more advance from one primary, each is ticked and named with their party
 - Electoral votes read as E.V. in the winner’s color, with a circle beside each winner
-- U.S. House districts carry the letters of their state everywhere, such as T.X. District 12
+- U.S. House districts carry the letters of their state everywhere, such as TX District 12
 - The largest votes, percentage, delegates and E.V. in every results table are bold
 
 **People**
@@ -302,11 +523,24 @@ The character editor has new tabs for eyes, nose and mouth. There are 12 more ha
 
 - New pages for the Law Book, committees, votes, orders, caucuses and taxes
 
-### Fixed (12)
+### Fixed (20)
+
+**Maps**
+
+- Maps no longer stretch when you select something, on the web page, on TV or in the archive
+- Archive maps show every candidate when an independent or a third party finished near the top
+- The ring of seats no longer twists while results come in
 
 **Results**
 
+- Hover cards grow to fit, so a name, its party and the check stay on one line
+- Rejected ballots show their share of the turnout
 - Every statewide office and Propositions have their own button on election night
+
+**TV Coverage**
+
+- On a small window, race cards shrink to fit and no longer cover the commentary
+- Long comments show in full
 
 **Charts**
 
@@ -321,6 +555,7 @@ The character editor has new tabs for eyes, nose and mouth. There are 12 more ha
 
 - No more gaps or holes in campaign maps
 - Precinct groups no longer share a name
+- Campaign signs sit straight in the editor and on every card
 
 **Your Career**
 
