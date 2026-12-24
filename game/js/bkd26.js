@@ -60,11 +60,11 @@ bzAdd('Skies','lights','Northern Lights',()=>`${bzSky('#081630','#1d4a56')}${[['
 /* ---------- putting them behind people ---------- */
 const bzOld=backdrop,bzOf=p=>p&&p.look&&BKD[p.look.bkd]?p.look.bkd:null;
 backdrop=function(k,w,h,p){const b=(k=='party'||k=='studio')&&bzOf(p);return b?`<svg x="0" y="0" width="${w}" height="${h}" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">${BKD[b].f(p)}</svg>`:bzOld(k,w,h,p)};
-pv=(o=>()=>bzOf(mk)&&!(V.v=='make'&&V.lfl)?graphic('official',{...mk,id:-1,me:1},{bg:'party',title:(BG[mk.bg]||[''])[0]+' from '+mk.city+', '+AP[mk.st]}).svg:o())(pv);
+pv=(o=>()=>((mk.look||{}).bkd||V.mt=='look'&&V.lkt=='bkd')&&!(V.v=='make'&&V.lfl)?graphic('official',{...mk,id:-1,me:1},{bg:'party',title:(BG[mk.bg]||[''])[0]+' from '+mk.city+', '+AP[mk.st]}).svg:o())(pv);
 LKT_.push(['bkd','Background']);
 lookEd=(o=>function(p,q={}){if(V.lkt!='bkd')return o(p,q);const cur=bzOf(p)||'',h=(V.lkt='ext',o(p,q));V.lkt='bkd';const i=h.indexOf('<div class="seg lkt">'),j=h.indexOf('</div>',i)+6,gs=[...new Set(Object.values(BKD).map(b=>b.g))],pp=p.id===0||p===mk?p:{...p},th=(k,n,s)=>`<button type="button" class="raw" ${x('bkd',k)} aria-pressed="${cur==k}" title="${n}"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">${s}</svg><small>${n}</small></button>`;
  return h.slice(0,i)+`<div class="seg lkt">${LKT_.map(([k,n])=>`<button ${x('lkt',k)} aria-pressed="${k=='bkd'}">${n}</button>`).join('')}</div><div class="bkl">${gs.map(g=>`<h3>${g=='Party'?'Your Party':g}</h3><div>${g=='Party'?th('','Party Color',bzOld('party',400,500,pp)):''}${Object.entries(BKD).filter(([,b])=>b.g==g).map(([k,b])=>th(k,b.n,bzTh(k,pp))).join('')}</div>`).join('')}</div>`})(lookEd);
 const BKC=new Map,bzTh=(k,p)=>{const q=k+(BKD[k].g=='Party'?p.p:'');if(!BKC.has(q))BKC.set(q,BKD[k].f(p));return BKC.get(q)};
-Object.assign(A,{bkd(k){const p=lkP(),l={...p.look};if(k)l.bkd=k;else delete l.bkd;p.look=l;lxDone()}});
+Object.assign(A,{bkd(k){const p=lkP(),l={...p.look};l.bkd=k||'party';p.look=l;lxDone()}});
 // A new face keeps the background you chose
 for(const k of['lxf','face'])if(A[k])A[k]=(o=>function(...a){const p=k=='face'?mk:lkP(),b=bzOf(p);const r=o.apply(this,a);const q=k=='face'?mk:lkP();if(b){q.look={...(q.look||{}),bkd:b};lxDone()}return r})(A[k]);
