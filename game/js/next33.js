@@ -38,7 +38,8 @@ function resize(q,a){const k=q.k,s=G.st,D=PRE[s],n=q.n,old=chSeats(k).filter(z=>
  G.mv=(G.mv||0)+1;const cut=mem.filter(m=>to[m[1]]==null).length,add=n-mem.length+cut;
  say(`${k=='cc'?G.city+' now has '+n+' wards on its new map':chName('s',k)+' districts now follow the new map, with '+n+' seats'}. ${cut?`${cut} ${cut==1?'member whose seat was cut serves':'members whose seats were cut serve'} until January ${q.y+1}.`:add>0?`${add} new ${add==1?'seat opens':'seats open'} in the ${q.y} election.`:''}`,'law')}
 // Seats that are ending never go on a ballot again, and leave the books when the new members are sworn in
-up=(o=>(s,y)=>!(G&&G.gone&&G.gone.includes(s))&&o(s,y))(up);
+// A brand new seat is filled at the first election on the new map, whatever its usual cycle
+up=(o=>(s,y)=>!(G&&G.gone&&G.gone.includes(s))&&(o(s,y)||!!(G&&G.newS&&G.gnY&&G.gnY[s]===y&&G.newS.includes(s))))(up);
 function goneOut(){const Y=year(),d=z=>G.gnY&&G.gnY[z]!=null?Y>G.gnY[z]:Y%10==3;if(G.gone){for(const s of G.gone.filter(d)){const p=P(G.seats[s]);if(p&&p.o==s)p.o=null;delete G.seats[s];delete G.lean[s];if(G.gnN)delete G.gnN[s]}G.gone=G.gone.filter(z=>!d(z)||G.seats[z]!==undefined);if(!G.gone.length)G.gone=null}if(G.newS){G.newS=G.newS.filter(z=>!d(z));if(!G.newS.length)G.newS=null}if(G.gnY)for(const z in G.gnY)if(Y>G.gnY[z])delete G.gnY[z]}
 const goneN=s=>G&&G.gnN&&G.gnN[s]||null;
 seatName=(o=>function(s){return goneN(s)||o(s)})(seatName);dNum=(o=>s=>goneN(s)?String(goneN(s)).replace(/^.* City Council, /,'').replace(/ \(.*\)$/,''):o(s))(dNum);

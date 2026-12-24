@@ -134,7 +134,9 @@ WEEKLY.push(()=>{const m=me(),B=G.beh??={},o=myOff(),r=myRace(),n0=G.bh0??={};fo
  if(G.w%26==11){const l=Object.values(G.seats).map(P).filter(p=>p&&p.id&&(stOf(p.o)==G.st||['s','g','p'].includes(typ(p.o||'cc'))));for(let i=0;i<3&&l.length;i++){const p=pick(l);if(rnd()<.35)addTr(p,rnd()<(p.integ<45?.75:.4)?pick(TRNG):pick(['maker','trusted','listener','bridge','wise']))}}});
 /* ---------- the political compass ---------- */
 // Across: public on the left, market on the right. Up: order. Down: personal freedom
-const posXY=pos=>{const v=k=>(pos||{})[k]||0,x=(v('econ')*1.4+v('tax')*1.3+v('health')*1.1+v('labor')*1.1+v('hous')*.8+v('infra')*.6+v('env')*.7+v('edu')*.6)/7.6/3*100,y=(v('crime')*1.4+v('imm')*1.3+v('vote')*.9-v('gun')*.45-v('labor')*.15+v('edu')*.25-v('econ')*.2)/3.6/3*100;return[Math.round(clamp(x,-100,100)),Math.round(clamp(y,-100,100))]};
+const posXY=pos=>{const v=k=>(pos||{})[k]||0,x=(v('econ')*1.4+v('tax')*1.3+v('health')*1.1+v('labor')*1.1+v('hous')*.8+v('infra')*.6+v('env')*.7+v('edu')*.6)/7.6/3*100,y=(v('crime')*1.4+v('imm')*1.3+v('vote')*.9-v('gun')*.45-v('labor')*.15+v('edu')*.25-v('econ')*.2)/3.6/3*100;return[Math.round(posC(clamp(x,-100,100),0)),Math.round(posC(clamp(y,-100,100),1))]};
+// Ordinary platforms sit well inside the square. Only a full set of extreme views reaches the edge
+const posC=(v,a)=>{const p=Math.abs(v)/100;return v*(a?.55+.45*p**6:.68+.32*p**4)};
 const cmpOf=p=>p.id===0||p.pos?posXY(p.pos):[Math.round(clamp(p.ideo*1.05+(hsh('cx'+p.f)-.5)*24,-98,98)),Math.round(clamp((p.p=='L'?-48:p.p=='G'?-26:p.ideo*.42)+(hsh('cy'+p.f)-.5)*46,-98,98))];
 // key|label|across|up|small pull with urban, suburban, rural, seniors, young, working-class voters
 const IDL=Object.fromEntries(`marx|Marxist-Leninist|-96|70|0 -1.4 -1.2 -1 .6 .4
@@ -156,7 +158,7 @@ region|Regionalist|0|0|0 0 .5 .3 0 .3
 digi|Digital Libertarian|10|-62|.3 .3 -.2 -.5 1.1 -.1
 leftlib|Left-Libertarian|-46|-66|.4 0 -.2 -.4 .9 .1
 blue|Blue Dog|-10|20|-.3 .4 .8 .4 -.2 .4
-third|Third Way|-14|2|.2 .8 -.1 .2 0 0
+third|Third Way|-15|0|.2 .8 -.1 .2 0 0
 cent|Centrist|0|4|.1 .7 .1 .3 0 .1
 radcent|Radical Centrist|2|-14|.2 .6 -.1 0 .3 0
 techno|Technocrat|6|12|.3 .7 -.3 .1 .1 -.2
@@ -183,7 +185,7 @@ rpop|Right-Wing Populist|30|56|-.7 -.2 1.2 .4 -.2 1
 authnat|Authoritarian Nationalist|38|88|-1 -1.1 1.1 .3 -.7 .7
 theo|Theocratic Conservative|48|90|-1.1 -1 1.2 .8 -1 .3`.split('\n').map(l=>{const[k,n,x,y,b]=l.split('|');return[k,{n,x:+x,y:+y,b:b.split(' ').map(Number)}]}));
 const idNear=(c,n=6)=>Object.keys(IDL).map(k=>[k,Math.hypot(IDL[k].x-c[0],(IDL[k].y-c[1])*.8)]).sort((a,b)=>a[1]-b[1]).slice(0,n).map(z=>z[0]);
-const idOf=p=>{if(p.il&&IDL[p.il])return p.il;const c=cmpOf(p);let l=idNear(c,3);if(p.id!==0){if(p.p=='G')return'green';if(p.p=='D'){const S='AL AR GA KY LA MS NC OK SC TN TX WV'.split(' ').includes(p.st);if(S&&p.ideo>-34)return hsh('dl'+p.f)<.6?'blue':'southpop';l=l.filter(k=>IDL[k].x<14)}if(p.p=='R')l=l.filter(k=>IDL[k].x>4);return l[Math.floor(hsh('il'+p.f)*Math.min(2,l.length))]||(p.p=='D'?'modlib':p.p=='R'?'main':'cent')}return l[0]};
+const idOf=p=>{if(p.il&&IDL[p.il])return p.il;const c=cmpOf(p);let l=idNear(c,3);if(p.id!==0){if(p.p=='G')return'green';if(p.p=='D'){const S='AL AR GA KY LA MS NC OK SC TN TX WV'.split(' ').includes(p.st);if(S&&p.ideo>-34)return hsh('dl'+p.f)<.6?'blue':'southpop';l=l.filter(k=>IDL[k].x<14)}if(p.p=='R')l=l.filter(k=>IDL[k].x>4);return l[Math.floor(hsh('il'+p.f)*Math.min(2,l.length))]||(p.p=='D'?'modlib':p.p=='R'?'main':'cent')}if((p.p=='D'||p.p=='R')&&p.cau){const d=k=>Math.hypot(IDL[k].x-c[0],(IDL[k].y-c[1])*.8),q=idNear(c,99).find(k=>ilCau(p.p,k)==p.cau);if(q&&d(q)-d(l[0])<12)return q}return l[0]};
 const idName=p=>IDL[idOf(p)].n;
 cand=(o=>function(p,s){const c=o(p,s),b=IDL[idOf(p)].b,t=c.bl;for(let i=0;i<6;i++)t[i]+=b[i]*.7;for(const k of trOf(p)){const e=TR2[k];if(e&&e[3].bl)e[3].bl.forEach((v,i)=>t[i]+=v)}return c})(cand);
 /* ---------- family ---------- */
@@ -194,8 +196,8 @@ function newKid(g,n,wk,x={}){const K=kin(),m=me(),f=Math.floor(rnd()*1e9),sp=K.s
 const newSp=(o={})=>{const g=o.g||(me().g=='m'?'f':'m'),anc=o.anc||(rnd()<.62?me().anc:ancOf(G.st));return{n:pick(ANC[anc][g])+' '+pick(ANC[anc].s),g,anc,age:clamp(me().age+RI(-6,5),21,80),f:Math.floor(rnd()*1e9),bg:pick(JOBL()),tr:[pick(TRP),pick(TRP)].filter((v,i,a)=>a.indexOf(v)==i),cha:RI(40,78),int:RI(42,80),integ:RI(45,85),wk:G.w,...o}};
 // A spouse or grown child becomes a full person in the game
 function kinPol(k,o={}){if(k.id!=null&&P(k.id))return P(k.id);const m=me(),p=newPol(o.p||m.p,'cc',G.st,{n:k.n,g:k.g,anc:k.anc,f:k.f,age:o.age??(k.b!=null?kAge(k):k.age),cha:k.cha??Math.round(clamp(gs((m.cha+55)/2,9),25,95)),int:k.int??Math.round(clamp(gs((m.int+55)/2,9),25,95)),integ:k.integ??Math.round(clamp(gs((m.integ+58)/2,9),20,96)),ideo:Math.round(clamp(gs(m.ideo,14),-95,95)),fame:Math.max(2,m.fame*.12),r:85});p.look=k.look||p.look;p.kin=k.b!=null?'kid':'sp';if(k.bg)p.bg=k.bg;if(k.tr)p.tx=k.tr.slice();if((G.pty[m.p]||{}).k&&m.cau)p.cau=m.cau;k.id=p.id;return p}
-function kinProt(k){const p=kinPol(k);if(G.prot.some(q=>q.id===p.id))return{e:'Already a protégé.'};if(G.prot.length>=6)return{e:'You can mentor six people at a time.'};G.prot.push({id:p.id,loy:92,w:G.w,kin:1});p.r=90;say(p.n+' starts learning the work from you.','party');return{m:p.n+' is now your protégé.'}}
-recruit=(o=>function(id){const l=G.prot.filter(p=>!p.kin);if(l.length<5&&G.prot.length>=5){const all=G.prot;G.prot=l;const r=o(id);G.prot=[...all.filter(p=>p.kin),...G.prot];return r}return o(id)})(recruit);
+function kinProt(k){const p=kinPol(k);if(G.prot.some(q=>q.id===p.id))return{e:'Already a protégé.'};if(G.prot.filter(q=>!q.tk).length>=6)return{e:'You can mentor six people at a time.'};G.prot.push({id:p.id,loy:92,w:G.w,kin:1});p.r=90;say(p.n+' starts learning the work from you.','party');return{m:p.n+' is now your protégé.'}}
+recruit=(o=>function(id){const l=G.prot.filter(p=>!p.kin&&!p.tk);if(l.length<5&&G.prot.length>=5){const all=G.prot;G.prot=l;const r=o(id);G.prot=[...all.filter(p=>p.kin||p.tk),...G.prot];return r}return o(id)})(recruit);
 function kinWeek(){const K=kin(),m=me(),rp=G.rep&&G.rep[G.rep.length-1],home=rp&&(rp.a||[]).some(a=>a[0]=='@home')||(G.used||{}).a_home;K.hp=clamp((K.hp??60)+(home?3:-.35)-(G.stress>70?.4:0)-(myRace()?.12:0)+(K.hp<50?.12:0),0,100);if(K.sp||K.kids.length){G.stress=clamp(G.stress+(K.hp>65?-.7:K.hp<25?1:0),0,100);if(G.w%4==0)m.ap=clamp(m.ap+(K.hp>65?.18:K.hp<20?-.2:0),5,95)}
  if(K.sp){const a=K.sp.id!=null&&P(K.sp.id)?P(K.sp.id).age:K.sp.age,w=m.g=='f'?m.age:K.sp.g=='f'?a:99;if(K.due==null&&w<44&&w>19&&K.kids.length<6&&K.sp.g!=m.g&&rnd()<(K.try?.022:.0011)*(K.hp>45?1.2:.6)){K.due=G.w+39;G.q.push({t:'baby',k:'due'})}
   if(K.hp<8&&G.w-(K.sp.wk||0)>104&&rnd()<.015){G.q.push({t:'baby',k:'split',n:K.sp.n});(K.ex??=[]).push(K.sp.n);if(K.sp.id!=null&&P(K.sp.id))P(K.sp.id).kin=null;K.sp=null;K.hp=40;m.ap=clamp(m.ap-2,5,95);G.stress=clamp(G.stress+18,0,100)}}

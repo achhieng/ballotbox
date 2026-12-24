@@ -54,5 +54,11 @@ EVENTS.push(
 );
 /* ---------- a line about where a caucus fits you ---------- */
 newGame=(o=>function(c){const r=o(c);if(c&&c.ecd)(G.opt??={...OPT0,...SET.opt}).ecd=c.ecd;return r})(newGame);
-A.cauk=k=>{mk.cau=k;Snd.fx('tab');draw()};
-const cauWhy=(p,pos)=>{const v=cauFit(p,pos),c=(CAU[p]||[]).find(c=>c[0]==v);return c?`<p class="note cfit">Your positions fit the <b>${esc(c[1])}</b> best.${mk&&mk.cau&&mk.cau!=v?' '+btn('Join Them','cauk',[v],'q sm'):''}</p>`:''};
+// Caucus picker beside the positions. Choosing one here keeps every position as it is
+const NATL=new Set(['National Conservative','Right-Wing Populist','Paleoconservative','Authoritarian Nationalist','Theocratic Conservative']),ilC_={},ilCau=(p,k)=>ilC_[p+k]??=p=='R'&&NATL.has(IDL[k].n)?'nat':cauFit(p,posFrom(k)),
+ // A label and a caucus that agree: the closest label, or the closest one that belongs to the caucus the positions point to
+ ilFit=(p,pos)=>{const c=posXY(pos),L=idNear(c,99),D_=k=>Math.hypot(IDL[k].x-c[0],(IDL[k].y-c[1])*.8);if(p!='D'&&p!='R')return[L[0],cauFit(p,pos)];const X_=CAU[p].find(z=>{const q=cposOf(p,z[0]);return Object.keys(ISS).every(i=>q[i]==(pos[i]||0))}),F=X_?X_[0]:cauFit(p,pos);if(ilCau(p,L[0])==F)return[L[0],F];const m=L.find(k=>ilCau(p,k)==F);return m&&(X_||D_(m)-D_(L[0])<12)?[m,F]:[L[0],ilCau(p,L[0])]},
+ cauBest=m=>m.il&&IDL[m.il]&&(m.p=='D'||m.p=='R')?ilCau(m.p,m.il):m.pos?ilFit(m.p,m.pos)[1]:cauFit(m.p,m.pos);
+const cauPick=m=>{const l=CAU[m.p];if(!l)return'';const f=cauBest(m),c=m.cau||f,n=l.find(z=>z[0]==f),W=isM(m.p)?'Faction':'Caucus';return`<div class="cpk"><div class="row sp"><h3>${W}</h3>${c!=f?btn('Set to Best Match','cauk',[f],'q sm'):''}</div><div class="cpkg">${l.map(z=>`<button class="raw cupb" ${x('cauk',z[0])} aria-pressed="${c==z[0]}"><i style="background:${rgb(z[4])}"></i><span><b>${esc(z[1])}</b><small>${z[0]==f?'Best match for your positions':z[0]==c?'Your choice':'Set as your '+W.toLowerCase()}</small></span></button>`).join('')}</div>${c!=f?`<p class="s">Your positions fit the ${esc(n[1])} best. You can still sit with a different ${W.toLowerCase()}, but its members will trust you less at first.</p>`:''}</div>`};
+// Your own choice stays put when you move the sliders. Best Match goes back to following them
+A.cauk=k=>{mk.cau=k;mk.ck=k==cauBest(mk)?0:1;Snd.fx('tab');draw()};

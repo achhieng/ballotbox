@@ -6,7 +6,7 @@ OPTR.push(['Lawmaking',[
  ['inc','Trust It Takes to Win a Vote','The price of a sure yes or no',[['l','Low'],['n','Normal'],['h','High']]],
  ['cst','Your Committee Work','Votes and hearings in committees you sit on',[['a','Ask Me'],['s','Staff Decide']]],
  ['avt','When You Have Taken a Position','Your own floor votes',[['k','Still Ask Me'],['a','Vote That Way']]],
- ['clp','Filibusters on Bills You Oppose','As a senator',[[0,'Keep Talking'],[1,'Let It Have a Vote']]],
+ ['clp','Filibusters on Bills You Oppose','As a Senator',[[0,'Keep Talking'],[1,'Let It Have a Vote']]],
  ['arc','Keep Decided Bills For','Your own are kept forever',[['0.5','6 Months'],['1','1 Year'],['4','4 Years'],['99','Forever']]]]],
  ['How Voters Judge Big Votes',[
  ['apx','Presidents, Governors and Mayors','When a major bill is signed or dies',[['o','Off'],['l','Small'],['n','Normal'],['h','Large']]],

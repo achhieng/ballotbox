@@ -17,11 +17,11 @@ function sysOf(s){const t=typ(s),S=stOf(s),l=OFF[t].l,W=G.law||{c:{},s:{},f:{}},
  if(ch)ch=(l=='c'?W.c.ch:l=='s'?W.s.ch:W.f.ch)||'smd';return{g,ch}}
 // Party primaries counted by ranked choice: all of Maine's, and New York City's
 let priRcv=s=>{const t=typ(s);return t!='p'&&(['cc','my'].includes(t)?G.city=='New York':stOf(s)=='ME')};
-// State primary days: presidential years, midterm years, and the few states that vote in odd years
+// State primary days. In presidential years every office in a state votes on the day of its presidential primary. Cities join the state when it votes in an odd year
 const pd_=t=>Object.fromEntries(t.split(' ').map(q=>{const[s,d]=q.split(':');return[s,d.split('/').map(Number)]}));
-const PD4=pd_('AL:3/5 AR:3/5 CA:3/5 NC:3/5 TX:3/5 MS:3/12 IL:3/19 OH:3/19 PA:4/23 IN:5/7 MD:5/14 NE:5/14 WV:5/14 GA:5/21 ID:5/21 KY:5/21 OR:5/21 IA:6/4 MT:6/4 NJ:6/4 NM:6/4 SD:6/4 ME:6/11 NV:6/11 ND:6/11 SC:6/11 OK:6/18 VA:6/18 CO:6/25 NY:6/25 UT:6/25 AZ:7/30 TN:8/1 KS:8/6 MI:8/6 MO:8/6 WA:8/6 HI:8/10 CT:8/13 MN:8/13 VT:8/13 WI:8/13 AK:8/20 FL:8/20 WY:8/20 MA:9/3 DE:9/10 NH:9/10 RI:9/10 LA:10/8');
 const PD2=pd_('AR:3/3 NC:3/3 TX:3/3 MS:3/10 IL:3/17 IN:5/5 OH:5/5 NE:5/12 WV:5/12 LA:5/16 AL:5/19 GA:5/19 ID:5/19 KY:5/19 OR:5/19 PA:5/19 CA:6/2 IA:6/2 MT:6/2 NJ:6/2 NM:6/2 SD:6/2 ME:6/9 NV:6/9 ND:6/9 SC:6/9 OK:6/16 VA:6/16 NY:6/23 MD:6/30 UT:6/23 CO:6/30 AZ:7/21 KS:8/4 MI:8/4 MO:8/4 WA:8/4 TN:8/6 HI:8/8 CT:8/11 MN:8/11 VT:8/11 WI:8/11 AK:8/18 FL:8/18 WY:8/18 MA:9/1 DE:9/8 NH:9/8 RI:9/8'),PD1={KY:[5,16],MS:[8,8],LA:[10,14],VA:[6,17],NJ:[6,6]};
-function primW(s,y){const t=typ(s);if(t=='cc'||t=='my')return weekOf(y,9,secondTue(y,9));if(t=='p')return weekOf(y,6,4);const S=stOf(s),d=(y%2?PD1:y%4?PD2:PD4)[S]||[6,secondTue(y,6)];return S=='LA'&&OFF[t].l!='f'&&y%2==0?weekOf(y,10,8):weekOf(y,d[0],d[1])}
+const PDP=Object.fromEntries(PCAL.flatMap(([m,d,l])=>l.split(' ').map(s=>[s,[m,d]])));
+function primW(s,y){const t=typ(s);if(t=='cc'||t=='my')return y%2&&PD1[G.st]?weekOf(y,...PD1[G.st]):weekOf(y,9,secondTue(y,9));if(t=='p')return weekOf(y,6,4);const S=stOf(s),d=(y%2?PD1:y%4?PD2:PDP)[S]||[6,secondTue(y,6)];return weekOf(y,d[0],d[1])}
 /* ---------- electoral votes by district in Maine and Nebraska ---------- */
 const EVDS=['ME','NE'];let evDist=S=>EVDS.includes(S)?ST[S].h:0;
 function distEV(r,S){const n=evDist(S);if(!n)return;const L=[...Array(n)].map((_,i)=>G.lean['h-'+S+'-'+(i+1)]||0),a=sum(L)/n;r.ed=r.ed||{};L.forEach((l,i)=>r.ed[S+'-'+(i+1)]=Math.round(clamp(r.sr[S]+(l-a),3,97)*10)/10)}

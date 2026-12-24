@@ -101,7 +101,7 @@ NAV.maps[1].push(['cmp','Compare']);
 const navSh=()=>{const l=NAV.maps[1],i=l.findIndex(q=>q[0]=='shf'),on=!!G&&!!op('shed');if(on&&i<0)l.push(['shf','Shift Editor']);else if(!on&&i>=0){l.splice(i,1);if(V.s&&V.s.maps=='shf')V.s={...V.s,maps:'local'}}};
 draw=(o=>function(){navSh();return o()})(draw);
 VIEW.maps=(o=>()=>{const s=sub();return s=='cmp'?vCmp():s=='shf'?vShift():o()})(VIEW.maps);
-OPTR.unshift(['History and Voters',[['his','Follow Real Elections','2024 and 2026 end the way they did, except in races you run in',ONOFF]]]);
+OPTR.unshift(['History and Voters',[['his','Follow Real Elections','2024 and 2026 end the way they did, with the new House maps states drew in between, and Democrats win back the White House in 2028. Races you run in stay open',ONOFF]]]);
 {const g=OPTR[0][1],w=OPTR[1][1],i=w.findIndex(q=>q[0]=='vs');if(i>=0)g.push(w.splice(i,1)[0]);g.push(['cpr','City Primaries','Who picks the candidates for mayor and council',[['p','Party Primaries'],['r','Each City’s Rules']]],['red','New Districts','When a new map can be filed',[['c','After Each Census'],['a','Any Time']]],['shed','Shift Editor','Advanced. Move any state, county or precinct by hand, under Maps',ONOFF])}
 A.opt=(o=>function(k,v){o(k,v);if(!G)return;if(k=='his'&&v&&hisStep())applyTrend();if(k=='his'||k=='shed')optRe();if(k=='shed'&&v)toast('The Shift Editor is now under Maps.')})(A.opt);
 // The redistricting desk says when a new map can count

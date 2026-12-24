@@ -13,7 +13,7 @@ function wordNames(s,a,n,st='auto'){const D=PRE[s],z=Array.from({length:n},()=>(
 distNames=function(s,a,n){try{return wordNames(s,a,n,typeof RD!='undefined'&&RD&&RD.s==s&&RD.as===a&&RD.ns||V.rns||'auto')}catch(e){return Array(n).fill('')}};
 // Districts can be known by their names alone
 const nmWord=(t,s=G&&G.st)=>{if(!G||s!=G.st||!(G.nmw||{})[t])return null;const m=t=='h'?G.mapx[s]&&G.mapx[s].nm:G.mapx2[t]&&G.mapx2[t].nm;return m||null};
-dName=(o=>(t,s,n)=>{const L=nmWord(t,s);if(!L)return o(t,s,n);const v=L[t=='h'?+n:+dShrt(n)-1];return v?PB(s)+(t=='h'?' U.S. House, ':t=='sh'?' House, ':s=='NE'?' Legislative, ':' Senate, ')+v:o(t,s,n)})(dName);
+dName=(o=>(t,s,n)=>{const L=nmWord(t,s);if(!L)return o(t,s,n);const v=L[t=='h'?+n:+dShrt(n)-1];return v?(t=='h'?pb2(s):PB(s))+(t=='h'?' U.S. House, ':t=='sh'?' House, ':s=='NE'?' Legislative, ':' Senate, ')+v:o(t,s,n)})(dName);
 dTown=(o=>s=>nmWord(typ(s),stOf(s)||G.st)?'':o(s))(dTown);
 /* ---------- which states hand the pen to a commission ---------- */
 const CMP_=POL.findIndex(p=>p.n=='Independent redistricting commission'),isCmn=(s=G.st)=>COMMISSION.includes(s)||s==G.st&&CMP_>=0&&!!inForce('s',CMP_);

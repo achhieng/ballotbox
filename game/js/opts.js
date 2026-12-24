@@ -19,7 +19,7 @@ Object.assign(A,{opt(k,v){opSet(k,v);Snd.fx('tab');if(k.startsWith('pt')||k=='re
  optn(k,v){if(v){for(const z of['contest','primary','general'])setNw(z,(SET.nwo||{})[z]||'ask')}else{SET.nwo={...(SET.nw||{})};for(const z of['contest','primary','general'])setNw(z,'off')}Snd.fx('tab');optRe()},opts(k,v){if(k=='pnight'){SET.pn=v;if(G)G.pnight=v}else if(k=='dba'){if(G)G.dba=v;SET.dba=v}else SET[k]=v;setSave();if(G)save();Snd.fx('tab');optRe()},optz(){optDlg()}});
 /* ---------- nights that are switched off ---------- */
 queue=(o=>function(){if(G&&G.q.length&&teamOn()&&(G.q[0].t=='event'||G.q[0].t=='debate')){teamQ();save()}return o()})(queue);
-askN=(o=>function(q){if(!q)return o(q);const m=nwS(q.k),E=EV(q.k);if(E&&m=='off'){G.q.shift();if(E.pres)popClinch(E);else toast((q.k=='primary'?'Primary':'Election')+' results are in. See them under Elections, Results.');return queue()}if(E&&m=='tv'){shut();return goNight(q.k,1)}return o(q)})(askN);
+askN=(o=>function(q){if(!q)return o(q);const m=nwS(q.k),E=EV(q.k);if(E&&m=='off'){G.q.shift();if(E.pres)popClinch(E);if(!E.pres||E.mix)toast((q.k=='primary'?'Primary':'Election')+' results are in. See them under Elections, Results.');return queue()}if(E&&m=='tv'){shut();return goNight(q.k,1)}return o(q)})(askN);
 DQ.ballot=(o=>q=>{if(SET.bal===0){G.q.shift();return queue()}return o(q)})(DQ.ballot);
 popRes=(o=>function(E){if(SET.rcd===0)return;return o(E)})(popRes);
 /* ---------- a party logo of your own ---------- */
