@@ -2,7 +2,7 @@ Fonts used by The Ballot Box
 
 SIL Open Font License 1.1 (https://openfontlicense.org):
 Libre Franklin, Source Serif 4, Barlow, Barlow Condensed, Bebas Neue, Montserrat, Archivo, Archivo Black, Oswald,
-Playfair Display, Kaushan Script, Rubik, Big Shoulders Display, League Spartan, Bowlby One, Anton,
+Playfair Display, Mrs Saint Delafield, Kaushan Script, Rubik, Big Shoulders Display, League Spartan, Bowlby One, Anton,
 Alfa Slab One, Lobster, Pacifico, Abril Fatface, Righteous, Bungee, Saira Stencil One, Shrikhand, Rye, Monoton, Passion One.
 
 Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0):
