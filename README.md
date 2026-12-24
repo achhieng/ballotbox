@@ -4,14 +4,14 @@
 
 ## [▶ Play now in your browser](https://achhieng.github.io/ballotbox/)
 
-**Version 1.7.** A turn-based game of American politics. Start on a city council, or anywhere else, and work toward the White House.
+**Version 1.8.** A turn-based game of American politics. Start on a city council, or anywhere else, and work toward the White House.
 
 - Real states, counties, precincts, districts and election rules, starting in 2023, with fictional politicians
 - 2024 and 2026 end the way they really did, then every county keeps moving with policy, government and the mood of the country
 - Compare any two elections on the map, down to the precinct
 - Precinct-level election nights, ranked-choice counts, debates, ads, endorsements and TV coverage
 - Characters with families, traits and reputations, drawn in detail and yours to edit
-- A working economy, with state debt, reserves, a wealth fund and a screen that shows what drives every number
+- A working economy, with ten income groups, 36 taxes, income tax brackets, tariffs, a Federal Reserve, debt, reserves and a screen that shows what drives every number
 - Voters who join, leave and switch parties, and parties that move to win them back
 - A swearing-in for every office, conventions with roll calls, and speeches at the podium
 - The Elected Times, a newspaper about your bills, races and rivals, with search and tags
@@ -20,7 +20,8 @@
 - An archive of every primary and general election, with large maps and map modes
 - A House vote for President, state by state, when nobody reaches 270
 - A campaign you can run by hand, share with your team, or leave on Autopilot
-- 286 policies for city, state and federal government, with vetoes, overrides and court rulings
+- 387 policies for city, state and federal government. Build bills in sections, change or repeal any law, and take them through committees, filibusters, live roll calls, vetoes and the courts
+- Committees and caucuses you can join and lead, and executive orders for mayors, governors and presidents
 - A redistricting tool that splits precincts along Census block group lines, follows highways and rivers, tests a map against hundreds of neutral ones, and prints official maps
 - Redraw the U.S. House, State House, State Senate or city council whenever your party has the votes, starting with the next election
 - Sign studio, ad studio and yearly budgets
@@ -47,7 +48,7 @@ The installers are not signed, so your computer will warn you the first time.
     npm run win      # Windows installer in dist/, run on Windows
     npm run mac      # Mac disk image in dist/, run on a Mac
 
-Or open the **Actions** tab, choose **Build installers** and press **Run workflow**. It builds both on GitHub. To make a new release, change the version in `package.json` and push a tag such as `v1.8.0`.
+Or open the **Actions** tab, choose **Build installers** and press **Run workflow**. It builds both on GitHub. To make a new release, change the version in `package.json` and push a tag such as `v1.9.0`.
 
 To remove the security warnings, buy a Windows code-signing certificate and an Apple Developer membership, then add the credentials that electron-builder asks for.
 
@@ -92,7 +93,10 @@ The game is plain JavaScript with no build step. `game/index.html` loads the scr
 | `cut17`, `bg17`, `red17` | Splitting precincts along block group lines, and the Refine, Analyze and map file tools of the redistricting desk |
 | `rep17` | Partisan lean maps, official maps and page layout in the boundary reports |
 | `char17`, `prot17` | Your own money in campaigns, the Values and Positions editor, and the seat picker for protégés |
-| `log17` | What each update brought |
+| `com18`, `leg18`, `cau18`, `book18` | Committees, bills with several sections, votes and filibusters, caucuses, the bill builder, the Law Book and the archive |
+| `tax18`, `pol18`, `exo18` | Income groups, the tax code, the Federal Reserve and other measures, new policies, and executive orders |
+| `elx18`, `face18`, `gen18`, `opt18` | Ranked-choice and multi-member rules, the redistricting commission, more face options, protégés and turnout, and options with fixes for older saves |
+| `log18` | What each update brought |
 | `nightmap` | Web results menu, district zoom and locator map. Loads last and starts the game |
 | `moves` | Compare Elections, Voter Shifts and the Shift Editor |
 | `opts` | Options, party logos, the start screen and the version number |
@@ -106,6 +110,7 @@ The game is plain JavaScript with no build step. `game/index.html` loads the scr
 - **County, congressional and state legislative borders:** US Census Bureau (public domain), partly through us-atlas.
 - **Block groups:** borders, 2020 population, race and income from the US Census Bureau (public domain). Votes inside a split precinct are estimates.
 - **Highways and neighboring land:** Natural Earth (public domain).
+- **State taxes and wages in 2023:** income and sales tax rates from the Tax Foundation, minimum wages from the U.S. Department of Labor and state agencies. Business and fuel taxes are rounded.
 - **Party registration:** Ballotpedia, June 2025.
 - **County results:** certified presidential results, compiled by Tony McGovern and contributors, 2016 to 2024.
 - **Real results for 2024 to 2026:** Wikipedia, CC BY-SA 4.0. Names of real candidates are not used.

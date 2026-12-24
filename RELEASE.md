@@ -1,153 +1,168 @@
-# 1.7 Block by Block
+# 1.8 The People’s Business
 
-![Version 1.7: Block by Block](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/17-hero.jpg)
+![Version 1.8: The People’s Business](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/18-hero.jpg)
 
-The game has been updated to **Version 1.7**. This update focuses primarily on the redistricting tool, adding precincts that split along Census block group lines, straighter maps that follow highways and rivers, and tools that test a map, and adding more: official maps in every report, a seat picker for protégés, editable values and positions, and savings that stay with you.
+The game has been updated to **Version 1.8**. This update focuses primarily on how laws are made, adding bills with several parts, real committees with chairs, filibusters, live roll calls and executive orders, and adding more: a rebuilt tax code and economy, a stronger voice in redistricting, caucuses you can join, and many more ways to draw a face.
 
-| **182,000** | **111,000** | **1,500** | **12** |
+| **387** | **68** | **36** | **29** |
 | :---: | :---: | :---: | :---: |
-| precincts, now with 2020 census people | of them can split into smaller parts | neutral maps to compare yours with | issues you can now edit for anyone |
+| policies, with 592 settings | committees across five kinds of chamber | taxes at three levels of government | executive orders |
 
 ## Highlights
 
 | | |
 | --- | --- |
-| **Split Precincts** | Cut along block group lines |
-| **Follow the Land** | Highways and rivers become borders |
-| **Smooth My Map** | Straightens every edge at once |
-| **Is It Fair?** | Compare with neutral maps |
-| **Official Maps** | Added once a plan is law |
-| **Seat Picker** | Incumbent, margin and odds together |
-| **Edit Anyone** | Values, money and positions |
-| **Your Money** | Savings carry into every race |
+| **Build a Bill** | Up to eight sections, saved drafts |
+| **The Law Book** | Change or repeal any law |
+| **Committees** | Join one, or run to lead it |
+| **Live Roll Calls** | Watch every member vote |
+| **The Tax Code** | Ten income groups and ten brackets |
+| **Executive Orders** | Tariffs and more, with a signature |
+| **Your Map, Your Case** | Lobby the redistricting commission |
+| **New Faces** | Eyes, brows, hair and more |
 
-## Precincts Now Split
+## Bills Are Built in Sections
 
-![Precincts Now Split](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/17-split.jpg)
+![Bills Are Built in Sections](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/18-bill.jpg)
 
-A precinct used to be the smallest piece of a map. Now most of them can split along Census block group lines, which follow streets, highways and water. Pick the Split tool and select a precinct, or paint with the new Block Group brush and only the part under it changes hands.
+One bill can now make new laws, change the numbers in old ones and repeal others. Add up to eight sections, name the act, and watch both chambers react as you write. The Law Book lists every rule in force in your city, state and country, and starts a change or a repeal in one step.
 
-- Dashed lines preview the cut before you make it
-- Every part keeps its own people, votes, race and income
-- Older maps, saved drafts and laws keep their lines
+- Save a bill for later and finish it when you are ready
+- Decided bills move to the Archive, and your own stay there for good
+- Unpopular sections cost votes, and good ones win them back
+- Other members now write bills with several parts too
 
-## Lines That Follow the Land
+## Committees Decide What Moves
 
-![Lines That Follow the Land](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/17-smooth.jpg)
+![Committees Decide What Moves](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/18-chair.jpg)
 
-Smooth My Map takes any map and moves its edges onto straight streets, highways and rivers. It splits only the precincts it needs, keeps the same winners, and evens out the population on the way.
+Every bill goes to the committee that covers its subject before the floor sees it. Committees are based on real ones in Congress and in each state, and their seats follow the size of the chamber and the balance between the parties. Win the gavel and you choose which bills get a vote.
 
-- Highways and rivers can be shown on the map
-- A slider sets how strongly borders follow them
-- Fix Precincts in Pieces separates precincts that lie in more than one place
-- Keep Improving searches on from your own map for up to a minute
+- Ask for a seat, then run for chair or ranking member
+- Vote in committee, cut a section or hold a bill
+- Members can force a bill out with a discharge petition
+- Growing or shrinking a chamber changes its committees
 
-## Test a Map Before a Judge Does
+## Every Vote Has a Reason
 
-![Test a Map Before a Judge Does](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/17-analyze.jpg)
+![Every Vote Has a Reason](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/18-roll.jpg)
 
-The new Analyze tab shows the chance to win each seat, the seats each party can expect and the points a judge would raise. Draw Neutral Maps makes hundreds of maps that never look at votes and shows where yours falls among them.
+Members weigh their views, their voters, their leaders, the cost and their trust in you. Spend that trust to win one vote, or win over a leader and bring along everyone who follows. Then watch the roll call name by name, or skip to the end.
 
-- A table of every district with race, margin and shape
-- Goals for Black, Hispanic or all minority districts
-- Partisan maps can be Plausible or have No Limits
-- Open and save maps as GeoJSON files
+- Senate bills need 60 votes to end debate, unless they are budget reconciliation bills
+- You can change that rule with a bill, or turn it off
+- The vice president breaks ties
+- Protégés vote your way at every level of government
+- Big votes change how voters see the people who cast them
 
-## Official Maps
+## Who Earns, Owns and Pays
 
-![Official Maps](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/17-official.jpg)
+![Who Earns, Owns and Pays](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/18-tax.jpg)
 
-When a plan becomes law, its report gains an appendix of official maps: one for the whole state and one for each district or region, with counties, highways, rivers, towns, a grid and a scale. Every report also has maps colored by partisan lean, before and after.
+The tax code and the economy have been rebuilt. Households are split into ten groups, and every tax falls on them in its own way. Income taxes have up to ten brackets. Bills show who pays more and who pays less before you introduce them.
 
-- Every district is fully closed, along state borders and the coast
-- A sheet list with page numbers
-- Long tables move to a new page and never run into the text below
-- Print or save the whole report as a PDF
+- 14 new federal taxes and 9 new state taxes, from wealth to cannabis
+- Basic income, a negative income tax, and more settings for Medicare and Social Security
+- Output, inflation, business climate, poverty, inequality and a Democracy score
+- A Federal Reserve with twelve voters, and governors the president names
+- Debt larger than the economy raises interest rates
 
-## Choose a Seat for a Protégé
+## Executive Orders
 
-![Choose a Seat for a Protégé](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/17-seats.jpg)
+![Executive Orders](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/18-orders.jpg)
 
-Every seat your protégé could run for is now in one list. Select one to see who holds it, whether they are running again, the last margin, the margin today, who else is in the race and the odds in both rounds.
+Presidents, governors and mayors can act alone. Set tariffs, lift pay for contractors, protect land, freeze hiring or pause evictions. Orders work at once, but a court can stop them and the next leader can cancel them.
 
-- Search, sort and filter by level or open seats
-- A map of the seat beside its numbers
-- Send them with or without your endorsement
+- Each order has its own settings, costs and supporters
+- Other leaders sign and cancel orders too
 
-## Edit Values and Positions
+## Make the Case for Your Map
 
-![Edit Values and Positions](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/17-edit.jpg)
+![Make the Case for Your Map](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/18-map.jpg)
 
-Edit Character has two new tabs. Values changes skills, approval, name recognition, political capital and money. Positions changes where you stand on all twelve issues, for yourself or for anyone else.
+Independent commissions now take your map as a fourth plan. Meet each commissioner, testify at the hearing and lobby the chambers before they vote. You can also tell the commission how to draw.
 
-- Open it from your picture, then Edit Character
-- Works on spouses, children, protégés and rivals
+- State Senate seats made of one, two or three whole House districts
+- Choose the number of seats and the rules for population, counties and shape
+- Multi-member districts are grouped for you, and follow every change to the map
+- New election rules reopen the maps
 
-### Added (14)
+## More Ways to Look Like You
 
-**Redistricting**
+![More Ways to Look Like You](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/18-faces.jpg)
 
-- Block Group brush and Split tool
-- Refine and Analyze tabs
-- Highway and block group layers
-- Colors by income, and race by precinct instead of by county
-- Goals for minority representation
-- Safe Margin for partisan maps
+The character editor has new tabs for eyes, nose and mouth. There are 12 more hairstyles, highlights, 6 new eye shapes, 4 new face shapes, new glasses, beards and makeup, and sliders for the size, spacing and height of each feature.
 
-**Reports**
+- Mix These tries a new combination of one group at a time
+- People already in your career keep their faces
 
-- Partisan lean maps before and after
-- The vote in every precinct under the new lines
-- Official maps for each district or region
+### Added (16)
+
+**Lawmaking**
+
+- 73 new policies, all with their own settings
+- Tariffs, tax credits and corporate deductions as laws
+- A Senate rule on ending debate that members can vote to change
+- Governors, presidents and mayors gain or lose approval with big bills
+
+**Caucuses**
+
+- Seating charts show each caucus, and selecting one opens its leader, deputy and members
+- Choose your caucus when you win a seat, and run to lead it
+
+**Elections**
+
+- Ranked choice for primaries, general elections or both, with rules for ballots and offices
+- Two to seven members per district, shared in proportion or won outright
+- Voting laws change turnout county by county
+
+**Protégés**
+
+- Write the budget with a protégé who is mayor, governor or president
+- Move a protégé to another state
+- A message when a protégé retires, with their office and a link to their profile
+
+**Your Career**
+
+- 12 new challenges from people at home
+- Positions show which caucus fits you best
+- Easy or Normal economy, and a setting for long-run growth
+- Options for filibusters, leaders’ influence, new bills and the archive
+
+### Changed (8)
+
+**Economy**
+
+- Unemployment, poverty and minimum wages match each state in 2023
+- State income, sales, business and fuel taxes match real rates
+- The budget lists every tax, and law and budget use the same rates
+
+**Elections**
+
+- Most states start with early voting, as they do in real life
+- When two or more advance from one primary, each is ticked and named with their party
 
 **People**
 
-- Seat picker with incumbent, margins and odds
-- Values and Positions in the character editor
-- Held By, margins and See Every Seat when a protégé asks to move up
+- New prospects share your party and most of your views
 
-**Campaigns**
+**Charts**
 
-- Choose how much of your savings to put in when you file
-- Put more in or take it back under Campaign, Money
+- Long histories draw as clean lines without dots
 
-### Changed (6)
+**How-To**
+
+- New pages for the Law Book, committees, votes, orders, caucuses and taxes
+
+### Fixed (2)
 
 **Redistricting**
 
-- Precinct populations come from the 2020 census, so districts start close to equal
-- Maps with small districts split the largest precincts first
-- A smaller hover card while you paint
-- Drawing starts faster in large states
+- Commissions can build State Senate districts from House districts
 
-**Updates**
+**Elections**
 
-- Versions count 1.0, 1.1, 1.2 and so on. 1.3.1 is now 1.4, 1.3.2 is 1.5 and 1.3.3 is 1.6
-- Every update has its own page with pictures
-
-### Fixed (7)
-
-**Screens**
-
-- Pages and pop-ups stay where they are when you select something, instead of jumping back to the top
-
-**Money**
-
-- Starting money no longer disappears when you file for a race
-- Winners get back all of their own unspent money
-
-**Reports**
-
-- Text and tables no longer overlap at the bottom of a page
-
-**People**
-
-- Name recognition set at the start stays where you put it
-- One lost local race no longer makes you famous across the country
-
-**Maps**
-
-- Districts already in several pieces are joined when you smooth a map
+- Primaries that send two people forward no longer say that one of them won
 
 Careers from 1.0 and later keep working.
 
