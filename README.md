@@ -15,15 +15,17 @@
 - A working economy, with ten income groups, 36 taxes, income tax brackets, tariffs, a Federal Reserve, debt, reserves and a screen that shows what drives every number
 - Voters who join, leave and switch parties, and parties that move to win them back
 - A swearing-in for every office, conventions with roll calls, and speeches at the podium
-- The Elected Times, a newspaper about your bills, races and rivals, with search and tags
+- The Elected Times, a newspaper about your bills, races and rivals, with search, tags and long stories about upsets, landslides and long droughts
+- 57 I Voted sticker designs for every state
 - Rivals who read the race, change plans, answer your ads and make mistakes
 - Polls, trends and projected county maps for every state's presidential primary
 - An archive of every primary and general election, with large maps and map modes
 - A House vote for President, state by state, when nobody reaches 270
-- A campaign you can run by hand, share with your team, or leave on Autopilot
+- A campaign you can run by hand, share with your team, or leave on Autopilot, with 59 things that can happen on the trail
+- A campaign map for helping other people: plan a week of stops and travel with the candidates you back
 - 387 policies for city, state and federal government. Build bills in sections, change or repeal any law, and take them through committees, filibusters, live roll calls, vetoes and the courts
 - Committees and caucuses you can join and lead, and executive orders for mayors, governors and presidents
-- A redistricting tool that splits precincts along Census block group lines, follows highways and rivers, tests a map against hundreds of neutral ones, and prints official maps
+- A redistricting tool that splits precincts along Census block group lines, follows highways and rivers, tests a map against hundreds of neutral ones, and prints official maps. Named drafts, Senate seats built from any House map, and one bill for every chamber
 - Redraw the U.S. House, State House, State Senate or city council whenever your party has the votes, starting with the next election
 - Track records: years of good governing win independents and some voters from the other party
 - The U.S. House maps redrawn in 2025 and 2026, on the dates they changed, with the backlash that followed
@@ -138,6 +140,10 @@ The game is plain JavaScript with no build step. `game/index.html` loads the scr
 | `dz25`, `dzt25`, `dzs25` | The design studio, its ready-made designs and its editor |
 | `trv25` | The week on the road, stop by stop, on the campaign map |
 | `bkd26` | Portrait backgrounds |
+| `fix27`, `red28` | Stepping through what is wrong with a map, Senate seats from House districts, drafts and submissions with several maps |
+| `tv27`, `pri27`, `snd27`, `web27` | Full-screen calls in rounds, primary night screens, campaign sounds, and the margin needle on the results page |
+| `help28`, `evt28` | Traveling with the candidates you help, and events that follow from what you do |
+| `art28`, `stk28` | Long election stories, and I Voted stickers |
 | `r25` | Small fixes |
 | `log18` | What each update brought |
 | `nightmap` | Web results menu, district zoom and locator map. Loads last and starts the game |
@@ -149,6 +155,7 @@ The game is plain JavaScript with no build step. `game/index.html` loads the scr
 
 ## Credits and data
 
+- **Banknote engravings:** the election night ticker uses the portraits of George Washington and Abraham Lincoln from the $1 and $5 notes, from public domain scans on Wikimedia Commons.
 - **U.S. House maps of 2024 and 2026:** Census Bureau boundaries for the 119th and 120th Congress, matched to precincts, so an edge can sit a precinct away from the legal line. Dates and outcomes come from state legislatures, courts and news reports.
 - **Precinct maps:** based on *Better Election Maps* by Juanma, a mod for The Political Process. That mod has no license, so check with its author before you reuse or sell those shapes.
 - **County, congressional and state legislative borders:** US Census Bureau (public domain), partly through us-atlas.
