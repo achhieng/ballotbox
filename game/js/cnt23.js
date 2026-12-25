@@ -1,4 +1,4 @@
-// THE BALLOT BOX: how a night unfolds. Votes arrive in drops, the way counties and precincts really report, with quiet in between. Every race moves from too early, to too close, to leaning, to called
+// THE BALLOT BOX: how a night unfolds. Votes arrive in drops, the way counties and precincts really report, with quiet in between. Every race moves from too close, to lean, to likely, to called
 /* ---------- when a state sends new numbers ---------- */
 // A state's results page refreshes at its own uneven pace. Everything a county finished since the last refresh appears at once
 const FD={k:new Map},fdY=()=>{const E=NT&&nE();return E?E.y+(E.k||''):''};
@@ -18,14 +18,16 @@ const dropL=(E,k,o)=>{if(!NT.live||NT.t>=T1||NT.cty||NT.dz||NT.wd)return'';const
 /* ---------- where a race stands ---------- */
 // The final margin as a careful desk would see it: the counted votes, with doubt that shrinks as the count grows
 const rcEst=(o,g)=>{const l=g.l.slice().sort((a,b)=>b.fin-a.fin),u=1-o.f;return[(l[1]?l[0].fin-l[1].fin:99)+u*(hsh(o.key+(o.st||'')+'n')-.5)*7,l]};
-function rcSt(E,o,g){if(!o||!g)return null;if(g.av>1){const n=advL(g).length;return n?{k:'win',n,t:advW(g),h:advH(g)}:g.T?{k:'early',t:'Too Early to Call'}:{k:'open',t:'Polls Open'}}
+// Four ratings and no more: Too Close to Call, Lean, Likely, and Wins. The doubt is what the needle draws, so a race leans when the dark band clears zero and is likely when the whole band does
+const rcDb=u=>[1.2+5.2*u,2.4+9*u];
+function rcSt(E,o,g){if(!o||!g)return null;if(g.av>1){const n=advL(g).length;return n?{k:'win',n,t:advW(g),h:advH(g)}:g.T?{k:'close',t:'Too Close to Call'}:{k:'open',t:'Polls Open'}}
  const c=g.called;if(c)return{k:'win',c,t:c.n+' Wins'};if(g.ro)return{k:'close',t:'Headed to a Runoff'};if(!g.T)return{k:'open',t:NT.t>=(CLOSEH[o.st]||20)?'Polls Closed, No Votes Yet':'Polls Close at '+hm(CLOSEH[o.st]||20)};
- const[d,l]=rcEst(o,g),u=1-o.f,a=Math.abs(d),w=d>=0?l[0]:l[1]||l[0];if(o.f<.12||a<14&&o.f<.22)return{k:'early',t:'Too Early to Call'};if(a>=2.2+8.5*u)return{k:'lean',c:w,t:'Leans '+nm1(w.n)};return o.f>=.42||a<4&&o.f>=.3?{k:'close',t:'Too Close to Call'}:{k:'early',t:'Too Early to Call'}}
+ const[d,l]=rcEst(o,g),u=1-o.f,a=Math.abs(d),w=d>=0?l[0]:l[1]||l[0];const[lo,hi]=rcDb(u);return a>=hi?{k:'likely',c:w,t:'Likely '+nm1(w.n)}:a>=lo?{k:'lean',c:w,t:'Lean '+nm1(w.n)}:{k:'close',t:'Too Close to Call'}}
 // A winner’s banner takes the winner’s own color: the candidate’s in a primary, the party’s in a general election
 // Pale candidate colors carry dark letters
 const rcSty=c=>{const m=/(\d+)[ ,]+(\d+)[ ,]+(\d+)/.exec(c)||[0,0,0,0],l=(.299*m[1]+.587*m[2]+.114*m[3])/255;return`--c:${c};--ct:${l>.62?'#17181c':'#fff'}`};
 const rcCol=(o,z)=>z&&z.c?css(o&&o.g&&o.c?ccol(o,z.c):solid(z.c.p)):'',rcBan=(E,o,g,x='')=>{const z=rcSt(E,o,g);if(!z)return'';return`<div class="rcb ${z.k} ${x}" style="${z.c?rcSty(rcCol(o,z)):''}">${z.h&&z.n?z.h:`<b>${esc(x=='pw_'&&z.k=='win'&&!g.el&&g.k!='x'?z.t+' the '+priN(g.k):z.t)}</b>${z.k=='win'?wtk('rgba(255,255,255,.3)',17):''}`}</div>`},
- rcChip=(E,o,g)=>{const z=rcSt(E,o,g);return z&&z.k=='win'&&z.c&&o.R.hold&&o.R.hold!=z.c.p&&E.k!='primary'?`<em class="rch flp" style="--c:${rcCol(o,z)}">Flip</em>`:!z||z.k=='win'||z.k=='open'?'':`<em class="rch ${z.k}" ${z.c?`style="--c:${rcCol(o,z)}"`:''}>${z.k=='early'?'Too Early':z.k=='close'?/Runoff/.test(z.t)?'Runoff':'Too Close':'Leans '+(z.c?pty(z.c.p).ab||'':'')}</em>`};
+ rcChip=(E,o,g)=>{const z=rcSt(E,o,g);return z&&z.k=='win'&&z.c&&o.R.hold&&o.R.hold!=z.c.p&&E.k!='primary'?`<em class="rch flp" style="--c:${rcCol(o,z)}">Flip</em>`:!z||z.k=='win'||z.k=='open'?'':`<em class="rch ${z.k}" ${z.c?`style="--c:${rcCol(o,z)}"`:''}>${z.k=='close'?/Runoff/.test(z.t)?'Runoff':'Too Close':(z.k=='likely'?'Likely ':'Lean ')+(z.c?esc(nm1(z.c.n)):'')}</em>`};
 /* ---------- hover cards ---------- */
 // How much of the expected vote is in, with a line that fills up
 const inB=f=>f==null?'':`<div class="vxf"><span>${f<=0?'No Votes Yet':`${f>=.999?'':'Est. '}<b>${f>=.999?100:Math.max(1,Math.min(99,Math.round(f*100)))}%</b> In`}</span><i><u style="width:${(f*100).toFixed(1)}%"></u></i></div>`;

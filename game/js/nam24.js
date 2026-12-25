@@ -25,4 +25,4 @@ document.addEventListener('input',e=>{if(e.target.id!='dnq'||!DNE)return;dnRead(
 /* ---------- where to find it ---------- */
 const dnBt=t=>btn('Rename '+(t=='cc'?'Wards':'Districts'),'dnr',[t],'q');
 VIEW.maps=(o=>()=>{let h=o();const s=sub();if(s=='state'){const t=ly('sl','cty');if(t=='sh'||t=='ss')h=h.replace(/<button[^>]*>Compare Years<\/button>/,m=>`<div class="row">${dnBt(t)}${m}</div>`)}return h})(VIEW.maps);
-rdHead=(o=>function(){o();const e=$('#rdur');if(e&&RD&&RD.s==G.st&&RD.k!='h')e.insertAdjacentHTML('afterbegin',dnBt(RD.k))})(rdHead);
+rdHead=(o=>function(){o();const e=$('#rdur');if(e&&RD&&RD.s==G.st&&RD.k!='h')e.insertAdjacentHTML('afterbegin',`<button class="q" ${x('dnr',RD.k)} title="Rename ${RD.k=='cc'?'Wards':'Districts'}">Rename</button>`)})(rdHead);

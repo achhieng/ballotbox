@@ -1,14 +1,14 @@
 // THE BALLOT BOX: the week's itinerary. Stops on the map, and the local candidates who join you there. No DOM access.
 const EVT={
- storm:{n:'Barnstorm',h:6,a:'rally',m:1,jt:1,sn:'bus',ic:'bus',t:'Tour the area with every candidate your party has on the ballot there. You all gain.'},
- rally:{n:'Rally',h:12,a:'rally',m:1.1,jt:1,sn:'crowd',ic:'flag',t:'The largest crowd you can draw. Best for momentum with one group.'},
- town:{n:'Town Hall',h:5,a:'town',m:1.15,sn:'mic',ic:'mic',t:'Take questions for two hours. Steady gains with one group.'},
- doors:{n:'Doors',h:6,a:'doors',m:1,jt:1,sn:'knock',ic:'door',t:'Name recognition, one porch at a time. Best in small races.'},
- greet:{n:'Meet & Greet',h:2,a:'town',m:.95,sn:'note',ic:'hand',t:'A diner, a shift change or a church lunch. Quick and cheap.'},
- speech:{n:'Speech',h:4,a:'speech',m:1.2,sn:'mic',ic:'mic',t:'Works best on an issue voters rank high and agree with you on.'},
- vol:{n:'Volunteers',h:5,a:'vol',m:1.1,jt:1,sn:'crowd',ic:'star',t:'Signs people up for doors and phones. Builds turnout.'},
- tv:{n:'TV Interview',h:3,a:null,m:1,sn:'mic',ic:'tv',t:'Reaches people who never come to events. A bad answer travels too.'},
- fund:{n:'Fundraiser',h:6,a:'dinner',m:1,sn:'cash',ic:'cash',t:'Dinner with donors who live nearby.'}};
+ storm:{n:'Barnstorm',h:6,a:'rally',m:1,jt:1,sn:'evstorm',ic:'bus',t:'Tour the area with every candidate your party has on the ballot there. You all gain.'},
+ rally:{n:'Rally',h:12,a:'rally',m:1.1,jt:1,sn:'evrally',ic:'flag',t:'The largest crowd you can draw. Best for momentum with one group.'},
+ town:{n:'Town Hall',h:5,a:'town',m:1.15,sn:'evtown',ic:'mic',t:'Take questions for two hours. Steady gains with one group.'},
+ doors:{n:'Doors',h:6,a:'doors',m:1,jt:1,sn:'evdoors',ic:'door',t:'Name recognition, one porch at a time. Best in small races.'},
+ greet:{n:'Meet & Greet',h:2,a:'town',m:.95,sn:'evgreet',ic:'hand',t:'A diner, a shift change or a church lunch. Quick and cheap.'},
+ speech:{n:'Speech',h:4,a:'speech',m:1.2,sn:'evspeech',ic:'mic',t:'Works best on an issue voters rank high and agree with you on.'},
+ vol:{n:'Volunteers',h:5,a:'vol',m:1.1,jt:1,sn:'evvol',ic:'star',t:'Signs people up for doors and phones. Builds turnout.'},
+ tv:{n:'TV Interview',h:3,a:null,m:1,sn:'evtv',ic:'tv',t:'Reaches people who never come to events. A bad answer travels too.'},
+ fund:{n:'Fundraiser',h:6,a:'dinner',m:1,sn:'evfund',ic:'cash',t:'Dinner with donors who live nearby.'}};
 const EVK=Object.keys(EVT),evH=q=>q.h||EVT[q.k].h;
 /* ---------- who else is on the ballot there? ---------- */
 // Share of each county's vote inside every legislative district, from precincts when they are loaded
