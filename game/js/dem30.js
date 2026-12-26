@@ -2,7 +2,7 @@
 /* ---------- ideology and caucus ---------- */
 // Two sides of every issue in plain words: what the left wants, what the right wants
 const IDP={econ:['more public services','a smaller government'],tax:['higher taxes at the top','lower taxes'],health:['public health coverage','private health coverage'],edu:['more money for public schools','school choice'],crime:['shorter sentences','tougher policing'],env:['climate action','more oil and gas'],imm:['a path to citizenship','tighter borders'],hous:['rent limits and public housing','fewer building rules'],gun:['tighter gun laws','gun rights'],vote:['easier voting','stricter voting rules'],infra:['public transit','highways'],labor:['stronger unions','fewer union rules']};
-const cauL=p=>{const c=cauOf(p);return c?c[2]:isMaj(p.cwt)&&!CAU[p.p]?'Sits With '+pplu(p.cwt):pty(p.p).m};
+let cauL=p=>{const c=cauOf(p);return c?c[2]:isMaj(p.cwt)&&!CAU[p.p]?'Sits With '+pplu(p.cwt):pty(p.p).m};
 // One line for lists: ideology first, then the caucus. The full story opens on hover
 function idc(p,o){if(!p||p.ideo==null)return'';let n='';try{n=idName(p)}catch(e){}const c=cauOf(p);return`<span class="idc" data-idp="${p.id}"><i style="background:${rgb(cauCol(p))}"></i>${n?esc(n)+(o?'':'<u>·</u>'):''}${o&&n?'':esc(cauL(p))}</span>`}
 const idAx=(n,a,b,v)=>`<div class="ida"><span>${a}</span><i><u style="left:${clamp(50+v/2,3,97)}%"></u></i><span>${b}</span></div>`;

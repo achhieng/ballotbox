@@ -267,7 +267,7 @@ voteP=function(p,b){return sig(sum(voteX(p,b).map(z=>z[1]))*2)};
 const OVR={AL:.5,AR:.5,IN:.5,KY:.5,TN:.5,WV:.5,DE:.6,IL:.6,MD:.6,NE:.6,NC:.6,OH:.6,RI:.6};
 const ovrT=l=>{const w=(G.law[l]||{}).ovr;return w?w/100:l=='s'?OVR[G.st]||2/3:2/3},ovrN=(l,n)=>ovrT(l)<=.5?Math.floor(n/2)+1:Math.ceil(n*ovrT(l)-1e-9),ovrW=l=>{const t=ovrT(l);return t<=.5?'a simple majority':Math.abs(t-2/3)<.01?'two thirds':Math.abs(t-.6)<.001?'three fifths':Math.round(t*100)+'%'};
 // Legislatures whose maps never reach the governor’s desk
-const NOVETO={h:['NC','CT'],sh:['NC','CT','FL','MD','MS'],ss:['NC','CT','FL','MD','MS']},noVeto=b=>!!b.map&&b.mk!='cc'&&(NOVETO[b.mk]||[]).includes(G.st);
+let NOVETO={h:['NC','CT'],sh:['NC','CT','FL','MD','MS'],ss:['NC','CT','FL','MD','MS']},noVeto=b=>!!b.map&&b.mk!='cc'&&(NOVETO[b.mk]||[]).includes(G.st);
 need=(o=>(b,t,n)=>b.st=='override'?ovrN(b.l,n):o(b,t,n))(need);
 const legO=l=>{const o=myOff();return o&&OFF[o].l==l&&OFF[o].k=='leg'?o:null},hot=b=>isMyB(b)||!!legO(b.l)||G.seats[execSeat(b.l)]===0;
 const bEv=(b,k,x={})=>{(b.hs??=[]).push([G.w,k,x.n||'']);if(isMyB(b)||x.f)G.q.push({t:'bo',b:b.id,k,...x})};

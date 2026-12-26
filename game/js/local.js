@@ -2,7 +2,7 @@
 /* ---------- the city ---------- */
 const NYCF=['36005','36047','36061','36081','36085'],isNYC=(f=G.county)=>NYCF.includes(f),locF=(f=G.county)=>isNYC(f)?NYCF:[f],popL=()=>sum(locF().map(popC)),locN=()=>isNYC()?'New York City':cname(G.county);
 // About one council member for every 10,000 registered voters, from 5 up to 50. New York City keeps its 51.
-const nWard=f=>isNYC(f)?51:clamp(Math.round(cty(fst(f),f)[1]*.67/1e4),5,50),nW=()=>G.nW||9;
+let nWard=f=>isNYC(f)?51:clamp(Math.round(cty(fst(f),f)[1]*.67/1e4),5,50),nW=()=>G.nW||9;
 const WCH='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
 const locK=()=>G.st+G.county+'|'+(G.wv||0)+'|'+nW()+'|'+(PRE[G.st]?PRE[G.st].n_:0)+(SHP[G.st]&&SHP[G.st].cw?1:0)+(G.pols[0].f||''),LOC={};
 const loc1=(k,f)=>{const q=locK();if(LOC.k!=q){for(const z in LOC)delete LOC[z];LOC.k=q}return LOC[k]??=f()};
@@ -34,7 +34,7 @@ function arNames(s,gs){const D=PRE[s],S=SHP[s];if(!D||!S||!S.p)return gs.map(()=
  // A small town that sits almost whole inside one ward gives it its name. Otherwise the town with the most people does
  const L=g.map(q=>{const l=Object.entries(q.m).sort((a,b)=>b[1]-a[1]);if(!l.length)return'';const w=l.find(([c,v])=>v/T[c]>.6&&v/q.t>.3);return p[(w||l[0])[0]][0]}),any=L.find(Boolean)||'';return dirSet(L.map(t=>t||any||'Area'),X,Y)}
 let wNames=()=>loc1('wn',()=>{const L=wardL();if(!L||!SHP[G.st]||!SHP[G.st].p)return null;const n=nW(),a=(arNames(G.st,Array.from({length:n},(_,i)=>L[i+1]||[])));return a.map((t,i)=>(G.cwn||{})[i+1]||(L[i+1]?t:'At Large'))});
-let wName=w=>{const n=wNames();return n&&n[w-1]||(G.cwn||{})[w]||''};const wT=w=>(G.nmw||{}).cc&&wName(w)?wName(w):'Ward '+w+(wName(w)&&!(typeof SET!='undefined'&&SET.loc===0)?', '+wName(w):'');
+let wName=w=>{const n=wNames();return n&&n[w-1]||(G.cwn||{})[w]||''};let wT=w=>(G.nmw||{}).cc&&wName(w)?wName(w):'Ward '+w+(wName(w)&&!(typeof SET!='undefined'&&SET.loc===0)?', '+wName(w):'');
 /* ---------- ten areas for city and county campaigns ---------- */
 const areaZ=()=>loc1('az',()=>{const s=G.st,D=PRE[s],t=SHP[s]&&SHP[s].cz;if(!D||!t)return null;const o={};for(const i of locI()){const c=WCH.indexOf(t[D.pa?D.pa[i]:i]);if(c>=0)(o[c]??=[]).push(i)}const k=Object.keys(o).sort((a,b)=>a-b),n=arNames(s,k.map(z=>o[z]));return k.map((z,i)=>({n:n[i],ids:o[z]}))});
 zonesOf=(o=>function(s){const t=typ(s);if(t!='my'&&t!='cc')return o(s);const S=stOf(s)||G.st,D=PRE[S];if(!D||!SHP[S]||!wards())return null;const k=s+'|'+locK()+mmKy(t);zonesOf.k??={};if(zonesOf.k[k])return zonesOf.k[k];let g;if(t=='my'){const L=wardL();if(!L)return null;g=Object.keys(L).sort((a,b)=>a-b).map(w=>({n:'Ward '+w+(wName(+w)?', '+wName(+w):''),sn:'Ward '+w,ids:L[w]}))}else{const ids=mmDs('cc',+s.split('-')[1]).flatMap(w=>wIds(w));g=five(D,ids)}

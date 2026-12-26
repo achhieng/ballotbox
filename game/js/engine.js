@@ -8,7 +8,7 @@ function gs(m,s){return m+s*Math.sqrt(-2*Math.log(rnd()+1e-9))*Math.cos(6.28318*
 const wdate=w=>new Date(START+w*7*DAY),weekOf=(y,m,d)=>Math.floor((Date.UTC(y,m-1,d)-START)/7/DAY),year=(w=G.w)=>wdate(w).getUTCFullYear();
 const fdate=w=>wdate(w).toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'});
 const secondTue=(y,m)=>{const d=new Date(Date.UTC(y,m-1,1)).getUTCDay();return 1+(9-d)%7+7};
-const elecW=y=>{const d=new Date(Date.UTC(y,10,1)).getUTCDay();return weekOf(y,11,2+(8-d)%7)};
+let elecW=y=>{const d=new Date(Date.UTC(y,10,1)).getUTCDay();return weekOf(y,11,2+(8-d)%7)};
 const money=n=>{const a=Math.abs(n),s=n<=-.5?'-$':'$';return a>=1e12?s+(a/1e12).toFixed(2)+'T':a>=1e9?s+(a/1e9).toFixed(a>=1e11?0:a>=1e10?1:2)+'B':a>=1e6?s+(a/1e6).toFixed(a>=1e7?1:2)+'M':a>=1e4?s+Math.round(a/1e3)+'K':s+Math.round(a).toLocaleString('en-US')};
 const typ=s=>s.split('-')[0],me=()=>G.pols[0],P=id=>G.pols[id],isMe=id=>id===0;
 const PN={D:'Democrat',R:'Republican',L:'Libertarian',G:'Green',I:'Independent'},opp=p=>p=='D'?'R':'D';
@@ -32,7 +32,7 @@ function newPol(party,type,st,o={}){const id=G.nid++,g=o.g||(rnd()<.6?'m':'f'),a
 function seat(id,s){const p=P(id);if(p.o&&G.seats[p.o]===id)G.seats[p.o]=null;const old=G.seats[s];if(old!=null&&P(old))P(old).o=null;G.seats[s]=id;p.o=s;p.since=G.w;p.fame=Math.max(p.fame,OFF[typ(s)].f*.8)}
 function fill(s,party){const t=typ(s),L=G.lean[s]||0;party=party||(gs(L,5)>0?'D':'R');const p=newPol(party,t,stOf(s));seat(p.id,s);return p}
 function newGame(c){
- G={v:3,law:{c:{},s:{},f:{}},pty:PTY0(),arch:{},pins:[],rep:[],tl:[],dn:{},drafts:[],gsh:{},rg:{},mapx2:{},map2:{},hN:null,osch:['const','hall','fundme','visit'],oau:1,rs:(c.seed||Date.now())|0,w:0,st:c.st,city:c.city,nid:0,pols:{},seats:{},lean:{},races:{},elect:{},news:[],bills:[],bid:1,q:[],prot:[],pool:[],pac:{},env:0,M:{},fx:[],energy:5,used:{},pc:20,stress:10,party:20,integ:0,cash:0,lpac:0,lead:{},hist:[],stats:{won:0,lost:0,laws:0,end:0,endw:0,prot:0},terms:{},evd:{},auto:c.auto===true?'mgr':c.auto||'sch',sch:{doors:14,town:4,rally:4,calls:8,dinner:0,vol:6,rest:4},adb:1,sl:'auto',map:{},mapx:{},mv:0,sh:{},gb:[],apl:[],brand:null,plat:[],dr:[0,0,0],sdr:{},E:null,PE:null,county:c.county,fil:c.fil!==false&&c.fil!=='',meas:[],diff:c.diff||1,cap:0,superpac:0};
+ G={v:3,law:{c:{},s:{},f:{}},pty:PTY0(),arch:{},pins:[],rep:[],tl:[],dn:{},drafts:[],gsh:{},rg:{},mapx2:{},map2:{},hN:null,osch:['const','hall','fundme','visit'],oau:1,rs:(c.seed||Date.now())|0,w:c.w0||0,st:c.st,city:c.city,nid:0,pols:{},seats:{},lean:{},races:{},elect:{},news:[],bills:[],bid:1,q:[],prot:[],pool:[],pac:{},env:0,M:{},fx:[],energy:5,used:{},pc:20,stress:10,party:20,integ:0,cash:0,lpac:0,lead:{},hist:[],stats:{won:0,lost:0,laws:0,end:0,endw:0,prot:0},terms:{},evd:{},auto:c.auto===true?'mgr':c.auto||'sch',sch:{doors:14,town:4,rally:4,calls:8,dinner:0,vol:6,rest:4},adb:1,sl:'auto',map:{},mapx:{},mv:0,sh:{},gb:[],apl:[],brand:null,plat:[],dr:[0,0,0],sdr:{},E:null,PE:null,county:c.county,fil:c.fil!==false&&c.fil!=='',meas:[],diff:c.diff||1,cap:0,superpac:0};
  setH();if(c.party&&c.p=='X')G.pty[c.p]={...c.party,k:c.p,std:c.party.std||{c:8,s:4,f:2}};syncP();for(const s in ST)G.gsh[s]=gs(0,.0012);
  for(const p of PACS)G.pac[p.id]={r:0,w:-99};
  const bg=BG[c.bg]||BG.attorney,b=bg[1];
@@ -176,13 +176,13 @@ function protSeats(id){const y=year(),o=[],p=P(id);for(const yy of[y,y+1])for(co
   for(const s of ss)if(up(s,yy)&&!canFile(s,yy,id)&&!(myRace()&&myRace().s==s)&&G.seats[s]!==0&&p.fame>OFF[t].f*.1)o.push([s,yy])}return o}
 
 /* ---------- legislation ---------- */
-const CH={c:['cc'],s:['sh','ss'],f:['h','s']},chambers=l=>l=='s'&&!ST[G.st].sh?['ss']:CH[l];
+let CH={c:['cc'],s:['sh','ss'],f:['h','s']},chambers=l=>l=='s'&&!ST[G.st].sh?['ss']:CH[l];
 // The list of seats is asked for thousands of times a week, so it is kept until a seat is added or removed
 let CHS={};const chSeats=t=>{const K=Object.keys(G.seats),n=K.length;if(CHS.o!==G.seats||CHS.n!=n||CHS.w!=G.w||CHS.z!=K[n-1]){CHS={o:G.seats,n,w:G.w,z:K[n-1],m:{}};for(const k of K)(CHS.m[typ(k)]??=[]).push(k)}return(CHS.m[t]||[]).slice()},execSeat=l=>l=='c'?'my':l=='s'?'g-'+G.st:'p';
 // The seats a chamber has once the winners of an election are sworn in. Seats that end with a new map drop out and the new ones count
 const seatEnd=s=>(G.gnY||{})[s]??Math.ceil((year()-2)/10)*10+2,seatsAft=(t,y=G.E&&G.E.y||year())=>{const l=chSeats(t),g=new Set((G.gone||[]).filter(s=>seatEnd(s)<=y)),n=new Set((G.newS||[]).filter(s=>seatEnd(s)>y));return g.size||n.size?l.filter(s=>!g.has(s)&&!n.has(s)):l};
 const myOff=()=>{const s=seatOf(0);return s?typ(s):null},myLvl=()=>{const o=myOff();return o?OFF[o].l:null};
-const chName=(l,t)=>t=='cc'?G.city+' City Council':t=='h'?'U.S. House':t=='s'?'U.S. Senate':SNAME[G.st]+(t=='sh'?' House':G.st=='NE'?' Legislature':' Senate');
+let chName=(l,t)=>t=='cc'?G.city+' City Council':t=='h'?'U.S. House':t=='s'?'U.S. Senate':SNAME[G.st]+(t=='sh'?' House':G.st=='NE'?' Legislature':' Senate');
 function majority(t){const m={D:0,R:0};for(const s of chSeats(t)){const p=P(G.seats[s]);if(p)m[p.p]=(m[p.p]||0)+1}return m}
 const SCOPE=[['Modest',.5,.6],['Standard',1,1],['Sweeping',1.7,1.35]];
 const rsum=(b,i)=>sum((b.rid||[]).map(k=>RIDER[k][i]));
@@ -299,7 +299,7 @@ function tick(){
  m.ap=clamp(m.ap+(50-m.ap)*(m.ap>50?.05:.03),5,95);
  for(const r of Object.values(G.races)){if(r.stage=='done')continue;aiRace(r);if(typ(r.s)=='p'){contests(r);if(r.stage=='primary'&&G.w==weekOf(r.y,8,20))convention(r);else if(r.stage=='primary')minorConv(r)}else if(r.stage=='primary'&&G.w==r.pw)doPrimary(r);else if(r.stage=='runoff'&&G.w==r.rw)doPrimary(r);if(debDue(r)){const q=mkDeb(r);if(G.dba)dAuto(q);else G.q.push(q)}}
  if(G.pn){G.PE=recPrimary(G.pn);archive(G.PE);delete G.pn;G.q.unshift({t:'ballot',k:'primary'},{t:'count',k:'primary'})}
- if(G.w==weekOf(y,8,1))measures(y);if(y%10==1&&ST[G.st].h>1&&!COMMISSION.includes(G.st)){if(jan)G.q.push({t:'event',e:{t:'Time to redraw the maps',d:'New census numbers are in. '+SNAME[G.st]+' must adopt a new congressional map before October, and the legislature will draw one itself if nobody else does.',o:[['Understood',{},'You can draw a plan under Maps, Redistricting.']]}});if(G.w==weekOf(y,10,1)&&G.redY!=y){G.redY=y;const g=P(G.seats['g-'+G.st]).p,h=majority('ss');G.redo={mode:h.D>h.R&&g=='D'?'D':h.R>h.D&&g=='R'?'R':'fair'}}}
+ if(G.w==weekOf(y,8,1))measures(y);if(y%10==1&&ST[G.st].h>1&&!cmnS(G.st)){if(jan)G.q.push({t:'event',e:{t:'Time to redraw the maps',d:'New census numbers are in. '+SNAME[G.st]+' must adopt a new congressional map before October, and the legislature will draw one itself if nobody else does.',o:[['Understood',{},'You can draw a plan under Maps, Redistricting.']]}});if(G.w==weekOf(y,10,1)&&G.redY!=y){G.redY=y;const g=P(G.seats['g-'+G.st]).p,h=majority('ss');G.redo={mode:h.D>h.R&&g=='D'?'D':h.R>h.D&&g=='R'?'R':'fair'}}}
  if(G.w==elecW(y))electionDay(y);
  budWeek();census();if(jan)for(const q in G.gsh)G.gsh[q]=clamp(G.gsh[q]+gs(0,.0007),-.006,.006);
  for(const s in G.seats)if((G.seats[s]==null||!P(G.seats[s]))&&!(G.newS||[]).includes(s)){G.seats[s]=null;fill(s,s=='vp'?P(G.seats.p).p:undefined)}
