@@ -20,7 +20,7 @@ const DEV=[
 const DSG=['Opening Statement','Policy','Moderator’s Surprise','The Clash','Voter Question','Cross-Examination','Closing Statement'];
 const DVEN=['{C} High School auditorium','the {C} Civic Center','Studio B at Channel 7','the State University theater','the {C} Public Library','the historic Orpheum in {C}'];
 /* ---------- setting one up ---------- */
-const dPos=(p,i)=>p.id===0?(me().pos||{})[i]||0:clamp(Math.round(p.ideo/31+(hsh(p.n+i)-.5)*2.4),-3,3);
+let dPos=(p,i)=>p.id===0?(me().pos||{})[i]||0:clamp(Math.round(p.ideo/31+(hsh(p.n+i)-.5)*2.4),-3,3);
 const dCtr=(r,i)=>{const L=r.stage=='general'?-(r.lean||0)/16+(['gun','crime','imm'].includes(i)?.35:['health','labor','edu'].includes(i)?-.35:0):me().p=='D'?-1.55:me().p=='R'?1.55:(me().ideo||0)/40;return clamp(L,-2.4,2.4)};
 // Only candidates polling at 10% or better get a podium
 const DEB_MIN=10,debPoll=r=>{const g=r.stage=='general'||jungle(r.s),l=r.c.map((x,i)=>i).filter(i=>!r.c[i].out),lg=(r.log||[]).slice(-6),s=shares(r),o={};for(const i of l){const x=r.c[i],v=lg.map(q=>q.s[x.id]).filter(v=>v!=null);o[x.id]=v.length>1?sum(v)/v.length*.6+s[i]*.4:s[i]}return o},debIn=r=>{const c=mine(r);return!!c&&(debPoll(r)[0]||0)>=DEB_MIN};

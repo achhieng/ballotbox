@@ -1,7 +1,7 @@
 // THE BALLOT BOX: the screens for party registration, party platforms and the agenda, and the news they make.
 const INDC=[122,127,136],regBar=(q,c='')=>`<div class="cb ${c}"><i class="bD" style="width:${q.D}%"></i><i class="bNd" style="width:${q.I}%"></i><i class="bR" style="width:${q.R}%"></i></div><div class="rgl"><span class="D"><b>${q.D.toFixed(0)}%</b> Democrat</span><span class="ind"><b>${q.I.toFixed(0)}%</b> Independent</span><span class="R"><b>${q.R.toFixed(0)}%</b> Republican</span></div>`;
 regTip=(d,pop,s)=>{const r=regOf(pop,d,s);return`<small>Registered <b>${nf(r.n)}</b></small><div class="rgt"><b class="D">${r.D.toFixed(0)}% D</b><b class="ind">${r.I.toFixed(0)}% Ind.</b><b class="R">${r.R.toFixed(0)}% R</b></div>`};
-{const q=NAV.party[1],i=q.findIndex(z=>z[0]=='mine');q.splice(i<0?q.length:i+1,0,['reg','Registration'],['pos','Platforms'])}
+{const q=NAV.party[1],i=q.findIndex(z=>z[0]=='mine');q.splice(i<0?q.length:i+1,0,['reg','Electorate'],['pos','Platforms'])}
 const lvN2=l=>l=='c'?G.city:l=='s'?SNAME[G.st]:'United States',rgCol=q=>q.I>q.D&&q.I>q.R?mixc(none(),INDC,clamp(.35+(q.I-Math.max(q.D,q.R))/26,.35,1)):mar(q.D>q.R?Math.max(6,(q.D-Math.max(q.R,q.I*.0))*1.3):-Math.max(6,(q.R-q.D)*1.3));
 const pctC=(a,b,d=1)=>{const v=a-b;return Math.abs(v)<.05?'<small>No change</small>':`<small class="${v>0?'up':'dn'}">${v>0?'+':'−'}${Math.abs(v).toFixed(d)} since ${G.rgf&&G.rgf.s?'January '+G.rgf.s.y:'last year'}</small>`};
 /* ---------- who moved: three groups and the arrows between them ---------- */

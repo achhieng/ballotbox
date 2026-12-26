@@ -1,7 +1,7 @@
 // THE BALLOT BOX: colors for primary candidates, ranked-choice results, and full results pages for the archive.
 /* ---------- a different color for every primary candidate ---------- */
 // Red and blue belong to the parties. In a contested primary each candidate gets a soft color that is neither, and keeps it all season. Someone running alone wears the party color
-const PRIMC=[[226,182,74],[72,168,154],[158,130,206],[126,184,98],[236,152,78],[222,128,178],[198,162,122],[130,206,172],[184,112,186],[166,176,82],[240,184,134],[142,166,132],[196,170,224],[174,132,84],[58,146,114],[206,150,196]],
+let PRIMC=[[226,182,74],[72,168,154],[158,130,206],[126,184,98],[236,152,78],[222,128,178],[198,162,122],[130,206,172],[184,112,186],[166,176,82],[240,184,134],[142,166,132],[196,170,224],[174,132,84],[58,146,114],[206,150,196]],
 primCols=ns=>{const n=PRIMC.length,o={},us=new Set;for(const k of[...ns].sort((a,b)=>hsh(a+'pc')-hsh(b+'pc'))){const s=Math.floor(hsh(k+'cc')*Math.min(n,Math.max(10,ns.length))),far=(a,d)=>[...us].every(b=>Math.hypot(PRIMC[a][0]-PRIMC[b][0],PRIMC[a][1]-PRIMC[b][1],PRIMC[a][2]-PRIMC[b][2])>=d);let i=-1;for(const d of[88,70,52,38,1]){for(let q=0;q<n&&i<0;q++)if(far((s+q)%n,d))i=(s+q)%n;if(i>=0)break}if(i<0)i=s;us.add(i);o[k]=isDark()?mixc(PRIMC[i],[255,255,255],.06):PRIMC[i]}return o};
 // Several candidates from one party on a ballot open to everyone: darker and lighter shades of the party color
 const ptyShades=(ns,p)=>{const b=solid(p),n=ns.length,dk=isDark(),l=[...ns].sort((a,b)=>hsh(a+'pc')-hsh(b+'pc')),lo=dk?.2:.36,hi=dk?.52:.46;return Object.fromEntries(l.map((k,i)=>{const t=n<2?0:-lo+(lo+hi)*i/(n-1);return[k,n<2?b:t<0?mixc(b,[10,14,30],-t):mixc(b,[255,255,255],t)]}))},

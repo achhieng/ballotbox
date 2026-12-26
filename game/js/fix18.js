@@ -17,7 +17,7 @@ const tvPt=(c,col,pc,r)=>`<div class="tl tpo" style="--c:${css(col)};--o:${inkOn
 /* ---------- primaries: one day, one ballot, one set of words ---------- */
 const priN=p=>p=='x'||!p?'Primary':(a=>/party$/i.test(a)?a:a+' Party')(adj[p]||pty(p).a)+' Primary';
 // “Hans Richter Wins the Republican Party Primary”, in the same form for every party
-const priWn=(c,g)=>(c.id===0?'You Win':c.n+' Wins')+' the '+priN(g&&g.k);
+const priWn=(c,g)=>g&&g.l&&g.l.length<2&&NT?(c.id===0?'You Are':c.n+' Is')+' Uncontested':(c.id===0?'You Win':c.n+' Wins')+' the '+priN(g&&g.k);
 // A race named inside a sentence
 const rnS=k=>{const t=typ(k.split('|')[0]);return t=='p'?'President':t=='s'?'U.S. Senate':t=='g'?'Governor':t=='h'?'U.S. House, '+dNum(k):t=='sh'?chName('s','sh')+', '+dNum(k):t=='ss'?chName('s','ss')+', '+dNum(k):t=='my'?'Mayor':t=='cc'?'City Council, Ward '+k.split('-')[1]:TC(rname(k))};
 // When a state that is not counting tonight votes, or how it voted

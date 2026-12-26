@@ -40,7 +40,7 @@ function dzPick(a,h=0){const L=dzLs(a.ch,a),n=q=>dzKd(q[0])==a.ty?0:dzBad(a)==/r
 // Keeps the design right for the place, and remembers the one made for each shape
 function adDz(a,h){a.v=2;if(!isStl(a)||a.ch=='search')return a;const q=a.dz&&DZT[DZI[a.dz.id]],ok=DZC[a.ch]||['P'];if(q&&ok.includes(q[2]))return a;if(q)(a.dk??={})[q[2]]=a.dz;const k=ok.find(z=>a.dk&&a.dk[z]);a.dz=k?a.dk[k]:{id:dzPick(a,h??hsh('dz'+a.id+a.ch))};return a}
 function dzDoc(a){const z=a.dz&&DZT[DZI[a.dz.id]]?a.dz:{id:dzPick(a,hsh('dz'+a.id+a.ch))};if(!z.d)return dzMake(z.id,a);const c=dzCtx(a),t={...c.t};for(const[k,[v,o]]of Object.entries(z.d.tt||{}))if(o==null||o===c.t[k])t[k]=v;return{...z.d,t,me:c.me,rv:c.rv,en:c.en}}
-const dzSv=a=>signSvg(dzDoc(a));
+let dzSv=a=>signSvg(dzDoc(a));
 /* ---------- the places themselves, all drawn here ---------- */
 const frT=(x,y,t,s,o={})=>`<text x="${x}" y="${y}" font-family="${o.f||'Franklin,Arial,sans-serif'}" font-weight="${o.w||600}" font-size="${s}" fill="${o.c||'#22262d'}"${o.a?` text-anchor="${o.a}"`:''}${o.i?' font-style="italic"':''}>${esc(t)}</text>`,frLn=(x,y,w,n,g=8,c='#a9a79f',h=2.6)=>Array.from({length:n},(_,i)=>`<rect x="${x}" y="${(y+i*g).toFixed(1)}" width="${(i%5==4||i==n-1&&n>2?w*.6:w).toFixed(1)}" height="${h}" fill="${c}"/>`).join(''),
  frU=(id,x,y,w,h,o={})=>{const r=o.r?` transform="rotate(${o.r} ${x+w/2} ${y+h/2})"`:'';return`<g${r}><g class="${o.k||'fa_'}">${o.s===0?'':`<rect x="${x+(o.s||3)}" y="${y+(o.s||3)*1.5}" width="${w}" height="${h}" fill="#000" opacity=".28"/>`}<use href="#${id}" x="${x}" y="${y}" width="${w}" height="${h}"/>${o.x||''}</g></g>`},

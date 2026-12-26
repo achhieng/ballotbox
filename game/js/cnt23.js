@@ -26,7 +26,7 @@ function rcSt(E,o,g){if(!o||!g)return null;if(g.av>1){const n=advL(g).length;ret
 // A winner’s banner takes the winner’s own color: the candidate’s in a primary, the party’s in a general election
 // Pale candidate colors carry dark letters
 const rcSty=c=>{const m=/(\d+)[ ,]+(\d+)[ ,]+(\d+)/.exec(c)||[0,0,0,0],l=(.299*m[1]+.587*m[2]+.114*m[3])/255;return`--c:${c};--ct:${l>.62?'#17181c':'#fff'}`};
-const rcCol=(o,z)=>z&&z.c?css(o&&o.g&&o.c?ccol(o,z.c):solid(z.c.p)):'',rcBan=(E,o,g,x='')=>{const z=rcSt(E,o,g);if(!z)return'';return`<div class="rcb ${z.k} ${x}" style="${z.c?rcSty(rcCol(o,z)):''}">${z.h&&z.n?z.h:`<b>${esc(x=='pw_'&&z.k=='win'&&!g.el&&g.k!='x'?z.t+' the '+priN(g.k):z.t)}</b>${z.k=='win'?wtk('rgba(255,255,255,.3)',17):''}`}</div>`},
+const rcCol=(o,z)=>z&&z.c?css(o&&o.g&&o.c?ccol(o,z.c):solid(z.c.p)):'',rcBan=(E,o,g,x='')=>{const z=rcSt(E,o,g);if(!z)return'';return`<div class="rcb ${z.k} ${x}" style="${z.c?rcSty(rcCol(o,z)):''}">${z.h&&z.n?z.h:`<b>${esc(x=='pw_'&&z.k=='win'&&!g.el&&g.k!='x'?(g.l.length<2?z.t.replace(/ Wins?$/,' Is Uncontested').replace(/^You Is/,'You Are'):z.t+' the '+priN(g.k)):z.t)}</b>${z.k=='win'?wtk('rgba(255,255,255,.3)',17):''}`}</div>`},
  rcChip=(E,o,g)=>{const z=rcSt(E,o,g);return z&&z.k=='win'&&z.c&&o.R.hold&&o.R.hold!=z.c.p&&E.k!='primary'?`<em class="rch flp" style="--c:${rcCol(o,z)}">Flip</em>`:!z||z.k=='win'||z.k=='open'?'':`<em class="rch ${z.k}" ${z.c?`style="--c:${rcCol(o,z)}"`:''}>${z.k=='close'?/Runoff/.test(z.t)?'Runoff':'Too Close':(z.k=='likely'?'Likely ':'Lean ')+(z.c?esc(nm1(z.c.n)):'')}</em>`};
 /* ---------- hover cards ---------- */
 // How much of the expected vote is in, with a line that fills up

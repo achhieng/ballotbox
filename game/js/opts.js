@@ -1,5 +1,5 @@
 // THE BALLOT BOX: the options menu, party logos of your own, and the start screen.
-const VERSION='1.8',setSave=()=>{try{localStorage.setItem('ballotbox.set',JSON.stringify(SET))}catch(e){toast('This browser would not save that setting.')}};
+const VERSION='1.9',setSave=()=>{try{localStorage.setItem('ballotbox.set',JSON.stringify(SET))}catch(e){toast('This browser would not save that setting.')}};
 const DIFS=[[.5,'Very Easy'],[.75,'Easy'],[1,'Normal'],[1.25,'Hard'],[1.5,'Very Hard']],F4=[['o','Off'],['r','Rare'],['n','Normal'],['f','Frequent']];
 const OPTR=[['How the World Behaves',[
  ['ev','Random Events','Storms, offers, awkward moments',F4],['sc','Scandals','How often an old mistake comes out',F4],['shk','National Shocks','Recessions, price spikes and booms',F4],['ai','Rival Campaigns','How hard other candidates work',[['p','Relaxed'],['n','Normal'],['r','Ruthless']]],['poll','Poll Accuracy','How far polls land from the result',[['a','Accurate'],['r','Realistic'],['w','Wild Misses']]],['vs','How Fast Places Change','Counties and states drift over years',[['s','Slow'],['n','Realistic'],['v','Volatile']]],['run','Losers Who Run Again','They keep their name recognition',[[0,'None'],[33,'33%'],[66,'66%'],[85,'85%'],[100,'All']]],['sg','Candidates’ Signs','Whether politicians change their look',[['k','Never Change'],['u','Rarely'],['c','Often']]]]]];

@@ -69,10 +69,12 @@ function refreshPool(){const keep=new Set([...G.prot.map(x=>x.id),...Object.valu
 function prospect(){{const p=newPol(me().p,'cc',G.st,{age:RI(25,48),fame:R(1,6),r:RI(15,40)});p.job=pick(['campaign organizer','school principal','county prosecutor','small-business owner','nurse and union steward','Army reservist','policy director','city planner','sheriff\'s captain','nonprofit director','state party field director','college lecturer','small-town mayor','emergency room doctor','radio host','farmer','public defender','school board member']);return p.id}}
 
 /* ---------- election calendar ---------- */
+// State senates where every seat is up at once: every two years, in presidential years, or in midterm years
+const SS2='AZ CT GA ID ME MA NH NY NC RI SD VT'.split(' '),SS4P='KS NM SC'.split(' '),SS4M='AL MD MI MN'.split(' ');
 function up(s,y){const a=s.split('-'),t=a[0],S=stOf(s);if(G&&G.spec&&G.spec[s]==y)return true;
  if(t=='cc')return y%2==1;if(t=='my')return y%4==3;if(t=='h')return y%2==0;if(t=='p')return y%4==0;if(t=='vp')return false;
  if(t=='sh')return ODDLEG.includes(S)?y%2==1:y%2==0;
- if(t=='ss')return ODDLEG.includes(S)?y%4==3:y%2==0&&(y%4==0)==(a[1]%2==0);
+ if(t=='ss')return ODDLEG.includes(S)?y%4==3:SS2.includes(S)?y%2==0:SS4P.includes(S)?y%4==0:SS4M.includes(S)?y%4==2:y%2==0&&(y%4==0)==(a[1]%2==0);
  if(t=='s')return y%6==({1:2,2:4,3:0})[a[2]];
  if(GOV2.includes(S))return y%2==0;if(GOVP.includes(S))return y%4==0;if(GOV3.includes(S))return y%4==3;if(GOV1.includes(S))return y%4==1;return y%4==2}
 const nextUp=(s,y)=>{if(s=='vp')s='p';for(let i=0;i<12&&!up(s,y);i++)y++;return y};
