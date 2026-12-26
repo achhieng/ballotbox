@@ -10,4 +10,8 @@ Permanent Marker, Roboto Slab.
 
 UnifrakturCook: Copyright (c) 2010 j. mach wust, SIL Open Font License 1.1.
 
+GUST Font License (https://www.gust.org.pl/fonts/licenses/GUST-FONT-LICENSE.txt):
+Ballot Gothic, in js/mapfont31.js. It is TeX Gyre Adventor by B. Jackowski and J. M. Nowacki (GUST e-foundry), based on URW Gothic L,
+cut down to Latin letters and renamed for this game. Used on the election maps when Century Gothic is not on the computer.
+
 Packaged by Fontsource (https://fontsource.org).
