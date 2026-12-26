@@ -23,7 +23,7 @@
 - A House vote for President, state by state, when nobody reaches 270
 - A campaign you can run by hand, share with your team, or leave on Autopilot, with 59 things that can happen on the trail
 - A campaign map for helping other people: plan a week of stops and travel with the candidates you back
-- 498 policies for city, state and federal government, with 744 settings for years, fines, rates and limits. Build bills in sections, change or repeal any law, and take them through committees, filibusters, live roll calls, vetoes and the courts
+- 499 policies for city, state and federal government, with 748 settings for years, fines, rates and limits. Build bills in sections, change or repeal any law, and take them through committees, filibusters, live roll calls, vetoes and the courts
 - Committees and caucuses you can join and lead, and executive orders for mayors, governors and presidents
 - A redistricting tool that splits precincts along Census block group lines, follows highways and rivers, tests a map against hundreds of neutral ones, and prints official maps. Named drafts, Senate seats built from any House map, and one bill for every chamber
 - Redraw the U.S. House, State House, State Senate or city council whenever your party has the votes, starting with the next election
@@ -43,6 +43,8 @@
 - Real runoffs in the places that hold them, with a second campaign and a second election night
 - Multi-member districts, the single transferable vote, mixed-member proportional and additional member systems, with thresholds, regions and full results
 - Election maps for every result in the archive, ready to download as SVG or PNG
+- Nations of your own, cut from the real map, with their own states, parties, parliament, flag and voting systems, and the whole game inside them: State Houses, State Senates, councils and mayors, up to twenty years of history, primaries in June and one Election Day in November, campaigns, budgets, bills, polls, redistricting, archives and TV coverage
+- Scenarios and games you can save to a .ballotbox file and open in the browser or on the desktop
 - A How-To with a guided tour for new players
 
 [Read what each update changed](CHANGELOG.md)
@@ -158,13 +160,22 @@ The game is plain JavaScript with no build step. `game/index.html` loads the scr
 | `elec29`, `rof29`, `sys29` | The electorate and county pages, runoffs, and voting systems that share out seats |
 | `svg29`, `svgx29`, `ads29` | Outlines, election maps to download, and ads built from a campaign’s own look and record |
 | `dem30`, `seal30`, `rate30`, `fund30`, `snd30` | Ideology lines and demographics for every ward, flags and city seals, rates and the Rates Notice, the wealth fund and flow-on effects, candidate colors and sounds |
+| `sel31`, `apr32` | Draw by Selection, and the approval bars |
+| `ballot31`, `ballot32` | Ballot papers for every voting system |
+| `mapfont31`, `sheet31`, `sheetui31`, `sheet32`, `mapst32` | Election charts to save, their lettering, and the Map Studio |
+| `scn1`, `scn2`, `scn3`, `scn4`, `scn5` | Nations of your own: land and districts, the simulation, the maker, the screens, and saved files |
+| `flag31`, `flag32` | The Flag Studio |
+| `cnt32`, `coal32`, `night32`, `page32` | Ranked counts round by round, coalition talks, election nights and pages for nations of your own |
+| `elec33`, `r34` | Results for every voting system on TV, in the ticker and on the web, party lists, blocs and chamber names |
+| `map35`, `play35` | Map lines, place names and district names, and the campaign, archive and redistricting desk in nations of your own |
+| `world36` | State chambers, councils and mayors, years of history, primaries, the career engine inside a nation, ranked districts on election night, and leaving without saving |
 | `log18` | What each update brought |
 | `nightmap` | Web results menu, district zoom and locator map. Loads last and starts the game |
 | `moves` | Compare Elections, Voter Shifts and the Shift Editor |
 | `opts` | Options, party logos, the start screen and the version number |
 | `make`, `hub`, `civic`, `gov2`, `slate`, `wiki`, `dist`, `stage`, `cmap`, `gfx`, `audio`, `portraits`, `ui`, `app` | The other screens, maps, charts and sound |
 
-`art` holds the link preview, Steam store images and wallpapers. `game/pre` holds precincts, `game/bg` holds the block group lines inside them, `game/rd` holds highways and neighboring land, and `game/st` holds county and local borders, one file per state.
+`art` holds the link preview, Steam store images and wallpapers. `game/pre` holds precincts, `game/bg` holds the block group lines inside them, and `game/st` holds county and local borders, one file per state. `game/rd` holds highways and neighboring land in twelve files.
 
 ## Credits and data
 
