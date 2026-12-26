@@ -1,7 +1,7 @@
 {
  "name": "the-ballot-box",
  "productName": "The Ballot Box",
- "version": "1.8.0",
+ "version": "1.9.0",
  "description": "A turn-based game of American politics, from city council to the White House.",
  "author": "The Ballot Box",
  "main": "main.js",

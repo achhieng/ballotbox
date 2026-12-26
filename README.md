@@ -4,7 +4,7 @@
 
 ## [▶ Play now in your browser](https://achhieng.github.io/ballotbox/)
 
-**Version 1.8.** A turn-based game of American politics. Start on a city council, or anywhere else, and work toward the White House.
+**Version 1.9.** A turn-based game of American politics. Start on a city council, or anywhere else, and work toward the White House.
 
 - Real states, counties, precincts, districts and election rules, starting in 2023, with fictional politicians
 - 2024 and 2026 end the way they really did, then every county keeps moving with policy, government and the mood of the country
@@ -23,7 +23,7 @@
 - A House vote for President, state by state, when nobody reaches 270
 - A campaign you can run by hand, share with your team, or leave on Autopilot, with 59 things that can happen on the trail
 - A campaign map for helping other people: plan a week of stops and travel with the candidates you back
-- 387 policies for city, state and federal government. Build bills in sections, change or repeal any law, and take them through committees, filibusters, live roll calls, vetoes and the courts
+- 498 policies for city, state and federal government, with 744 settings for years, fines, rates and limits. Build bills in sections, change or repeal any law, and take them through committees, filibusters, live roll calls, vetoes and the courts
 - Committees and caucuses you can join and lead, and executive orders for mayors, governors and presidents
 - A redistricting tool that splits precincts along Census block group lines, follows highways and rivers, tests a map against hundreds of neutral ones, and prints official maps. Named drafts, Senate seats built from any House map, and one bill for every chamber
 - Redraw the U.S. House, State House, State Senate or city council whenever your party has the votes, starting with the next election
@@ -31,10 +31,18 @@
 - The U.S. House maps redrawn in 2025 and 2026, on the dates they changed, with the backlash that followed
 - A treasury with exact amounts, a yearly plan that pays down debt by itself, and charts that look ahead 20 years
 - A political compass with 48 schools of thought that you can drag yourself across
-- An ad workshop with 126 designs and scripts for 29 places, from yard signs and newspapers to radio, TV and phone feeds, and a design studio where every part can be moved, restyled or replaced
+- An ad workshop with 126 designs and scripts for 29 places, in your campaign’s colors, logo and lettering and with your own record in the words, and a design studio where every part can be moved, restyled or replaced
 - Independents who choose a caucus, earn committee seats and gavels, and can win a party's backing for re-election
 - A page for every chamber election, shift maps, and results by county, district or precinct
-- Yearly budgets for cities, states and the country
+- Yearly budgets built from 196 programs you can fund, cap or cut, run by 51 departments with people you appoint
+- Taxes and charges with the usual level for every state, laws that cap them, and a Rates Notice that shows what an average household pays from July to June
+- A sovereign wealth fund you steer with live sliders, or aim at a return and leave to the managers, with money at work in local business, roads and homes
+- 35 kinds of major project, from highways and rail to hospitals, universities, technology parks and business parks: place them on the map, share the cost, and win the vote
+- The flag, seal and coat of arms of every state, and a seal and logo made for every city
+- A page for every county, and an electorate split by race, age, gender and education as well as party
+- Real runoffs in the places that hold them, with a second campaign and a second election night
+- Multi-member districts, the single transferable vote, mixed-member proportional and additional member systems, with thresholds, regions and full results
+- Election maps for every result in the archive, ready to download as SVG or PNG
 - A How-To with a guided tour for new players
 
 [Read what each update changed](CHANGELOG.md)
@@ -68,7 +76,7 @@ The installers are not signed, so your computer will warn you the first time.
     npm run win      # Windows installer in dist/, run on Windows
     npm run mac      # Mac disk image in dist/, run on a Mac
 
-Or open the **Actions** tab, choose **Build installers** and press **Run workflow**. It builds both on GitHub. To make a new release, change the version in `package.json` and push a tag such as `v1.9.0`.
+Or open the **Actions** tab, choose **Build installers** and press **Run workflow**. It builds both on GitHub. To make a new release, change the version in `package.json` and push a tag such as `v2.0.0`.
 
 To remove the security warnings, buy a Windows code-signing certificate and an Apple Developer membership, then add the credentials that electron-builder asks for.
 
@@ -145,6 +153,11 @@ The game is plain JavaScript with no build step. `game/index.html` loads the scr
 | `help28`, `evt28` | Traveling with the candidates you help, and events that follow from what you do |
 | `art28`, `stk28` | Long election stories, and I Voted stickers |
 | `r25` | Small fixes |
+| `fix29`, `past29`, `move29`, `cen29`, `last29` | Primary results, elections from 2018 to 2022, members who change seats after new lines, new House maps after each census, and maps for other states |
+| `gov29`, `prg29`, `proj29`, `pol29` | Departments and appointments, programs in the budget, major projects with the route map, and new policies |
+| `elec29`, `rof29`, `sys29` | The electorate and county pages, runoffs, and voting systems that share out seats |
+| `svg29`, `svgx29`, `ads29` | Outlines, election maps to download, and ads built from a campaign’s own look and record |
+| `dem30`, `seal30`, `rate30`, `fund30`, `snd30` | Ideology lines and demographics for every ward, flags and city seals, rates and the Rates Notice, the wealth fund and flow-on effects, candidate colors and sounds |
 | `log18` | What each update brought |
 | `nightmap` | Web results menu, district zoom and locator map. Loads last and starts the game |
 | `moves` | Compare Elections, Voter Shifts and the Shift Editor |
@@ -155,6 +168,7 @@ The game is plain JavaScript with no build step. `game/index.html` loads the scr
 
 ## Credits and data
 
+- **State flags, seals and coats of arms:** public domain images from Wikimedia Commons, and [hayleox/flags](https://github.com/hayleox/flags). They identify each state in the game and do not mean that any government endorses it. Many states restrict how their seal may be used.
 - **Banknote engravings:** the election night ticker uses the portraits of George Washington and Abraham Lincoln from the $1 and $5 notes, from public domain scans on Wikimedia Commons.
 - **U.S. House maps of 2024 and 2026:** Census Bureau boundaries for the 119th and 120th Congress, matched to precincts, so an edge can sit a precinct away from the legal line. Dates and outcomes come from state legislatures, courts and news reports.
 - **Precinct maps:** based on *Better Election Maps* by Juanma, a mod for The Political Process. That mod has no license, so check with its author before you reuse or sell those shapes.
@@ -162,6 +176,7 @@ The game is plain JavaScript with no build step. `game/index.html` loads the scr
 - **Block groups:** borders, 2020 population, race and income from the US Census Bureau (public domain). Votes inside a split precinct are estimates.
 - **Highways and neighboring land:** Natural Earth (public domain).
 - **State taxes and wages in 2023:** income and sales tax rates from the Tax Foundation, minimum wages from the U.S. Department of Labor and state agencies. Business and fuel taxes are rounded.
+- **Violent crime by state in 2022:** the FBI’s Crime in the Nation. County figures are estimates from density and poverty.
 - **Party registration:** Ballotpedia, June 2025.
 - **County results:** certified presidential results, compiled by Tony McGovern and contributors, 2016 to 2024.
 - **Real results for 2024 to 2026:** Wikipedia, CC BY-SA 4.0. Names of real candidates are not used.
