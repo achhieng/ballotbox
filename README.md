@@ -4,7 +4,7 @@
 
 ## [▶ Play now in your browser](https://achhieng.github.io/ballotbox/)
 
-**Version 1.9.** A turn-based game of American politics. Start on a city council, or anywhere else, and work toward the White House.
+**Version 2.0.** A turn-based game of American politics. Start on a city council, or anywhere else, and work toward the White House.
 
 - Real states, counties, precincts, districts and election rules, starting in 2023, with fictional politicians
 - 2024 and 2026 end the way they really did, then every county keeps moving with policy, government and the mood of the country
@@ -43,7 +43,10 @@
 - Real runoffs in the places that hold them, with a second campaign and a second election night
 - Multi-member districts, the single transferable vote, mixed-member proportional and additional member systems, with thresholds, regions and full results
 - Election maps for every result in the archive, ready to download as SVG or PNG
-- Nations of your own, cut from the real map, with their own states, parties, parliament, flag and voting systems, and the whole game inside them: State Houses, State Senates, councils and mayors, up to twenty years of history, primaries in June and one Election Day in November, campaigns, budgets, bills, polls, redistricting, archives and TV coverage
+- Nations of your own, cut from the real map or painted county by county with a brush, with their own states, parties, parliament, flag and voting systems. The whole game is inside: State Houses, State Senates, councils and mayors, up to twenty years of history, primaries in June and one Election Day in November, campaigns, budgets, bills, polls, redistricting, archives and TV coverage
+- Nine voting systems, chosen chamber by chamber, with first preferences and two-candidate counts that move all night
+- Empty seats, special elections, leadership races you can lobby, running mates and conventions, in the main game and in your own nations
+- An almanac with a page for every person, party, law, election, district and ward
 - Scenarios and games you can save to a .ballotbox file and open in the browser or on the desktop
 - A How-To with a guided tour for new players
 
@@ -169,6 +172,50 @@ The game is plain JavaScript with no build step. `game/index.html` loads the scr
 | `elec33`, `r34` | Results for every voting system on TV, in the ticker and on the web, party lists, blocs and chamber names |
 | `map35`, `play35` | Map lines, place names and district names, and the campaign, archive and redistricting desk in nations of your own |
 | `world36` | State chambers, councils and mayors, years of history, primaries, the career engine inside a nation, ranked districts on election night, and leaving without saving |
+| `alm37`, `page37`, `same37` | The almanac, campaign maps, registration, platforms, voter shifts and map pages inside a nation, laid out like the main game, and passing a career on |
+| `cen37`, `law37` | Population that grows and moves, the census and new seat numbers, and laws that change a nation’s voting system |
+| `cut37` | Split, Line Cut and city wards in the redistricting desk of a nation |
+| `fix37`, `night37` | One calendar for a nation and its campaign, maps that load again after an error, state letters on maps, and election and primary nights in the main layout |
+| `snd38` | Music, bells and studio sounds on election and primary nights in your own nations |
+| `map38` | Close-ups on election charts: finding crowded places, naming them, free spots on the page and the lines that point back to the map |
+| `siz38` | How many seats each chamber has: numbers and voting systems for single states, councils that change size, list seats by state |
+| `alm38` | Names of general and state elections, results by state, and party lists as tables |
+| `mix39` | How a district is won under mixed voting, how many names people rank, and tactical voting |
+| `pair39` | Upper house districts made by joining lower house districts, with names by part of the state |
+| `cty39` | The county lines editor: precincts that move from one county to another |
+| `side39` | The first government of the New England scenario |
+| `pads39` | Posters, corflutes, billboards and yard signs for a parliament, and their page |
+| `eng39` | Engraved art drawn from rules: eagle, leaves, ships, knots, ropes, scrolls, pictures and cut letters |
+| `flag39` | Flag and Seal Studio: the new symbols, Surprise Me, palettes, ready-made designs and city seals |
+| `how39` | Guide pages for all of this |
+| `desk40` | Redistricting: rename in the panel, lock all, Clear All, safe seat changes |
+| `vote40` | Party colors for every name in a nation of your own |
+| `sys40` | The electoral system of each chamber, line by line |
+| `race40` | Votes inside a legislature: lobbying, ballots and the results page |
+| `run40` | Races and leadership in a parliament, ministers from the benches |
+| `how40` | Guide pages for round 40 |
+| `cal41` | Council business on the right dates |
+| `leg41` | Scenario maker: a legislature for every state, Move Map, the table of states |
+| `night41` | Scenario nights: cards under the pointer, two-candidate counts, primary colors |
+| `ro41` | Two rounds on two nights |
+| `sum41` | One-page summaries of primaries and elections in a scenario |
+| `pan41` | Map Studio: Move View |
+| `desk41` | Scenario redistricting with every option of the main desk |
+| `how41` | Guide pages for round 41 |
+| `hov42` | Demographic cards on every scenario map |
+| `vac42` | Vacancies, retirements, special elections and filing reminders in a scenario |
+| `view42` | Map View, Color By and the results breakdown on scenario nights |
+| `news42` | Scenario newspaper: stories with result cards, tables and maps |
+| `off42` | Running mates, conventions, vice presidents, independents and judges in a scenario |
+| `tidy42` | Precincts in one piece: parts cut off inside others join the precinct around them |
+| `cos42` | The chief of staff in a scenario: reports after primaries and elections |
+| `find42` | Search box for seats and candidates, map limits and the button that recenters |
+| `tc42` | First preferences and two-candidate counts, live, on every map and in every table |
+| `dst42` | A page in the Almanac for every district and ward |
+| `chart42` | Holds and gains, held and won seats, and seat numbers of one size |
+| `recog42` | Name recognition and what it does to every action |
+| `brush42` | The brush that paints counties in the Scenario Maker, with undo, fill and state colors |
+| `how42` | Guide pages for round 42 |
 | `log18` | What each update brought |
 | `nightmap` | Web results menu, district zoom and locator map. Loads last and starts the game |
 | `moves` | Compare Elections, Voter Shifts and the Shift Editor |

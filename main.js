@@ -26,4 +26,4 @@ function selftest(w,file){const errs=[];let done=0;const end=t=>{if(done++)retur
   for(let i=0;i<100&&!(PRE[G.st]&&SHP[G.st]);i++)await S(200);while(G.q.length)G.q.shift();shut();draw();await S(800);const maps=document.querySelectorAll('svg path').length+document.querySelectorAll('canvas').length;
   for(let i=0;i<12;i++){while(G.q.length)G.q.shift();tick()}while(G.q.length)G.q.shift();save();for(const v of['camp','elec','gov','nation'])A.go(v),await S(300);
   return{ver,state:G.st,maps,week:fdate(G.w),fonts:document.fonts.size,saved:!!localStorage['ballotbox.save.1']}})()`);
-  end((/1\.\d/.test(r.ver)&&r.maps>50&&r.fonts>20&&r.saved&&!errs.length?'SELFTEST OK ':'SELFTEST FAILED ')+JSON.stringify(r)+' '+errs.join(' | '))}catch(e){end('SELFTEST FAILED '+e+' '+errs.join(' | '))}})}
+  end((/\d\.\d/.test(r.ver)&&r.maps>50&&r.fonts>20&&r.saved&&!errs.length?'SELFTEST OK ':'SELFTEST FAILED ')+JSON.stringify(r)+' '+errs.join(' | '))}catch(e){end('SELFTEST FAILED '+e+' '+errs.join(' | '))}})}
