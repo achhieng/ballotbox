@@ -1,7 +1,7 @@
 // THE BALLOT BOX: maps that change between censuses, the anger that followed, and presidents who trade places. Follows what the states really did from 2023 to 2026
 /* ---------- which lines a state is on ---------- */
 // G.cdv holds the set of lines in use for each state that changed: '24', '26', or nothing for the 2022 lines
-const cdOn=s=>{const v=G&&G.cdv&&!G.map[s]&&G.cdv[s]||0;if(v&&!(CDM[v]&&CDM[v][s])){cd3L(s,v);return 0}return v},cdArr=(s,v,D=PRE[s])=>{const a=unrle0(CDM[v][s].a,D.n_);return a};
+const cdOn=s=>{const v=G&&G.cdv&&!G.map[s]&&G.cdv[s]||0;if(v&&!(CDM[v]&&CDM[v][s])){cd3L(s,v);return 0}return v},cdArr=(s,v,D=PRE[s])=>{const a=unrle0(CDM[v][s].a,D.n_);return pcMend(D,a)};
 const cdK=(s,D=PRE[s])=>{const v=cdOn(s);return v?O1('cdk'+s+v+D.n_,()=>cdArr(s,v,D)):D.k};
 const cdShp=(s,v)=>v&&CDM[v][s]?CDM[v][s].p:[...Array(ST[s].h)].map((_,i)=>CD118[s+'-'+(i+1)]),cdLn=(s,v)=>v&&CDM[v][s]?CDM[v][s].l:[0,...[...Array(ST[s].h)].map((_,i)=>HL[s+'-'+(i+1)]||0)];
 /* ---------- what happened, in order ---------- */

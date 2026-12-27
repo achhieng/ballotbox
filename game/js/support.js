@@ -1,5 +1,5 @@
 // THE BALLOT BOX: a rough guide to who leads where in your race, and where your support is growing. No DOM access.
-const supC=r=>r.stage=='general'||jungle(r.s)?r.c.filter(c=>!c.out):r.c.filter(c=>!c.out&&c.p==me().p);
+let supC=r=>r.stage=='general'||jungle(r.s)?r.c.filter(c=>!c.out):r.c.filter(c=>!c.out&&c.p==me().p);
 // Overall standing: recent polls, newest weighted most, or the model when nobody has polled yet
 function supN(r){const cs=supC(r),l=(r.log||[]).slice(-6),o={};let T=0;if(l.length){const w1=l[l.length-1].w;for(const c of cs){let a=0,t=0;for(const p of l)if(p.s[c.id]!=null){const k=Math.exp(-(w1-p.w)/4);a+=p.s[c.id]*k;t+=k}o[c.id]=t?a/t:0}}if(!l.length||!sum(Object.values(o))){const s=shares(r);r.c.forEach((c,i)=>{if(cs.includes(c))o[c.id]=s[i]})}for(const c of cs){o[c.id]=Math.max(.3,o[c.id]||0);T+=o[c.id]}for(const k in o)o[k]=o[k]/T*100;return o}
 const supP=r=>typ(r.s)=='p'?Object.fromEntries(Object.keys(EVS).filter(s=>ST[s]).map(s=>[s,EVS[s]])):scope(r.s);

@@ -91,9 +91,9 @@ function signSvg(b,ed){const W=b.w||600,H=b.h||340;return`<svg xmlns="http://www
 // The background: a color or a blend, and a piece of art in any two of the design’s colors
 let bgSvg=(b,W,H)=>`<rect width="${W}" height="${H}" fill="${b.pal[0]}"/>${(SART[b.bg]||SART.none)[1](b)}`;
 /* ---------- whose sign is it ---------- */
-const offFor=s=>({cc:'City Council',my:'Mayor',sh:'State House',ss:'State Senate',tr:'State Treasurer',sos:'Secretary of State',ag:'Attorney General',g:'Governor',h:'Congress',s:'Senate',p:'President',vp:'Vice President'})[typ(s)];
+const offFor=s=>({cc:'City Council',my:'Mayor',sh:'State House',ss:'State Senate',tr:'State Treasurer',sos:'Secretary of State',ag:'Attorney General',g:'Governor',h:'Congress',s:'Senate',p:'President',vp:'Vice President',np:'President',nl:'the Party List'})[typ(s)];
 const slogans=()=>{const r=myRace(),X=r?offFor(r.s):'Office',S=G.st,T=r&&['cc','my'].includes(typ(r.s))?G.city:r&&typ(r.s)=='p'?'America':SNAME[S];return SLOGAN.map(s=>s.replace(/{L}/g,nm1(me().n)).replace(/{F}/g,me().nick||me().n.split(' ')[0]).replace(/{X}/g,X).replace(/{Y}/g,r?r.y:year()).replace(/{S}/g,T))};
-const lvT=l=>STPL.map((q,i)=>[q,i]).filter(z=>z[0][0]==l).map(z=>z[1]);
+let lvT=l=>STPL.map((q,i)=>[q,i]).filter(z=>z[0][0]==l).map(z=>z[1]);
 // A lasting design for any politician: same person, same race, same sign
 const PSIG={D:[0,3,4,6,9,11,12,13,16,8],R:[1,0,2,7,15,5,17,10],M:null},signC=new Map;
 function signOf(n,p,s,y,st='g'){const k=[n,p,s,y,st].join('|');if(signC.has(k))return signC.get(k);const h=q=>hsh(n+q),l=OFF[typ(s)].l,chg=st=='g'&&h('chg'+y)<.45,L=[...lvT(l),...lvT(l),...lvT('a')],t=L[Math.floor(h('t'+(chg?'g':''))*L.length)],ps=PSIG[p];let pal;if(ps)pal=SPAL[ps[Math.floor(h('p'+(chg?'g':''))*ps.length)]];else{const c=pty(p).c,H='#'+c.map(v=>(v|0).toString(16).padStart(2,'0')).join('');pal=h('p')<.5?[H,'#ffffff','#ffffff','#f3e6b8']:['#f7f4ec',H,H,'#c9c2b2']}const F=n.split(' ')[0],N=nm1(n),X=offFor(s),SL=['A Fresh Start','Working for You','Let’s Get It Done','Your Voice, Your Vote','Real Results','For All of Us','Stronger Together','Keep It Moving','Hard Work Pays','Our Turn'][Math.floor(h('s'+st)*10)];const b=mkSign(t,{pal,l:N,f:F,x:X,y,sl:SL,st:stOf(s)||G.st});if(signC.size>900)signC.clear();signC.set(k,b);return b}

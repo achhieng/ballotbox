@@ -260,7 +260,7 @@ function voteX(p,b){const ex=P(G.seats[execSeat(b.l)]);if(b.map){const g=(p.p=='
  if(ex&&b.st!='override'){const w=ex.id===0?(b.sp===0||b.push?1:0):Math.abs(ex.ideo-loc)<34?1:Math.abs(ex.ideo-loc)>80?-1:0;if(w)o.push([ex.id===0?'Your standing':'Pressure from '+last(ex),w*((p.p==ex.p?.16:0)+((ex.ap??50)-50)*.006*(ex.id===0?1.5:1))])}
  if(b.whip)o.push(['Lobbying',b.whip*.045]);const rd=rsum(b,3)*2+FUND[b.fund||'general'][3]*2+sum((b.rid||[]).map(k=>RIDER[k][6]==p.p?.12:0));if(rd)o.push(['Provisions and funding',rd]);
  if(b.sp===0&&has('wonk'))o.push(['Your command of policy',.15]);if((b.pw||{})[p.id])o.push(['A promise to you',1.6]);const n=needB(b);if(Math.abs(n)>.02)o.push(['Conditions right now',n]);
- if(b.st=='override')o.push([ex&&p.p==ex.p?'Loyalty to '+(ex.id===0?'you':last(ex)):'Vote to override',ex&&p.p==ex.p?-.85-((ex.ap??50)-50)*.01:.2]);return o}
+ if(b.st=='override')o.push([ex&&p.p==ex.p?'Loyalty to '+(ex.id===0?yoL():last(ex)):'Vote to override',ex&&p.p==ex.p?-.85-((ex.ap??50)-50)*.01:.2]);return o}
 voteP=function(p,b){return sig(sum(voteX(p,b).map(z=>z[1]))*2)};
 /* ---------- overriding a veto ---------- */
 // Share of members each legislature needs: a simple majority in 6 states, three fifths in 7, two thirds in the rest (Ballotpedia, 2024)
@@ -293,7 +293,7 @@ veto=function(b,e){const nm=e.id===0?'you':(title(e)+' '+e.n).trim();b.vt=e.id==
  b.st='override';b.ch=0;const E=order(b).map(t=>[t,expect(b,t)]),near=E.every(([,q])=>q.y>=q.need-(b.map&&b.ctl?0:Math.max(1.5,q.n*(isMyB(b)?.3:.09))));
  if(isMyB(b)&&e.id!==0&&!(!near&&b.map&&b.ctl))G.q.push({t:'bo',b:b.id,k:'veto',near:near?1:0});
  if(!near&&b.map&&b.ctl)return board(b,'veto');
- if(!near){b.st='executive';return kill(b,'Vetoed by '+(e.id===0?'You':last(e)),1)}
+ if(!near){b.st='executive';return kill(b,'Vetoed by '+(e.id===0?yoL():last(e)),1)}
  if(hot(b)){b.w=G.w+2;return}
  for(const t of order(b)){const v=countVote(b,t),y=v.filter(z=>z[2]===1).length,nd=need(b,t,v.length);b.log.push({t,y,n:v.length-y,ok:y>=nd,w:G.w,ov:1});if(y<nd)return b.map&&b.ctl?board(b,'veto'):kill(b,'Vetoed by '+last(e))}
  say('Lawmakers override the veto of the '+bnA(b)+'.','law');enact(b,'Passed Over a Veto')};
@@ -310,7 +310,7 @@ submitMap=(o=>function(a,k='h',nm=null,n_=0){if(k=='cc'){const z=o(a,k,nm,n_);if
  const sp=carrier('s'),b=mkBill(RED,1,sp&&sp.a?sp.a.id:0,'s');b.mine=1;b.ctl=me().p;mapBill(b,a,m,k,nm,n_);say('Your new '+({h:'U.S. House',ss:'State Senate',sh:'State House'}[k])+' map for '+SNAME[s]+' is filed.','law');return{m:'Filed. '+(noVeto(b)?'Both chambers vote. The governor has no veto over maps here.':'Both chambers vote, then the governor decides.')}})(submitMap);
 function mapBill(b,a,m,k,nm,n_){const s=G.st;b.map=Array.from(a);b.n=n_;b.ti={h:'U.S. House Map',ss:chName('s','ss').replace(SNAME[s],'State')+' Map',sh:chName('s','sh').replace(SNAME[s],'State')+' Map'}[k]+(n_?', '+n_+' Seats':'');b.mk=k;b.nm=nm;b.tilt=k=='h'?m.tilt:m.tilt*ST[s].h/nDist(s,k)*2.2;b.loc=clamp(-m.tilt/nDist(s,k)*260,-90,90);b.cp=m.cp;b.st='floor';b.order=chambers('s');const o=myOff();if(b.order.indexOf(o)==1)b.order=[b.order[1],b.order[0]];b.w=G.w+1}
 // When a chamber or the governor blocks a map, the redistricting board settles it: governor, speaker and senate president, one vote each
-function board(b,by){const c=b.mk=='cc'?{l:[],n:ctlC(b.ctl)?2:0}:ctl3(b.ctl);(b.hs??=[]).push([G.w,'board',c.n+' to '+(3-c.n)]);if(c.n>=2){b.brd=c.l.map(z=>[z[0],z[1]?1:0]);say('The redistricting board adopts the '+b.ti+', '+c.n+' to '+(3-c.n)+'.','law');b.st='executive';enact(b,'Adopted by the Redistricting Board');return}kill(b,by=='veto'?'Vetoed by '+(b.vi===0?'You':last(P(b.vi)||{n:'the Governor'})):'Defeated in the '+chName(b.l,by),0)}
+function board(b,by){const c=b.mk=='cc'?{l:[],n:ctlC(b.ctl)?2:0}:ctl3(b.ctl);(b.hs??=[]).push([G.w,'board',c.n+' to '+(3-c.n)]);if(c.n>=2){b.brd=c.l.map(z=>[z[0],z[1]?1:0]);say('The redistricting board adopts the '+b.ti+', '+c.n+' to '+(3-c.n)+'.','law');b.st='executive';enact(b,'Adopted by the Redistricting Board');return}kill(b,by=='veto'?'Vetoed by '+(b.vi===0?yoL():last(P(b.vi)||{n:'the Governor'})):'Defeated in the '+chName(b.l,by),0)}
 /* ---------- becoming law ---------- */
 const lawFx=b=>{const o={};if(b.map)return o;if(hasPt(b)||b.amd)return lawFx18(b);const p=POL[b.pol],k=bmul(b)*(b.rep?-.8:1);for(const m in p.fx)if(p.fx[m])o[m]=Math.round(p.fx[m]*k*10)/10;const c=bcost(b)*(b.rep?-1:1);if(c)o.bal=Math.round((c+(o.bal||0))*10)/10;return o};
 enact=function(b,how='Signed Into Law'){b.done='law';b.st=how;b.end=G.w;const L=b.l,mine_=isMyB(b),pop=lawPop(b),p=POL[b.pol],k=bmul(b);b.pp=Math.round(pop);

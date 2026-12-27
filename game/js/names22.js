@@ -1,6 +1,6 @@
 // THE BALLOT BOX: what your campaign and your PAC are called. "Bishop for Mayor" until you say otherwise
 const NMP='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16l.8-3.600L13 4.200l2.800 2.800-8.200 8.200zM11.400 5.800l2.800 2.800" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round"/></svg>';
-const cpDf=(r,p=me())=>`${last(p)} for ${offFor(r?r.s:'cc-1')}`,cpNm=r=>{r=r||myRace();return r&&(G.cnm||{})[r.id]||cpDf(r)},pacDf=()=>`${last(me())} Leadership PAC`,pacNm=()=>G.pnm||pacDf(),
+let cpDf=(r,p=me())=>`${last(p)} for ${offFor(r?r.s:'cc-1')}`,cpNm=r=>{r=r||myRace();return r&&(G.cnm||{})[r.id]||cpDf(r)},pacDf=()=>`${last(me())} Leadership PAC`,pacNm=()=>G.pnm||pacDf(),
  nmClean=(v,n=40)=>String(v||'').replace(/[<>]/g,'').replace(/\s+/g,' ').trim().slice(0,n),
  cpH1=r=>`<button class="raw nmh" ${x('nmed')} title="Rename your campaign">${esc(cpNm(r))}${NMP}</button>`;
 // Names that fit the person and the place
