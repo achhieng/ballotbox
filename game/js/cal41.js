@@ -1,0 +1,8 @@
+// THE BALLOT BOX 1.9, round 41: the calendar of a chamber in a nation of your own. Leaders are chosen in the first session after its own election, on a real date, and everything else follows from there
+// Which chamber of the nation an engine chamber stands for, and the vote that filled it
+const o4Ck=t=>({h:'lo',s:'up',cc:'cc',sh:'sl'+G.si,ss:'ss'+G.si})[t],o4El=t=>NX.W.el.filter(e=>e.k==o4Ck(t)&&!e.sp).pop(),o4Fx=t=>NX.gov!='pres'&&t=='h'?['ml','nl']:[];
+ogSes=(o=>function(t,y){if(!bgIs())return o(t,y);const e=o4El(t),Z=(G.lvr||{})[t];return!Z||Z.y==y||!!(e&&e.y==y-1)})(ogSes);
+// Members vote for their officers. Your own chamber gives you two weeks to run. In a parliament the leaders of the parties are not up here: their members chose them already
+function o4Vote(t){const lg=myOff()==t&&OFF[t].k=='leg',fx=o4Fx(t),old={...(G.ldr[t]||{})};if(lg){const r={},us=new Set;for(const[k,,side]of LROLE(t)){if(fx.includes(k))continue;const pp=sideOf(t,side),l=chm(t).filter(p=>p.id&&(!pp||cwP(p)==pp)&&(!us.has(p.id)||p.id===old[k])).sort((a,b)=>(b.id===old[k]?25:0)+lScore(b,k)-lScore(a,k)-(a.id===old[k]?25:0)).slice(0,rnd()<.45?3:2);l.forEach(p=>us.add(p.id));r[k]=l.map(p=>p.id)}G.lr={t,w:G.w+2,w0:G.w,r,pl:{},my:null,as:{}};if(!G.q.some(q=>q.t=='leadopen'))G.q.push({t:'leadopen'});return}lvSim(t);o4Mnd(t,old)}
+function o4Mnd(t,old){if(!bgIs())return;const fx=o4Fx(t),Z=(G.lvr||{})[t];for(const k of fx)if(old[k]!=null)G.ldr[t][k]=old[k];if(Z&&fx.length)Z.r=Z.r.filter(z=>!fx.includes(z[0]));bgLead()}
+leadVote=(o=>function(){const L=G.lr,t=L&&L.t,old=t?{...(G.ldr[t]||{})}:{};const r=o.apply(this,arguments);if(t&&bgIs())o4Mnd(t,old);return r})(leadVote);

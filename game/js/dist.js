@@ -2,7 +2,7 @@
 /* ---------- levels and geometry ---------- */
 const RKN={h:['U.S. House','Federal'],ss:['State Senate','State'],sh:['State House','State'],cc:['City Council','Local']},rle=a=>{let o='',i=0;while(i<a.length){let j=i;while(j<a.length&&a[j]==a[i])j++;o+=(o?',':'')+a[i].toString(36)+(j-i>1?'.'+(j-i).toString(36):'');i=j}return o},unrle=(t,n)=>{const a=new Uint16Array(n);let i=0;for(const q of t.split(',')){const[v,c]=q.split('.'),k=c?parseInt(c,36):1;a.fill(parseInt(v,36),i,i+k);i+=k}return a};
 let RD=null;const dcol=d=>{if(!d)return none();const h=(d*137.508)%360,l=isDark()?.45+(d%3)*.06:.6+(d%3)*.07,s=.36+(d%2)*.1,k=n=>(n+h/30)%12,a=s*Math.min(l,1-l);return[0,8,4].map(n=>255*(l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1))))};
-const rdW=k=>k=='cc'?'Ward':'District',rdWs=k=>k=='cc'?'wards':'districts',rdLim=k=>RD&&RD.q&&RD.k==k?popLim(k,RD.q):Math.max(popPct(k)/100,.0006),rdTol=k=>Math.min(k=='h'?.004:k=='cc'?.045:.025,Math.max(.0008,rdLim(k)*.8)),rdXt=()=>RD.o.pl==2&&PRS[RD.o.goal][2].max,rdTl=k=>rdXt()?Math.max(rdTol(k),rdLim(k)*.7):rdTol(k);
+let rdW=k=>k=='cc'?'Ward':'District',rdWs=k=>k=='cc'?'wards':'districts',rdLim=k=>RD&&RD.q&&RD.k==k?popLim(k,RD.q):Math.max(popPct(k)/100,.0006),rdTol=k=>Math.min(k=='h'?.004:k=='cc'?.045:.025,Math.max(.0008,rdLim(k)*.8)),rdXt=()=>RD.o.pl==2&&PRS[RD.o.goal][2].max,rdTl=k=>rdXt()?Math.max(rdTol(k),rdLim(k)*.7):rdTol(k);
 // The working geometry: a whole state, or just the precincts of your city
 function rdGeo(s,k){const D=PRE[s];comOf(D,SHP[s].p||[]);if(k!='cc')return D;return O1('rdg'+s+G.county,()=>subD(D,locI()))}
 // Borders are weighed only when a map is about to be drawn

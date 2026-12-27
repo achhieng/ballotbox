@@ -1,0 +1,20 @@
+// THE BALLOT BOX 1.9, round 41: Map Studio opens with a hand. Drag to look around, scroll to go closer, and nothing on the map changes until you pick another tool
+MTL.unshift(['mov','Move View','M6.500 10V5.200a1.200 1.200 0 0 1 2.400 0V9V3.900a1.200 1.200 0 0 1 2.400 0V9V4.900a1.200 1.200 0 0 1 2.400 0V10V7a1.200 1.200 0 0 1 2.400 0v5.500a5 5 0 0 1-5 5h-1a5 5 0 0 1-4.200-2.300L3.600 11.400a1.200 1.200 0 0 1 2-1.300l.9 1.100']);
+let PNa=null,PNsp=0;const pnS=()=>document.getElementById('mpst'),pnOn=()=>typeof MP!='undefined'&&MP&&dlg.open&&pnS(),pnMv=()=>MP.tool=='mov'||PNsp;
+// Closer or farther, with the point under the pointer staying where it is
+function pnZ(dz,cx,cy){const s=pnS(),p=document.getElementById('mppg');if(!s||!p)return;const r=p.getBoundingClientRect(),a=s.getBoundingClientRect();cx??=a.left+a.width/2;cy??=a.top+a.height/2;const u=(cx-r.left)/r.width,v=(cy-r.top)/r.height,z=clamp(MP.z+dz,-3,10);if(z==MP.z)return;MP.z=z;mpFit();mpOv();const q=p.getBoundingClientRect();s.scrollLeft+=q.left+u*q.width-cx;s.scrollTop+=q.top+v*q.height-cy}
+A.mpz=(o=>function(n){if(!n){o.call(this,n);const s=pnS();if(s)s.scrollLeft=(s.scrollWidth-s.clientWidth)/2;return}pnZ(+n)})(A.mpz);
+A.mptool=(o=>function(k){const r=o.apply(this,arguments);pnH();return r})(A.mptool);
+// A line of help at the foot of the page while the hand is out
+function pnH(){const s=pnS();if(!s)return;s.dataset.tool=MP.tool;let h=document.getElementById('mphn');const w=s.parentNode;if(!h){h=document.createElement('div');h.id='mphn';w.append(h)}h.innerHTML=MP.tool=='mov'?'Drag to move the view, scroll to zoom. The map itself does not change.':'Hold Space and drag to move the view.'}
+mpDraw=(o=>function(){const a=pnS(),y=a&&MP.on9?[a.scrollLeft,a.scrollTop]:null;if(MP&&!MP.on9){MP.on9=1;MP.tool='mov'}const r=o.apply(this,arguments),s=pnS();if(s&&y){s.scrollLeft=y[0];s.scrollTop=y[1]}pnH();return r})(mpDraw);
+addEventListener('pointerdown',e=>{const s=pnOn();if(!s||!s.contains(e.target)||e.pointerType=='touch')return;if(!(e.button==1||e.button==0&&pnMv()))return;const r=s.getBoundingClientRect();if(e.clientX>r.left+s.clientWidth+2||e.clientY>r.top+s.clientHeight+2)return;e.preventDefault();e.stopPropagation();PNa={x:e.clientX,y:e.clientY,l:s.scrollLeft,t:s.scrollTop,id:e.pointerId};try{s.setPointerCapture(e.pointerId)}catch(e){}s.classList.add('pn_')},true);
+addEventListener('pointermove',e=>{if(!PNa)return;const s=pnOn();if(!s){PNa=null;return}e.stopPropagation();s.scrollLeft=PNa.l-(e.clientX-PNa.x);s.scrollTop=PNa.t-(e.clientY-PNa.y)},true);
+for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{if(!PNa)return;PNa=null;e.stopPropagation();const s=pnS();if(s)s.classList.remove('pn_')},true);
+addEventListener('mousedown',e=>{if(e.button==1&&pnOn()&&pnS().contains(e.target))e.preventDefault()},true);
+addEventListener('dblclick',e=>{const s=pnOn();if(s&&s.contains(e.target)&&MP.tool=='mov')pnZ(1.5,e.clientX,e.clientY)},true);
+// The wheel goes closer with the hand, and with Ctrl in every tool. Without it the page scrolls as usual
+addEventListener('wheel',e=>{const s=pnOn();if(!s||!s.contains(e.target)||!(pnMv()||e.ctrlKey||e.metaKey))return;e.preventDefault();e.stopPropagation();const d=e.deltaMode==1?e.deltaY*30:e.deltaY;pnZ(clamp(-d/160,-.8,.8),e.clientX,e.clientY)},{capture:true,passive:false});
+const pnTy=e=>/^(INPUT|TEXTAREA|SELECT)$/.test((e.target||{}).tagName||'')&&!/^(range|checkbox|radio|color|button)$/.test(e.target.type||'');
+addEventListener('keydown',e=>{const s=pnOn();if(!s||pnTy(e))return;if(e.code=='Space'){e.preventDefault();e.stopPropagation();if(!PNsp){PNsp=1;s.classList.add('sp_')}return}if(MP.tool=='mov'){const k={ArrowLeft:[-80,0],ArrowRight:[80,0],ArrowUp:[0,-80],ArrowDown:[0,80]}[e.key];if(k){e.preventDefault();e.stopPropagation();s.scrollBy({left:k[0],top:k[1]});return}if(e.key=='+'||e.key=='='||e.key=='-'){e.preventDefault();e.stopPropagation();pnZ(e.key=='-'?-1:1)}}},true);
+addEventListener('keyup',e=>{if(e.code!='Space'||!PNsp)return;PNsp=0;const s=pnS();if(s)s.classList.remove('sp_');if(pnOn()&&!pnTy(e)){e.preventDefault();e.stopPropagation()}},true);

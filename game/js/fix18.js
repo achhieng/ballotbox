@@ -13,11 +13,11 @@ const evB=(t,p)=>t.replace(/(\d[\d,]*) E\.V\./g,(m,n)=>evT(+n.replace(/,/g,''),p
 const evT=(n,p)=>`<b class="evt num"${p?` style="color:${'DR'.includes(p)?`var(--${p})`:css(solid(p))}"`:''}>${nf(n)} E.V.</b>`;
 const inkOn=c=>.299*c[0]+.587*c[1]+.114*c[2]>150?'#14161a':'#fff';
 // Portrait, last name on the candidate’s color, share of the vote, and what it is worth
-const tvPt=(c,col,pc,r)=>`<div class="tl tpo" style="--c:${css(col)};--o:${inkOn(col)}"><div class="tpc">${head(faceOf(c.id,c.n,c.p),'party')}</div><b class="tpn">${esc(nm1(c.n))}${c.id===0?' <i>You</i>':''}</b><div class="tpr"><em class="num">${pc}</em>${r}</div></div>`;
+const tvPt=(c,col,pc,r)=>`<div class="tl tpo" style="--c:${css(col)};--o:${inkOn(col)}"><div class="tpc">${head(faceOf(c.id,c.n,c.p),'party')}</div><b class="tpn">${esc(nm1(c.n))}</b><div class="tpr"><em class="num">${pc}</em>${r}</div></div>`;
 /* ---------- primaries: one day, one ballot, one set of words ---------- */
 const priN=p=>p=='x'||!p?'Primary':(a=>/party$/i.test(a)?a:a+' Party')(adj[p]||pty(p).a)+' Primary';
 // “Hans Richter Wins the Republican Party Primary”, in the same form for every party
-const priWn=(c,g)=>g&&g.l&&g.l.length<2&&NT?(c.id===0?'You Are':c.n+' Is')+' Uncontested':(c.id===0?'You Win':c.n+' Wins')+' the '+priN(g&&g.k);
+const priWn=(c,g)=>g&&g.l&&g.l.length<2&&NT?(c.id===0?yoN()+' Is':c.n+' Is')+' Uncontested':((c.id===0?yoL():c.n)+' Wins')+' the '+priN(g&&g.k);
 // A race named inside a sentence
 const rnS=k=>{const t=typ(k.split('|')[0]);return t=='p'?'President':t=='s'?'U.S. Senate':t=='g'?'Governor':t=='h'?'U.S. House, '+dNum(k):t=='sh'?chName('s','sh')+', '+dNum(k):t=='ss'?chName('s','ss')+', '+dNum(k):t=='my'?'Mayor':t=='cc'?'City Council, Ward '+k.split('-')[1]:TC(rname(k))};
 // When a state that is not counting tonight votes, or how it voted

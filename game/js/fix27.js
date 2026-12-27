@@ -1,7 +1,7 @@
 // THE BALLOT BOX: every problem on a drawing, one at a time. The map zooms to each one and offers a way to put it right
 /* ---------- what is wrong ---------- */
 const isH=()=>{const a=RD.as;let h=a.length;for(let i=0;i<a.length;i++)h=(Math.imul(h,31)+a[i]*(i+7))|0;return h+'|'+RD.s+RD.k+rdLim(RD.k)};
-const isNm=d=>RD.k=='cc'?'Ward '+d:'District '+rdLab(d),isWt=i=>{const D=PRE[RD.s],S=RD.S;return!!(D.wa&&D.wa[S.ids?S.ids[i]:i])};
+let isNm=d=>RD.k=='cc'?'Ward '+d:'District '+rdLab(d),isWt=i=>{const D=PRE[RD.s],S=RD.S;return!!(D.wa&&D.wa[S.ids?S.ids[i]:i])};
 // Precincts that hang together, out of a set of them
 function isGrp(on){const S=RD.S,seen=new Uint8Array(S.n_),o=[];for(let i=0;i<S.n_;i++){if(seen[i]||!on(i))continue;const l=[i];seen[i]=1;for(let z=0;z<l.length;z++)for(const j of S.nb[l[z]])if(!seen[j]&&on(j)){seen[j]=1;l.push(j)}o.push(l)}return o}
 // The districts around a group, the longest shared border first
