@@ -2508,3 +2508,29 @@ svg.bx.mk44{background:none;border-radius:0;padding:0}.ck:has(.mk44),.k43k:has(.
 .f4i .c>div{grid-template-columns:30px minmax(0,1.1fr) minmax(0,1.3fr) 42px 84px}.f4i .c s{white-space:nowrap}.f4l i .mk44{margin-right:6px}
 .f4q b .mk44,.f4i s .mk44,.fsm small .mk44,.p4v .mk44{display:inline-block}.f4q b .mk44{margin:0 0 0 2px}
 .d44r.w{margin:10px 0 4px;background:var(--soft);border-radius:10px}.d44r.w b{color:var(--ink)}.d44r.w span{color:var(--dim)}.d44r.w .bs{stroke:var(--ink)}.d44r.w .hb{fill:var(--ink);stroke:var(--soft)}
+/* round 45: the way back from a county on election night */
+.kbk{display:flex;align-items:center;gap:7px;justify-self:start;margin:0 12px;min-height:32px;padding:5px 12px 5px 9px;border-radius:7px;background:#2c2f34;color:#fff;font-weight:600;font-size:13.5px}.kbk:hover{background:#3a3e45}.kbk svg{flex:none}
+.kv46>.vx{border:0;box-shadow:none;background:none;padding:12px 13px 0;width:auto;max-width:none}
+/* round 45: notices. The circles are round, and a story shows its picture */
+.prr .dgo i,.srw .dgo i{box-sizing:border-box;width:32px;min-width:32px;height:32px;padding:0;border-radius:50%;font-size:11.5px;letter-spacing:-.03em}.prr .dgo.big i,.srw .dgo.big i{width:auto;min-width:32px;padding:0 8px;border-radius:16px}
+.prr{gap:1px 9px}.prr small{display:flex;align-items:center;gap:2px;flex-wrap:wrap}.prr .dgo{margin:0 6px 0 0;padding:2px 0}.prr .dgo i{min-height:0;grid-row:auto}
+.prr i{align-self:stretch}.prr .dgo i{align-self:center}
+.prh .tet{font-size:21px;line-height:1.15;letter-spacing:0}
+.bpp.im45{grid-template-columns:86px minmax(0,1fr);gap:12px;align-items:center}.bpp .bim{display:block;width:86px;height:66px;border-radius:6px;overflow:hidden;text-decoration:none}.bpp .bim svg,.bpp .bim img{display:block;width:100%;height:100%;object-fit:cover}.bpp .bt45{display:grid;gap:5px;text-decoration:none}.bpp .bt45 b{font-size:16.5px;line-height:1.22}.bpp .bt45 u{text-underline-offset:3px;font-size:13.5px}
+#prs{width:326px}
+body:has(#adtv) #prs{right:auto;left:16px}
+
+/* a real map under the districts */
+.cmap>canvas.bg45,.cmap>canvas.lb45{pointer-events:none;cursor:default}.cmap>canvas.lb45{z-index:1;transform-origin:0 0;transition:opacity .12s}
+.cmap .mz{z-index:3}.at45{position:absolute;right:58px;bottom:4px;max-width:calc(100% - 130px);font:500 10px/1.3 Franklin,Arial,sans-serif;color:var(--dim);background:color-mix(in srgb,var(--card) 82%,transparent);padding:2px 7px;border-radius:5px;z-index:2;text-align:right}.at45 a{color:inherit;text-decoration:none}.at45 a:hover{text-decoration:underline}
+.rlp.ly45{gap:10px}.rdk .rlp.ly45{width:310px}.ly45b{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.ly45b button{color:var(--ink);display:grid;justify-items:center;gap:5px;padding:5px 3px 6px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);font:600 11px/1.15 Franklin,Arial,sans-serif;min-height:0;text-align:center}.ly45 .ly45b button[aria-pressed=true]{color:var(--ink);background:var(--bg);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.ly45i{width:100%;height:34px;border-radius:5px;display:block;background:var(--none)}.ly45i.street{background:linear-gradient(115deg,#0000 46%,#e9b95d 47% 53%,#0000 54%),linear-gradient(25deg,#0000 44%,#fff 45% 52%,#0000 53%),linear-gradient(#c9d9e4 0 26%,#0000 26%),#ece7de}.ly45i.sat{background:radial-gradient(circle at 25% 30%,#3f5c3a 0 30%,#0000 31%),radial-gradient(circle at 80% 75%,#26465f 0 34%,#0000 35%),linear-gradient(120deg,#5b6b48,#7b7455 55%,#4b5f3f)}.ly45i.topo{background:repeating-radial-gradient(circle at 34% 70%,#0000 0 5px,#b58a5a88 5px 6px),linear-gradient(140deg,#e7eedb,#f4ecd9)}
+.ly45s{display:grid;grid-template-columns:auto minmax(0,1fr) 38px;gap:9px;align-items:center;font-size:13px}.ly45s em{font-style:normal;text-align:right}.ly45n{margin:0!important;font-size:12px!important;line-height:1.4}.ly45n button{margin-top:6px}
+.ly45t{display:grid}.ly45r{display:grid;grid-template-columns:minmax(0,1fr) 46px 46px;align-items:center;min-height:29px;border-top:1px solid var(--line);font-size:13px}.ly45r b{font-weight:500}.ly45r.hd_{min-height:20px;border:0}.ly45r small{font-size:11px;color:var(--dim);text-align:center}.ly45c{display:grid;place-items:center;min-height:28px!important;cursor:pointer;margin:0;padding:0}.ly45c input{position:absolute;opacity:0;width:1px;height:1px}.ly45c i{width:18px;height:18px;border-radius:5px;border:1.6px solid var(--dim);display:grid;place-items:center}.ly45c input:checked+i{background:var(--ink);border-color:var(--ink)}.ly45c input:checked+i:after{content:"";width:5px;height:9px;border:solid var(--card);border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}.ly45c input:focus-visible+i{outline:2px solid var(--ink);outline-offset:2px}
+.ly45d{display:flex;flex-wrap:wrap;gap:3px 11px;margin:0!important}.ly45d span{display:inline-flex;align-items:center;gap:5px}.ly45d i{width:8px;height:8px;border-radius:2px}
+@media(max-width:700px){.at45{font-size:9px;right:52px}}
+.mctl.rmc .ly45q{margin-left:auto}@media(max-width:1180px){.mctl.rmc .ly45q button{padding:6px 8px;font-size:12px}}
+.rhv .hvp b{white-space:normal}
+.rz2p th:first-child{border-left:6px solid var(--soft)}.rz2p th{background:var(--soft);color:var(--ink);font-weight:600;border-top:1px solid var(--line)}.rz2p th:first-child{text-align:left}.rz2p th.n{color:var(--dim);font-weight:500}
+.tp5s{font-weight:400;color:var(--dim);margin-left:8px}
+.fss.fcty path.wl{fill:none;stroke:#fff;stroke-opacity:.42;stroke-width:1.1px}.fs24 .fss.fcty path.on,.fss.fcty path.on{fill:#fff;fill-opacity:.15;stroke:#fff;stroke-opacity:.92;stroke-width:3px}.fs24 .fss.fcty path.wl{animation:fso .7s 1.05s both}
