@@ -241,7 +241,16 @@ The game is plain JavaScript with no build step. `game/index.html` loads the scr
 | `mark44` | Marks for elected, defeated and in doubt, the swing dial and the Candidates board |
 | `ptv44` | Television coverage of primary nights in your own nation |
 | `fix44` | Repairs for ads and the campaign page |
-| `how44` | Guide pages for round 44 |
+| `how44` | Guide pages for rounds 44 and 45 |
+| `place45` | The suburb, city and county of every precinct, and the names of precincts, wards, districts and electorates made from them |
+| `call45` | When a race may be called |
+| `night45` | County, ward and precinct results on election television, and a full screen for every majority |
+| `scn45` | The same in your own nation, with the count bar on every panel |
+| `note45` | Notices for stories, primaries and other states' results in your own nation |
+| `layer45` | The background map, lines and names, and the dot map in the redistricting tools |
+| `pref45` | First preferences and the two-candidate count together in the stories, tables and boxes of the main game |
+| `adv45` | Limits on ads for each race, ad pictures that are drawn once, and removing ads |
+| `cty45` | Calls for mayors on the county that votes, with the flight there and back, and the same for governors in your own nation |
 | `log18` | What each update brought |
 | `nightmap` | Web results menu, district zoom and locator map. Loads last and starts the game |
 | `moves` | Compare Elections, Voter Shifts and the Shift Editor |
@@ -258,6 +267,9 @@ The game is plain JavaScript with no build step. `game/index.html` loads the scr
 - **Precinct maps:** based on *Better Election Maps* by Juanma, a mod for The Political Process. That mod has no license, so check with its author before you reuse or sell those shapes.
 - **County, congressional and state legislative borders:** US Census Bureau (public domain), partly through us-atlas.
 - **Block groups:** borders, 2020 population, race and income from the US Census Bureau (public domain). Votes inside a split precinct are estimates.
+- **Towns, townships and cities:** boundaries from the US Census Bureau and names from the Geographic Names Information System of the US Geological Survey (public domain).
+- **Neighborhoods:** which neighborhood a precinct is in comes from the Zillow Neighborhood Boundaries of 2008 ([CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)) and from city open data collected by Click That Hood. The lists of neighborhood names in `game/pre` and `game/st` are shared under the same license.
+- **Street map in the redistricting tools:** [OpenFreeMap](https://openfreemap.org), [© OpenMapTiles](https://www.openmaptiles.org/), data from [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL), loaded live while you look at it and drawn in the game's own style. Satellite pictures and terrain come live from [USGS The National Map](https://www.usgs.gov/programs/national-geospatial-program/national-map) (public domain). Choose None under Layers and nothing is loaded.
 - **Highways and neighboring land:** Natural Earth (public domain).
 - **State taxes and wages in 2023:** income and sales tax rates from the Tax Foundation, minimum wages from the U.S. Department of Labor and state agencies. Business and fuel taxes are rounded.
 - **Violent crime by state in 2022:** the FBI’s Crime in the Nation. County figures are estimates from density and poverty.
