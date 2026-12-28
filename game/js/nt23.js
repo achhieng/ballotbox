@@ -1,6 +1,6 @@
 // THE BALLOT BOX: a state's primaries on one compact board. The big races get a graphic, the rest sit in groups that open and close, from statewide down to local
 const PBG=[['Statewide',['s','g','ag','sos','tr']],['U.S. House',['h']],['State Senate',['ss']],['State House',['sh']],['Local',['my','cc']]],
- pbNm=s=>{const t=typ(s),n=SNAME[stOf(s)||G.st];return(t=='s'?'U.S. Senate':t=='g'?'Governor':t=='my'?'Mayor of '+G.city:t=='cc'?seatShort(s):'h ss sh'.split(' ').includes(t)?seatShort(s).replace(/^[A-Z]{2} (House |Senate )?/,''):slS(s).replace(n+' ',''))+(G.spec&&G.spec[s]!=null&&!/Special/.test(slS(s))?', Special':'')},
+ pbNm=s=>{const t=typ(s),n=SNAME[stOf(s)||G.st];return(t=='s'?'U.S. Senate':t=='g'?'Governor':t=='my'?'Mayor of '+G.city:t=='cc'?seatShort(s):t=='h'?dNum(s):'ss sh'.split(' ').includes(t)?seatShort(s).replace(/^[A-Z]{2} (House |Senate )?/,''):slS(s).replace(n+' ',''))+(G.spec&&G.spec[s]!=null&&!/Special/.test(slS(s))?', Special':'')},
  pbCl=(g,w)=>g.l.filter(c=>c!==w).sort((a,b)=>b.v-a.v);
 // One nominee in a cell of the table
 const pbN=(g,o)=>{if(!g||!g.l.length)return'<td class="no_">No candidate</td>';const w=g.called||g.l[0],r=pbCl(g,w)[0];return`<td><span class="pbn">${head(faceOf(w.id,w.n,w.p))}<span><b>${esc(nm1(w.n))}</b>${g.called?wtk(w.p,13):''}<small class="num">${g.ro?'Runoff, ':''}${r?w.pct.toFixed(1)+'%':'Uncontested'}</small></span></span></td>`},

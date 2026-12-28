@@ -8,7 +8,7 @@ function bPath(b){const o=[['Introduced','on',b.sp===0?'By '+yoN():(p=>p?'By '+l
  const ov=b.log.filter(l=>l.ov);if(vet&&!b.brd&&(ov.length||b.st=='override'))o.push(['Override',b.st=='override'&&!b.done?'now':ov.every(l=>l.ok)&&ov.length?'on':'x',ov.map(l=>l.y+'–'+l.n).join(', ')]);
  if(b.brd)o.push(['Board','on',b.brd.filter(z=>z[1]).length+'–'+b.brd.filter(z=>!z[1]).length]);
  o.push(['Law',b.done=='law'?'on':/Struck/.test(b.st)?'on':dead?'':'','']);if(b.ct)o.push(['Court',b.ct.v?(b.ct.ok?'on':'x'):'now',b.ct.v?(y=>y+'–'+(b.ct.v.length-y))(sum(b.ct.v.map(z=>z[2]==b.ct.ok?1:0))):'Pending']);return o}
-const pathV=b=>`<ol class="bpt">${bPath(b).map(([n,s,d])=>`<li class="${s}"><i aria-hidden="true">${s=='on'?'✓':s=='x'?'✕':''}</i><b>${n}</b><small>${d||'&nbsp;'}</small></li>`).join('')}</ol>`;
+const pathV=b=>`<ol class="bpt">${bPath(b).map(([n,s,d])=>`<li class="${s}"><i aria-hidden="true">${s=='on'?gl44('e'):s=='x'?gl44('d'):''}</i><b>${n}</b><small>${d||'&nbsp;'}</small></li>`).join('')}</ol>`;
 /* ---------- parts every page shares ---------- */
 const stampV=(t,c)=>`<span class="bstp ${c}">${t}</span>`;
 const popV=v=>`<div class="ppv"><div class="row sp"><b>Public Support</b><b class="num">${Math.round(v)}%</b></div><div class="bar"><i style="width:${v}%;background:${v>=50?'#2c8a57':v>=42?'var(--sun)':'var(--R)'}"></i></div></div>`;

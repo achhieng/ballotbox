@@ -1,8 +1,8 @@
 // THE BALLOT BOX: one way to mark a winner and one way to show a party. A circle in the winner's color with a white check, and a small shaded tag beside the name
 const tkC=c=>c&&/^[A-Z]\w{0,3}$/.test(c)&&pty(c)?css(solid(c)):c||'currentColor',
- wtk=(c,z=16,t='Winner')=>`<svg class="wtk" viewBox="0 0 20 20" width="${z}" height="${z}" role="img" aria-label="${t}"><circle cx="10" cy="10" r="10" fill="${tkC(c)}"/><path d="M5.700 10.400l3 3 5.700-6.300" fill="none" stroke="#fff" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+ wtk=(c,z=16,t='Winner')=>`<svg class="wtk" viewBox="0 0 20 20" width="${z}" height="${z}" role="img" aria-label="${t}"><circle cx="10" cy="10" r="10" fill="${tkC(c)}"/><path d="M5.600 10.500l3.100 3.200 5.900-7" fill="none" stroke="#fff" stroke-width="2.550" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
  // the same mark inside a drawing, just after a word
- wtkS=(x,y,c,z=11)=>`<g transform="translate(${(+x).toFixed(1)} ${(+y-z/2).toFixed(1)}) scale(${(z/20).toFixed(3)})"><circle cx="10" cy="10" r="10" fill="${tkC(c)}"/><path d="M5.700 10.400l3 3 5.700-6.300" fill="none" stroke="#fff" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round"/></g>`,
+ wtkS=(x,y,c,z=11)=>`<g transform="translate(${(+x).toFixed(1)} ${(+y-z/2).toFixed(1)}) scale(${(z/20).toFixed(3)})"><circle cx="10" cy="10" r="10" fill="${tkC(c)}"/><path d="M5.600 10.500l3.100 3.200 5.900-7" fill="none" stroke="#fff" stroke-width="2.550" stroke-linecap="round" stroke-linejoin="round"/></g>`,
  txW=(t,fs,b=600)=>{const g=(txW.c??=document.createElement('canvas').getContext('2d'));g.font=`${b} ${fs}px Franklin,Arial,sans-serif`;return g.measureText(t).width},
  // A small logo on election night and TV. Everywhere else the party has its full name
  pfn=(p,x='',b='')=>{const q=pty(p);return q?`<span class="pfn ${x}" style="--c:${css(txc(solid(p)))}">${esc(q.a||q.m)}${b&&b!=p?'-'+b:''}</span>`:''},ntOn=()=>typeof NT!='undefined'&&NT&&V.v=='night'&&!dlg.open,pabA=(p,x='',b='')=>ntOn()?pab(p,x,b):pfn(p,x,b),

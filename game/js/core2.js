@@ -87,7 +87,7 @@ function minorYear(y){for(const k of['L','G','F',...Object.keys(G.pty).filter(k=
  const n=Object.keys(G.pty).filter(k=>/^N\d/.test(k)&&!G.pty[k].dead).length;if(n<4&&rnd()<.42)newMinor(rnd()<.45)}
 const ptyL=()=>Object.keys(G.pty).filter(k=>!G.pty[k].dead&&ptOn(k));
 /* ---------- leadership ---------- */
-const LROLE=t=>t=='cc'?[['sp','Council President','x'],['vp','Council Vice President','x']]:[['sp',t=='h'||t=='sh'?'Speaker':'President Pro Tempore','maj'],['ml','Majority Leader','maj'],['mw','Majority Whip','maj'],['mc','Majority Caucus Chair','maj'],['nl','Minority Leader','min'],['nw','Minority Whip','min'],['nc','Minority Caucus Chair','min']];
+let LROLE=t=>t=='cc'?[['sp','Council President','x'],['vp','Council Vice President','x']]:[['sp',t=='h'||t=='sh'?'Speaker':'President Pro Tempore','maj'],['ml','Majority Leader','maj'],['mw','Majority Whip','maj'],['mc','Majority Caucus Chair','maj'],['nl','Minority Leader','min'],['nw','Minority Whip','min'],['nc','Minority Caucus Chair','min']];
 // An independent counts with the side they caucus with. cwP gives that side, cMaj counts a chamber by side
 const cwP=p=>!p?'':isMaj(p.p)?p.p:isMaj(p.cwt)?p.cwt:p.cwt=='N'?'N':(p.ideo<0?'D':'R'),cMaj=t=>{const m={D:0,R:0};for(const s of chSeats(t)){const p=P(G.seats[s]);if(p){const k=cwP(p);m[k]=(m[k]||0)+1}}return m};
 const majP=t=>{const m=cMaj(t),l=Object.keys(m).sort((a,b)=>m[b]-m[a]);if(t=='s'&&m.D==m.R){const v=P(G.seats.vp);return v?v.p:l[0]}return l[0]},sideOf=(t,r)=>r=='x'?null:r=='maj'?majP(t):majP(t)=='D'?'R':'D';

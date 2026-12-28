@@ -9,7 +9,7 @@ function wardNames(gs,st='auto'){const s=G.st,D=PRE[s];if(!D)return gs.map(()=>'
  const C=gs.map(l=>{let x=0,y=0,w=0;for(const i of l){const q=D.q[i]+1;x+=D.x[i]*q;y+=D.y[i]*q;w+=q}return[x/(w||1),y/(w||1),w]}),W=sum(C.map(c=>c[2]))||1,cx=sum(C.map(c=>c[0]*c[2]))/W,cy=sum(C.map(c=>c[1]*c[2]))/W,h=C.map(c=>Math.hypot(c[0]-cx,c[1]-cy)),R=[...h].sort((a,b)=>a-b)[Math.floor(h.length*.9)]||1,n=gs.length;
  [...h.keys()].sort((a,b)=>h[a]-h[b]).forEach((k,j)=>{const a=(Math.round(Math.atan2(cy-C[k][1],C[k][0]-cx)/(Math.PI/4))+8)%8,d=WD8[a],r=h[k]/R,o=n<=9?[j==0&&r<.45?'Downtown':'',d.length>5?d:d+' Side',WD8[(a+1)%8],WD8[(a+7)%8]]:[j==0?'Downtown':r<.3?'Central '+d:'',r<.62?'Inner '+d:'Outer '+d,r<.62?'Near '+d:'Far '+d,d.length>5?d:d+' Side'],nb=(base[k]||'').split(/,| and /)[0];for(const t of o)if(put(k,t))return;const z=r<.62?'Inner '+d:'Outer '+d;if(nb&&put(k,z+', '+nb))return;for(let i=2;i<99;i++)if(put(k,z+' '+i))return});return out}
 /* ---------- the drawing table ---------- */
-const rwOn=()=>!!V.rwd&&!(RD&&RD.k=='h'),rdTi=d=>RD.k=='h'&&rdN()<2?'At-Large District':rwOn()&&rdNm(d)?rdNm(d):(RD.k=='h'?'District '+d:rdW(RD.k)+' '+rdLab(d));
+const rwOn=()=>!!V.rwd&&!(RD&&RD.k=='h'),rdTi=d=>RD.k=='h'?hName(RD.s,d,rdN()):rwOn()&&rdNm(d)?rdNm(d):rdW(RD.k)+' '+rdLab(d);
 A.rns=(o=>function(k){if(!RD||RD.k!='cc')return o(k);RD.ns=V.rns=k;RD.nm={};rdDone()})(A.rns);
 A.rwd=()=>{V.rwd=V.rwd?0:1;draw()};
 // A renamed copy of the adopted map can be opened, checked and replaced

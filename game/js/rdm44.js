@@ -1,0 +1,26 @@
+// THE BALLOT BOX: seats whose lines were redrawn. Last time's votes are counted again inside the new lines, that gives the seat a margin of its own, and the swing starts from there
+/* ---------- the main game ---------- */
+// Every precinct of your state is on hand. Elsewhere the new seat takes the lean of its new lines and the House vote of that year
+const r5Old=(s,y)=>{const t=typ(s),S=stOf(s)||G.st;if(!['h','sh','ss','cc'].includes(t)||s.startsWith('p'))return null;const d=+s.split('-').pop();let q=null;for(const z of Object.keys(G.arch).filter(z=>+z<+y&&+z>=+y-8).sort((a,b)=>b-a)){const sp=G.arch[z].spec||[],n=Object.keys(G.arch[z].g||{}).filter(k=>typ(k)==t&&(stOf(k)||G.st)==S&&!sp.includes(k)).length;if(!n||n<(t=='h'?ST[S].h:Object.keys(G.seats).filter(k=>typ(k)==t).length)*.35)continue;if(t=='cc'?wdSame(z):lnOf(z,S,t)==lnOf(y,S,t))return null;q=z;break}if(!q||!(d>0))return null;
+ let T=null,nt=1;if(t=='cc'?wards()&&PRE[S]:S==G.st&&PRE[S]&&preL(S))T=shAgg(q+':#'+t,S,t+'@'+(t=='cc'?wdId():lnOf(y,S,t)),t=='cc'?wdAs():lnAs(y,S,t),d);else if(t=='h'&&lnSame(y,S,t)){T=clamp(50+(G.lean[s]||0)+(chNat(q)-50),3,97);nt=2}if(T==null||isNaN(T))return null;
+ const L=Object.keys(G.arch[q].g).filter(k=>typ(k)==t&&(stOf(k)||G.st)==S).map(k=>swBy(G.arch[q].g[k])).filter(v=>v.D>0&&v.R>0),ot=L.length?Math.min(30,sum(L.map(v=>Math.max(0,100-v.D-v.R)))/L.length):0;return{v:{D:T*(100-ot)/100,R:(100-T)*(100-ot)/100},y:q,t:T,nt}};
+swK=(o=>function(E,k){const z=o.apply(this,arguments);if(z||!E||!k||E.k!='general'||E.pres||k.startsWith('p|'))return z;return O1(['rdk',G.pols[0].f||'',G.pols[0].n,k,E.y,G.mv||0,G.wv||0,PRE[G.st]?1:0].join(),()=>{try{return r5Old(k,E.y)||0}catch(e){console.error(e);return 0}})||null})(swK);
+// The books: the swing column starts from the new lines as well
+swBx=(o=>function(y,s,l,tc){const r=o.apply(this,arguments);if(r.length||tc)return r;const P_=swK({k:'general',y},s);if(!P_||!P_.nt)return r;const a=swBy(l);if(!(a.D>0&&a.R>0))return r;const f=p=>P_.v[p]==null?null:sw1(sw1(a[p]||0)-sw1(P_.v[p]));return[['Swing',c=>f(c[2])==null||l.find(q=>q[2]==c[2])!==c?ceNo:ceV(f(c[2]),' pp')]]})(swBx);
+/* ---------- the margin a redrawn seat starts from ---------- */
+// {k: who would have won, m: by how much, y: the year of those votes, t: set when it is between two after preferences}
+const r5Ms=(E,u)=>{const z=sw0(E,u);if(!z||!z.nt)return null;const l=Object.keys(z.v).filter(k=>z.v[k]>0).sort((a,b)=>z.v[b]-z.v[a]);if(l.length<2)return null;const C=nChE(E.k,E),n=C.U[u]?C.U[u].n:1;if(n>1)return{k:l[0],m:z.v[l[0]]-z.v[l[1]],y:z.E.y,mm:1};if(eDr(E)=='irv'){const[a,b]=l,A_=tcPr(z.v,a,b,tcFl(l,a,b,NX.id+E.k+u+'sw',E.rk));return{k:A_>=50?a:b,m:Math.abs(2*A_-100),y:z.E.y,t:1}}return{k:l[0],m:z.v[l[0]]-z.v[l[1]],y:z.E.y}},
+r5Mn=(y,s)=>{const P_=swK({k:'general',y},s);return P_&&P_.nt?{k:P_.v.D>=P_.v.R?'D':'R',m:Math.abs(P_.v.D-P_.v.R),y:P_.y,e:P_.nt==2}:null},
+// the election a seat is heading for
+r5E=k=>({id:'nx'+k+NX.W.w,k,w:NX.W.w+1,sys:nCfg(k).sys,u:[]}),
+r5Ab=z=>`${esc(typeof NX!='undefined'&&NX&&NX.W&&(V.v=='scn'||bgIs())?nP(z.k).ab||nP(z.k).a:z.k)} ${z.m<.05?'0.0':'+'+z.m.toFixed(1)}`,r5Nm=k=>NX&&NX.W&&(V.v=='scn'||bgIs())?nP(k).a:pplu(k),r5C=k=>NX&&NX.W&&(V.v=='scn'||bgIs())?nCol(k):`var(--${k})`,
+r5B=z=>`<b class="num" style="color:${r5C(z.k)}">${r5Ab(z)}</b>`,
+// one line for a card, one sentence for a page, one row for a box of facts
+r5Ln=z=>z?`<small class="rd44">Redrawn seat. On the new lines the ${z.y} vote was ${r5B(z)}</small>`:'',
+r5Sy=z=>z?` The lines of this seat moved. ${z.e?`On its new lines the ${z.y} vote is estimated at`:`Counted inside the new lines, the ${z.y} vote gives`} ${esc(r5Nm(z.k))} a ${z.t?'two-candidate margin':z.mm?'lead':'margin'} of ${z.m.toFixed(1)} points, and the swing is measured from there.`:'',
+r5T=f=>{try{return f()}catch(e){console.error(e);return null}};
+/* ---------- where it is shown ---------- */
+dfCard=(o=>function(s){const h=o.apply(this,arguments);if(!h||!h.includes('class="df43"'))return h;const z=r5T(()=>{if(bgIs()){const r=G.races[raceId(s,V.ry)]||cxBy(s),q=(BGK||{})[s]||[],k=r?r.k:q[0],u=r?r.u:q[1]?q[1].u:null;return k&&NX.W.ch[k]&&u!=null?r5Ms(r5E(k),u):null}return r5Mn(year()+1,s)});return z?h.replace('<div class="df43">',`<div class="df43"><div class="w"><small>Redrawn Margin</small>${r5B(z)}<em>The ${z.y} vote inside the new lines</em></div>`):h})(dfCard);
+n41Dz=(o=>function(E,z,u){const h=o.apply(this,arguments);if(E.k=='pr'||!z||!(z.f>=.015))return h;const m=r5T(()=>r5Ms(E,u));return m&&typeof h=='string'?h.replace(/<\/div>\s*$/,r5Ln(m)+'</div>'):h})(n41Dz);
+n3Cd=(o=>function(E,S){const h=o.apply(this,arguments);if(!h||E.k=='pr')return h;const T=V.nn&&V.nn.tv,q=T&&n3Us(E,S).find(q=>q.i==T.key),m=q&&q.r&&r5T(()=>r5Ms(E,q.r.u));return m?h+`<small class="kf rd44">Swing from the redrawn margin, ${r5B(m)}</small>`:h})(n3Cd);
+nMap=(o=>function(E,k){const sp=o.apply(this,arguments);if(!sp||sp.rd44||!E||E.k!='general'||!sp.hover)return sp;sp.rd44=1;const h=sp.hover;sp.hover=id=>{const t=h(id);if(!t||CAPQ||typeof t!='string')return t;try{const u=shU(E,k,id,sp);if(!u||!['cd','dist','cc'].includes(u.l)||!u.rk)return t;const m=r5Mn(E.y,u.rk);return m?t.replace(/(<\/div>)?\s*$/,z=>r5Ln(m)+z):t}catch(e){return t}};return sp})(nMap);
