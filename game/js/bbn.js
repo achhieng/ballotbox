@@ -85,7 +85,7 @@ Object.assign(A,{bbo(id){if(dlg.open)shut();document.querySelectorAll('.prc').fo
 // A small button brings you back to the story you left
 draw=(o=>function(){o();let b=document.getElementById('artb');const on=G&&V.artb&&bA(V.artb)&&!(V.v=='nation'&&sub()=='news')&&V.v!='night';if(on&&!b){b=document.createElement('button');b.id='artb';b.dataset.a='bbk_';b.dataset.x='[]';b.textContent='← Back to the Article';document.body.append(b)}else if(!on&&b)b.remove();document.querySelectorAll('canvas[data-rpn]').forEach(c=>{if(c.dn)return;const r=(G.brp||[]).find(r=>r.id==c.dataset.rpn);if(!r||!PRE[G.st]||!SHP[G.st])return;c.dn=1;try{rpMap(c,r,{i:0,w:720,h:400,lab:'num',cit:1})}catch(e){}})})(draw);
 // Big stories tap you on the shoulder
-const bbPop=()=>{if(!G||ADV||V.v=='night'||V.v=='nation'&&sub()=='news'||dlg.open||SET.bbn===0)return;const a=(G.bbn||[]).find(a=>a.im>=3&&!a.sn&&a.w>=G.w-3);if(!a||seal())return;(G.bbn||[]).forEach(z=>{if(z.im>=3)z.sn=1});POPQ.push(`<div class="prh"><b class="tet">The Elected Times</b><button class="raw" data-a="prx" data-x="[]" aria-label="Close">✕</button></div><button class="raw bpp" data-a="bbo" data-x="[${a.id}]"><b>${esc(a.h)}</b><span>Read the story</span></button>`);popNext()};
+const bbPop=()=>{if(!G||ADV||V.v=='night'||V.v=='nation'&&sub()=='news'||dlg.open||SET.bbn===0)return;const a=(G.bbn||[]).find(a=>a.im>=3&&!a.sn&&a.w>=G.w-3);if(!a||seal())return;(G.bbn||[]).forEach(z=>{if(z.im>=3)z.sn=1});POPQ.push(nt45St(a,'bbo'));popNext()};
 draw=(o=>function(){o();bbPop()})(draw);
 {const q=NAV.nation[1],i=q.findIndex(z=>z[0]=='news');if(i>=0){q.splice(i,1);q.unshift(['news','The Elected Times'])}}
 mig=(o=>function(){o();G.bbn??=[]})(mig);

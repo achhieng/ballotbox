@@ -2,7 +2,9 @@
 /* ---------- names ---------- */
 // A council is always the council of a city, a state chamber always the chamber of a state
 n3Ti=(o=>E=>E&&E.k=='cc'&&NX.W?nCNm('cc'):o(E))(n3Ti);
-const cvTi=E=>!E?['State Elections','']:/^s[ls]\d/.test(E.k)?[NX.st[+E.k.slice(2)].n,nCfg(E.k).n]:[n3Ti(E),''],cvWh=E=>!E?NX.n:E.k=='cc'?nCyN():/^(s[ls]|gv)\d/.test(E.k)?NX.st[+E.k.slice(2)].n:NX.n,cvSp=E=>!E?'Nationwide':E.k=='cc'?'Citywide':/^s[ls]\d/.test(E.k)?'Statewide':'Nationwide';
+const cvTi=E=>!E?['State Elections','']:/^s[ls]\d/.test(E.k)?[NX.st[+E.k.slice(2)].n,nCfg(E.k).n]:[n3Ti(E),''],cvWh=E=>!E?NX.n:E.k=='cc'||E.k=='my'?nCyN():/^(s[ls]|gv)\d/.test(E.k)?NX.st[+E.k.slice(2)].n:NX.n,cvSp=E=>!E?'Nationwide':E.k=='cc'||E.k=='my'?'Citywide':/^(s[ls]|gv)\d/.test(E.k)?'Statewide':'Nationwide',
+// The place the player is looking at, and the place that holds every vote on tonight: a city, one state, or the nation
+nLk=()=>(E=>E?cvWh(E):nNwP())(V.nn&&n3E()),nKsP=ks=>{if(!ks.length||ks.some(k=>/^(lo|up|pr|gv)$/.test(k)))return NX.n;const cy=k=>/^(cc|my)$/.test(k),S=new Set(ks.map(k=>cy(k)?nNsi():+k.slice(2)));return S.size>1?NX.n:ks.every(cy)?nCyN():(NX.st[[...S][0]]||NX).n},nNwP=()=>{const N=V.nn;return nKsP([...new Set([...(N&&N.all||[]),...(N&&N.ids||[])])].filter(i=>i!='st').map(i=>n42F(i)).filter(Boolean).map(E=>E.k))};
 // Black or white, whichever reads better on a party's color
 const cvY=c=>{const l=[0,1,2].map(i=>{const v=c[i]/255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)}),Y=.2126*l[0]+.7152*l[1]+.0722*l[2];return 116*Math.cbrt(Math.max(Y,.0089))-16},cvInk=c=>cvY(c)>67?'#17181a':'#fff';
 const cvLg=(k,z)=>{const p=nP(k);if(p.img)return nLogo(k,z);const q=NX.pm[k]||NX.pm.I,i=cvInk(solid(k));return/^[DR]$/.test(q.k)?plogo(q,z,{mono:i,st:nCol(k)}):plogo({...q,c2:solid(k).map(Math.round)},z,{mono:i,c:q.sh=='plain'?i:undefined})},cvTn=k=>css(mixc(solid(k),[255,255,255],.45));

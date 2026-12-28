@@ -40,4 +40,4 @@ Object.assign(A,{dzop(){const a=V.ad;if(!a||!isStl(a))return;adStop();if(a.dz&&a
  dzpl(k){lbUn();SE.b.pal=dzPal(k,me(),SE.b.rv!=null?P(SE.b.rv):null);SE.b.pk=k;lbRe()},dzcl(k){lbUn();for(const e of selE()){if(k)e.cl=k;else delete e.cl}lbRe()},dzbw(e){lbUn();for(const q of selE())q.bw=e.target.checked?1:0;lbRe()},dzfx(){lbUn();for(const q of selE())q.fx=q.fx?0:1;lbRe()},
  dzbg(k,v){lbUn();if(v=='none')delete SE.b[k];else SE.b[k]=v;if(k=='b2'&&v!='none'&&SE.b.ba==null)SE.b.ba=90;lbRe()},dzbf(k){lbUn();SE.b[k]=SE.b[k]?0:1;lbRe()}});
 {const o=A.sgdone;A.sgdone=function(){if(V.sgb){const a=V.sgb;V.sgb=null;keepSign();V.wz=0;V.sgq=0;SE.i=null;AWC.clear();V.ad=a;dlg.innerHTML='';adStudio();return}return o()}}
-dlg.addEventListener('close',()=>{if(SE.ad)dzEnd();V.sgb=null});
+dlg.addEventListener('close',()=>{if(dlg.open)return;if(SE.ad)dzEnd();V.sgb=null});

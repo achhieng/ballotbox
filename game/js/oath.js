@@ -52,7 +52,7 @@ function oathArt(o){const u='oa'+(++UID),t=o.t,W=1000,H=440,s=.6,y0=4,R=roomG(t,
 const spouP=()=>{const s=G.kin&&G.kin.sp;return s?s.id!=null&&P(s.id)||{age:45,...s,id:-8}:null};
 const oAv=p=>`<svg class="oav" viewBox="50 60 300 340" aria-hidden="true">${face(p)}</svg>`;
 function oathTx(q){const L=oathLn(q),b=oathP(q.by),A_=[],say_=(w,t)=>A_.push([w,t]);say_(0,oathHi(q));if(typ(q.s)=='p'&&q.i>0)say_(1,'I am.');for(let i=0;i<L.length;i++){if(q.i>i)say_(0,L[i][0]);if(q.i>i+1&&L[i][1])say_(1,L[i][1])}if(q.i>L.length)say_(0,oathGo(q));if(q.fw){const f=OFW.find(z=>z[0]==q.fw);say_(1,f[2]())}
- return`<div class="otx ${oathSt(q)=='word'?'wd_':''}" aria-live="polite">${A_.map(([w,t],i)=>`<div class="${w?'oyu':'ohe'} ${i>=A_.length-2?'new':''}">${oAv(w?me():b)}<div><small>${esc(w?'You':q.by.n)}</small><p>${esc(t)}</p></div></div>`).join('')}</div>`}
+ return`<div class="otx ${oathSt(q)=='word'?'wd_':''}" aria-live="polite">${A_.map(([w,t],i)=>`<div class="${w?'oyu':'ohe'} ${i>=A_.length-2?'new':''}">${oAv(w?me():b)}<div><small>${esc(w?yoN():q.by.n)}</small><p>${esc(t)}</p></div></div>`).join('')}</div>`}
 const oathSt=q=>{const n=oathLn(q).length;return!q.go?'pre':q.i<=n?'oath':q.fw?'done':'word'};
 function oathFt(q){const s=oathSt(q),L=oathLn(q),sk=btn('Skip','oask',[],'q');if(s=='pre')return btn('Begin the Oath','oago',[],'go')+sk+`<label class="c tg"><input type="checkbox" data-a="oas" data-c="1" ${G.oas?'checked':''}>Skip ceremonies from now on</label>`;
  if(s=='oath'){const z=q.i?L[q.i-1]:null,a=q.i==0?(typ(q.s)=='p'?'I am.':['h','s'].includes(typ(q.s))?'Raise Your Right Hand':'Raise Your Right Hand'):z[1]||'Listen';return`<button class="go raw osy" ${x('oanx')}>${z&&z[1]?`“${esc(z[1])}”`:esc(a)}</button>${sk}`}

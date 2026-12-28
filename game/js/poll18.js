@@ -69,7 +69,7 @@ const xRe=()=>{if(dlg.open){const t=dlg.scrollTop;if(V.xpd)xDlg(...V.xpd);else s
 const xNight=k=>{const E=nE(),[s,geo]=k.split('|'),f=NT.live&&NT.t<T1?(()=>{const o=s=='p'&&!geo?null:tl(E,k);return o?o.f:clamp((NT.t-19)/8,0,1)})():1,q=Math.round(f*5)/5;return q||f?xPoll(E.y,s,geo||undefined,(hsh('xl'+E.y+k)-.5)*8*(1-q)):null};
 function xDlg(y,s,live_){V.xpd=[y,s,live_];const X=live_?xNight(live_):xPoll(+y,s);open(`<div class="xp">${hd('Exit Poll',`${esc(s=='p'?'President':seatName(s.replace(/^p\|/,'')))}, ${y}`)}${xBody(X)}${ok('Close')}</div>`,'wide')}
 Object.assign(A,{xpv(k){V.xpv=k;Snd.fx('tab');xRe()},xpg(e){V.xpg=e.target.value;xRe()},xpo(y,s){xDlg(y,s)},xpy(e){V.xpy=e.target.value;V.xps=null;draw()},xps(e){V.xps=e.target.value;draw()}});
-dlg.addEventListener('close',()=>{V&&(V.xpd=null)});
+dlg.addEventListener('close',()=>{if(!dlg.open&&V)V.xpd=null});
 // One line for the papers
 const xLine=(y,s)=>{const X=xPoll(+y,s);if(!X)return'';const w=xMg(X,X.M.all)>=0?1:-1,W=xWho(X,w),L=xWho(X,-w),G_=[['women','sex',1],['men','sex',0],['voters under 30','age',0],['voters 65 and older','age',3],['Hispanic voters','race',2],['Black voters','race',1],['white voters','race',0],['college graduates','edu',2],['voters without a college degree','edu',0]].filter(z=>X.V[z[1]][z[2]]>.05).map(z=>[z[0],xMg(X,X.M[z[1]][z[2]])*w]).sort((a,b)=>b[1]-a[1]),t=G_.slice(0,2).filter(z=>z[1]>1),b=G_[G_.length-1];return`Exit polls show ${esc(nm1(W[1]))} did best with ${t.map(z=>`${z[0]}, winning them by ${z[1].toFixed(0)} points`).join(', and with ')}.${b[1]<-1?` ${esc(nm1(L[1]))} carried ${b[0]} by ${Math.abs(b[1]).toFixed(0)}.`:''} About ${(X.T*100).toFixed(0)}% of eligible adults voted.`};
 /* ---------- Elections, Exit Polls ---------- */

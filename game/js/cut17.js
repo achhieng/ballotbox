@@ -40,7 +40,7 @@ function cutD(D,L){const N0=D.n_,A=D.A.slice(),LN=D.L.slice(),own=D.own.slice(),
  if(nU==N0)return D;
  // everything known about the parts
  const N=nU,S={...D,n_:N,A,L:LN,own,g,cl,a:null,P:D.P?D.P.slice():[]},grow=a=>{const o=Array.isArray(a)?a.slice():new(a.constructor)(N);if(!Array.isArray(a))o.set(a);else o.length=N;for(let u=N0;u<N;u++)o[u]=a[par[u]];return o};
- for(const k of['c','k','l','u','tw','t','q','d','r','x','y','n','ew','eb','eh','ei','ar'])if(D[k])S[k]=grow(D[k]);if(D.wa){S.wa=new Uint16Array(N);S.wa.set(D.wa)}
+ for(const k of['c','k','l','u','tw','sw','t','q','d','r','x','y','n','ew','eb','eh','ei','ar'])if(D[k])S[k]=grow(D[k]);if(D.wa){S.wa=new Uint16Array(N);S.wa.set(D.wa)}
  S.pa=new Int32Array(N);for(let u=0;u<N;u++)S.pa[u]=u<N0?(D.pa?D.pa[u]:u):(D.pa?D.pa[par[u]]:par[u]);// the precinct each part was cut from last
  S.pr=new Int32Array(N);for(let u=0;u<N;u++)S.pr[u]=u<N0?(D.pr?D.pr[u]:u):par[u];S.n0=D.n0||N0;S.B=D.B||D;S.bb=new Float32Array(N*4);S.bb.set(D.bb);
  const deal=(T,w)=>{const s=w.reduce((a,b)=>a+b,0)||1,o=w.map(v=>Math.floor(T*v/s)),f=w.map((v,z)=>[T*v/s-o[z],z]).sort((a,b)=>b[0]-a[0]);let r=T-o.reduce((a,b)=>a+b,0);for(let z=0;r>0;z=(z+1)%f.length,r--)o[f[z][1]]++;return o};

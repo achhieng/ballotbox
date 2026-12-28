@@ -55,7 +55,7 @@ function cnvDraw(){const{q,r,C,s}=CNV,p=q.p,N=cnvNom(),pc_=pty(p).c||solid(p),cl
 // Counting runs by itself. Only the table, the map and the caption change
 function cnvTick(){if(!CNV||CNV.s!='roll'||!dlg.open||!dlg.querySelector('.cnv')){cnvStop();return}CNV.i++;const nd=CNV.C.rd[CNV.C.rd.length-1].nd,b=cnvSum(),w=Object.keys(b).find(k=>b[k]>=nd);const over=w&&!CNV.ov;if(over)CNV.ov=1;const more=CNV.i<CNV.roll.length;CNV.t=more?1:0;cnvDraw();Snd.fx(over?'cheer':CNV.i%3?'tick':'crowd');if(more)CNV.t=setTimeout(cnvTick,over?1900:CNV.i<4?1250:520);else{Snd.fx('gavel');setTimeout(()=>Snd.fx('big'),350)}}
 Object.assign(A,{cng(s){CNV.s=s;CNV.sn=null;cnvStop();if(s=='roll'){CNV.i=0;CNV.t=1;cnvDraw();CNV.t=setTimeout(cnvTick,900)}else{CNV.ln=0;cnvDraw()}},cnp(){if(CNV.t){cnvStop();cnvDraw()}else{CNV.t=1;cnvTick()}},cne(){cnvStop();CNV.i=CNV.roll.length;cnvDraw();Snd.fx('gavel');setTimeout(()=>Snd.fx('cheer'),250)},cnl(){CNV.ln++;cnvDraw()},cnq(){Snd.toggle('s');cnvDraw()},cnx(){cnvStop();CNV=null;G.q.shift();save();shut();queue()}});
-dlg.addEventListener('close',()=>cnvStop());
+dlg.addEventListener('close',()=>{if(dlg.open&&dlg.querySelector('.cnv'))return;cnvStop()});
 // Both major conventions are shown, and any other party with real support
 doneConv=(o=>function(r,C){const n=G.q.length;o(r,C);const p=C.p,has_=G.q.some(q=>q.t=='convdone'&&q.r==r.id&&q.p==p),show=G.pnight!==0&&bigP(p,r)||p==me().p;if(has_&&!show)G.q=G.q.filter(q=>!(q.t=='convdone'&&q.r==r.id&&q.p==p));else if(!has_&&show)G.q.push({t:'convdone',r:r.id,p});
  // the roll call comes before the news about running mates
