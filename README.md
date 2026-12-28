@@ -4,7 +4,7 @@
 
 ## [▶ Play now in your browser](https://achhieng.github.io/ballotbox/)
 
-**Version 2.0.** A turn-based game of American politics. Start on a city council, or anywhere else, and work toward the White House.
+**Version 2.1.** A turn-based game of American politics. Start on a city council, or anywhere else, and work toward the White House.
 
 - Real states, counties, precincts, districts and election rules, starting in 2023, with fictional politicians
 - 2024 and 2026 end the way they really did, then every county keeps moving with policy, government and the mood of the country
@@ -46,6 +46,10 @@
 - Nations of your own, cut from the real map or painted county by county with a brush, with their own states, parties, parliament, flag and voting systems. The whole game is inside: State Houses, State Senates, councils and mayors, up to twenty years of history, primaries in June and one Election Day in November, campaigns, budgets, bills, polls, redistricting, archives and TV coverage
 - Nine voting systems, chosen chamber by chamber, with first preferences and two-candidate counts that move all night
 - Empty seats, special elections, leadership races you can lobby, running mates and conventions, in the main game and in your own nations
+- Swing beside every vote share, a wall of every seat in a chamber, full-frame graphics you can choose from, key race alerts and exit polls, in the main game and in your own nations
+- Primaries on television in nations of your own, a swing dial that starts even, a camera that flies to each seat after a call, and election charts down to the precinct
+- Parliaments with a prime minister in one house and a Senate leader in the other, elected Speakers, whips, votes of confidence and leadership contests after a defeat
+- Voters who judge a government by its record and its years in power, and split their tickets for governors, mayors and state chambers
 - An almanac with a page for every person, party, law, election, district and ward
 - Scenarios and games you can save to a .ballotbox file and open in the browser or on the desktop
 - A How-To with a guided tour for new players
@@ -216,6 +220,28 @@ The game is plain JavaScript with no build step. `game/index.html` loads the scr
 | `recog42` | Name recognition and what it does to every action |
 | `brush42` | The brush that paints counties in the Scenario Maker, with undo, fill and state colors |
 | `how42` | Guide pages for round 42 |
+| `swg43` | Swing for candidates, parties and the last two, in both games |
+| `cal43` | Closing times, early votes and the state election day |
+| `par43`, `sit43` | Speakers, whips, party leaders, votes of confidence and the first sitting of a parliament |
+| `con43` | Leadership contests |
+| `vot43` | How voters weigh a record, years in power and moderate candidates |
+| `cov43` | The election ticker for any number of parties |
+| `frm43` | Full-frame graphics and the seat wall |
+| `key43` | Key race alerts, their sound and the full-screen settings in your own nation |
+| `xpl43` | Exit polls in your own nation |
+| `res43` | Elected members chart and the facts about who lives in a district |
+| `nam43` | U.S. House seats by state and number |
+| `fix43` | SVG files that open everywhere, and small repairs |
+| `how43` | Guide pages for round 43 |
+| `make44` | One page for creating a politician, in the main game and in your own nations |
+| `map44` | Map charts by precinct, county, state or district, two-party preferred styles and the round chart |
+| `apl44` | Appalachia with eight states, and flags and seals for Appalachia and the Midwest Republic |
+| `zoom44` | The camera flight to a seat after a full-screen call, with its music |
+| `rdm44` | Margins of redrawn seats, and swing counted from them |
+| `mark44` | Marks for elected, defeated and in doubt, the swing dial and the Candidates board |
+| `ptv44` | Television coverage of primary nights in your own nation |
+| `fix44` | Repairs for ads and the campaign page |
+| `how44` | Guide pages for round 44 |
 | `log18` | What each update brought |
 | `nightmap` | Web results menu, district zoom and locator map. Loads last and starts the game |
 | `moves` | Compare Elections, Voter Shifts and the Shift Editor |
