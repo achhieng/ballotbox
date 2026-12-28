@@ -24,12 +24,12 @@ Snd.ext(({tone,noise,raw})=>({pen(t){const{C,out}=raw(),S=C.sampleRate,K=[[0,.09
  let m=0;for(const z of a)m=Math.max(m,Math.abs(z));for(let i=0;i<a.length;i++)a[i]/=m||1;const s=C.createBufferSource(),e=C.createGain(),p=C.createBiquadFilter(),q=C.createBiquadFilter();s.buffer=b;p.type='peaking';p.frequency.value=3100;p.gain.value=6;p.Q.value=.9;q.type='lowshelf';q.frequency.value=320;q.gain.value=5;e.gain.value=.34;s.connect(p);p.connect(q);q.connect(e);e.connect(out);s.start(t);noise(t,.02,{g:.14,f:700,type:'lowpass'});noise(t+1.16,.018,{g:.3,f:900,type:'lowpass'});noise(t+1.16,.012,{g:.1,f:3600})}}));
 A.sign=(o=>function(y){if(y)Snd.fx('pen');return o(y)})(A.sign);
 /* ---------- the campaign trail makes each sound once a week ---------- */
-// Five barnstorms sound like one. The switch is under Settings, Options and on the campaign map
+// Five trips by bus sound like one. The points chime plays with every gain you see. The switch is under Settings, Options and on the campaign map
 const CPSN=/^(ev|bus$|phone$)/;let cpHd={};const cpOn=()=>Snd.set.cp!==0;
-Snd.fx=(o=>function(n){if(CPSN.test(n||'')&&G){if(!cpOn())return;if(cpHd.w!==G.w||cpHd.g!==G.pols)cpHd={w:G.w,g:G.pols};if(cpHd[n])return;cpHd[n]=1}return o.call(Snd,n)})(Snd.fx);
-A.cpsn=v=>{Snd.set.cp=v==null?cpOn()?0:1:+v;Snd.keep();if(cpOn()){cpHd={};Snd.fx('evspeech')}if(dlg.open&&dlg.querySelector('.opg'))optDlg();else draw();if(v==null)toast(cpOn()?'Campaign sounds are on. Each kind plays once a week.':'Campaign sounds are off.')};
+Snd.fx=(o=>function(n){if(CPSN.test(n||'')&&G){if(!cpOn())return;if(cpHd.w!==G.w||cpHd.g!==G.pols)cpHd={w:G.w,g:G.pols};if(n!='evpts'){if(cpHd[n])return;cpHd[n]=1}}return o.call(Snd,n)})(Snd.fx);
+A.cpsn=v=>{Snd.set.cp=v==null?cpOn()?0:1:+v;Snd.keep();if(cpOn()){cpHd={};Snd.fx('evpts')}if(dlg.open&&dlg.querySelector('.opg'))optDlg();else draw();if(v==null)toast(cpOn()?'Campaign sounds are on.':'Campaign sounds are off.')};
 const cpBt=()=>`<button class="raw cps_" ${x('cpsn')} aria-pressed="${cpOn()}" title="Campaign Sounds ${cpOn()?'On':'Off'}" aria-label="Campaign Sounds">${ico(cpOn()?'snd':'mute')}</button>`;
-VIEW.menu=(o=>function(){const h=o();return sub()=='set'?h.replace('<label class="c"><input type="checkbox" id="mus"',`<label class="c"><input type="checkbox" id="cps" ${cpOn()?'checked':''} data-a="cpsc" data-c="1">Campaign trail sounds, each kind once a week</label>$&`):h})(VIEW.menu);
+VIEW.menu=(o=>function(){const h=o();return sub()=='set'?h.replace('<label class="c"><input type="checkbox" id="mus"',`<label class="c"><input type="checkbox" id="cps" ${cpOn()?'checked':''} data-a="cpsc" data-c="1">Campaign trail sounds</label>$&`):h})(VIEW.menu);
 A.cpsc=()=>A.cpsn(cpOn()?0:1);
-optUI=(o=>function(){return o()+card('Sound',orow('Sound Effects','',osg('snd_s',Snd.set.s?1:0,ONOFF,'optsn'))+orow('Campaign Trail Sounds','Rallies, doors, town halls and the bus. Each kind plays once a week',osg('snd_cp',cpOn()?1:0,ONOFF,'optsn'))+orow('Election Night Music','',osg('snd_m',Snd.set.m?1:0,ONOFF,'optsn')))})(optUI);
-A.optsn=(k,v)=>{if(k=='snd_cp')Snd.set.cp=v;else{const z=k.slice(4);if(!!Snd.set[z]!=!!v)Snd.toggle(z)}Snd.keep();if(k=='snd_cp')cpHd={};if(v)Snd.fx(k=='snd_cp'?'evspeech':'tab');optRe()};
+optUI=(o=>function(){return o()+card('Sound',orow('Sound Effects','',osg('snd_s',Snd.set.s?1:0,ONOFF,'optsn'))+orow('Campaign Trail Sounds','Door knocks, the points chime, the till and the bus',osg('snd_cp',cpOn()?1:0,ONOFF,'optsn'))+orow('Election Night Music','',osg('snd_m',Snd.set.m?1:0,ONOFF,'optsn')))})(optUI);
+A.optsn=(k,v)=>{if(k=='snd_cp')Snd.set.cp=v;else{const z=k.slice(4);if(!!Snd.set[z]!=!!v)Snd.toggle(z)}Snd.keep();if(k=='snd_cp')cpHd={};if(v)Snd.fx(k=='snd_cp'?'evpts':'tab');optRe()};

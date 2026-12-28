@@ -4,7 +4,7 @@ const BBc={};function bbOf(d){const id=d.length>60?d.slice(0,40)+d.length+d.slic
 const isDark=()=>document.documentElement.dataset.mode=='dark';
 const PAL={D:[[190,207,231],[112,146,198],[46,94,168],[30,60,114],[19,38,78]],R:[[233,199,193],[205,122,112],[178,56,44],[126,33,26],[84,20,16]],dD:[[132,158,198],[88,130,193],[52,102,182],[34,72,138],[27,54,104]],dR:[[205,150,142],[204,106,95],[190,62,50],[146,40,32],[108,28,23]]};
 const pal=p=>PAL[(isDark()?'d':'')+p]||pal2(p);
-const none=()=>document.body.classList.contains('tvon')?[37,45,65]:isDark()?[52,55,60]:[221,218,211],inkc=()=>isDark()?'#eceae5':'#17181a',/* the line between two districts, and the letters on a map */dLn=()=>isDark()?'#111214':'#ffffff',mFnt=(w,s)=>`${w} ${s}px Franklin,Arial,sans-serif`,solid=p=>pal(p)[2],lite=p=>pal(p)[0];
+const none=()=>document.body.classList.contains('tvon')?[37,45,65]:isDark()?[52,55,60]:[221,218,211],inkc=()=>isDark()?'#eceae5':'#17181a',/* the line between two districts, and the letters on a map */dLn=()=>isDark()?'#111214':'#ffffff',mFnt=(w,s)=>`${w} ${s}px Franklin,Arial,sans-serif`,solid=p=>p&&p[0]=='~'?hx3(p.slice(1)):pal(p)[2],lite=p=>pal(p)[0];
 const mar=m=>{const a=Math.abs(m),q=pal(m>=0?'D':'R');return q[a<5?0:a<15?1:a<35?2:a<60?3:4]};// m: margin in points, D positive
 const CP=[[214,162,30],[45,127,140],[138,90,168],[190,106,52],[92,128,58],[160,72,104],[70,92,170]];
 const css=c=>`rgb(${c[0]|0},${c[1]|0},${c[2]|0})`;

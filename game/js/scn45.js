@@ -41,7 +41,7 @@ function wn46(){const N=V.nn;if(!N||V.v!='scn')return;const tv=!!N.tv,t=N.t,S=N.
  for(const id of new Set([...N.ids,...(N.all||[])])){if(id=='st')continue;const E=n42F(id);if(!E||E.sp)continue;const k=E.k;
   if(/^(gv|my)/.test(k)&&E.c){const own=k=='my'||k=='gv'+si||mine38(E),fl=E.b4&&E.b4!=(E.c.find(c=>c[0]===E.win)||[])[2];if(!own&&!(tv&&(C.s=='all'||fl&&C.s!='off')))continue;if(!E.p1)nw(id+'o',t>=on46(E),()=>gv46(E,n3St(E,t)))}
   else if(!tv&&k=='pr'){if(!E.p1)nw(id+'p',t>=prT46(E),()=>n3FP(E,n3St(E,t)))}
-  else if(!tv&&E.u&&!E.c){if(/^s[ls]\d/.test(k)&&+k.slice(2)!=si)continue;S.n=(S.n||0)+1;const o=n3St(E,t);nw(id+'m',!!n3Win(o)||t>=.985&&o.c>=o.tot,()=>n3FM(E,o));for(const q of E.u)if(q.w.length==1&&mine38(E,q.u)){const z=o.R.get(q.u);nw(id+'u'+q.u,!!(z&&z.ok),()=>{const f=n4Rc(E,o,q.u);return f&&{...f,me:1}})}}}}
+  else if(!tv&&E.u&&!E.c){if(/^s[ls]\d/.test(k)&&+k.slice(2)!=si)continue;S.n=(S.n||0)+1;const o=n3St(E,t);if(!o.sm)nw(id+'m',!!n3Win(o)||t>=.985&&o.c>=o.tot,()=>n3FM(E,o));for(const q of E.u)if(q.w.length==1&&mine38(E,q.u)){const z=o.R.get(q.u);nw(id+'u'+q.u,!!(z&&z.ok),()=>{const f=n4Rc(E,o,q.u);return f&&{...f,me:1}})}}}}
 nNPaint=(o=>function(){const r=o.apply(this,arguments);try{wn46()}catch(e){console.error(e)}const m=V.nn&&(V.nn.tv?MC.nntv:MC.nnight);if(m&&m.rehov)m.rehov();return r})(nNPaint);
 for(const k of['nnsk','n3tv','nnj'])if(A[k])A[k]=(o=>function(){const N=V.nn;if(N&&N.tw&&!N.tv){N.tw.fq=[];n3Fe()}return o.apply(this,arguments)})(A[k]);
 p4Pt=(o=>function(){const r=o.apply(this,arguments),m=MC.pmtv;if(m&&m.rehov&&V.pn&&V.pn.tv)m.rehov();return r})(p4Pt);

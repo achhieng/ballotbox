@@ -1,6 +1,6 @@
 // THE BALLOT BOX: the drawn election map on the archive pages. The page opens with the sheet, and the map to explore or the shift map are one click away
 const svE=()=>{const v=V.asv;return v=='m'||v=='s'?v:'e'};
-const svCid=(k,y)=>{const id={s:'n:s',h:'n:h',g:'n:g',sh:'c:sh',ss:'c:ss',cc:'c:cc'}[k];return id&&svList(y).some(z=>z[0]==id)?id:null};
+const svCid=(k,y)=>{const id={s:'n:s',h:'n:h',g:'n:g',sh:'c:sh',ss:'c:ss',cc:'c:cc',mc:'c:mc'}[k];return id&&svList(y).some(z=>z[0]==id)?id:null};
 pElec=(o=>function(k,y){const h=o(k,y);if(!h||!h.includes('class="ceg"'))return h;const id=svCid(k,y),on=svE(),sg=`<div class="seg ces" role="group" aria-label="Kind of map">${[...(id?[['e','Election Map']]:[]),['m','Explore'],['s','Shift']].map(([v,t])=>`<button ${x('asv',v)} aria-pressed="${(id?on:on=='e'?'m':on)==v}">${t}</button>`).join('')}</div>`;let r=h.replace(/<div class="seg ces"[^>]*>.*?<\/div>/,sg);if(id&&on=='e'){const a=r.indexOf('<div class="ceg">'),b=r.indexOf('<h2>Results by Party</h2>',a);if(a>0&&b>a)r=r.slice(0,a)+`${sg}<button class="raw svt" data-svt="${y}|${id}" ${x('svo',y,id)} aria-label="Open the election map"><span class="svtw">Drawing the map</span></button>`+r.slice(b)}return r})(pElec);
 // The page has its own tables, so its map leaves the index out
 let svMini=(y,id)=>{const q=svData(y,id);if(!q)return null;q.ix=[];q.ixg=null;return{svg:svSheet(q),t:q.title}};

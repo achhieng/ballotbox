@@ -25,7 +25,7 @@ function priMap(y,s,l,C,m,kk){const S=s.startsWith('p-')?s.slice(2):stOf(s)||G.s
  else{ids=aIds(s,S,D);v=O1(kx,()=>{const o=new Map;prePri(D,ids,R,l.map(c=>c[3]),key,false,S).forEach((r,n)=>o.set(ids[n],r));return o})}
  return spPre(S,()=>ids,kx,i=>v.has(i)?leadC(C,l,v.get(i)):none(),{hover:i=>v.has(i)?leadT(pnm(D,i),psb(D,i),C,l,v.get(i)):'',...(wide_?{lw:.2,mz:40}:{})})}
 // The precincts in a seat, on the lines in use
-function aIds(s,S,D){const t=typ(s);if(t=='my')return locI();if(t=='cc')return wIds(+s.split('-')[1]);const a=t=='h'?asgn(S):sdAs(S,t),k=t=='h'?+s.split('-')[2]:dInfo(s).i+1,o=[];for(let i=0;i<D.n_;i++)if(a[i]==k&&!(D.wa&&D.wa[i]))o.push(i);return o}
+function aIds(s,S,D){const t=typ(s);if(t=='my')return locI();if(t=='cc')return wIds(+s.split('-')[1]);if(t=='mc')return inCty(S,s.slice(3));const a=t=='h'?asgn(S):sdAs(S,t),k=t=='h'?+s.split('-')[2]:dInfo(s).i+1,o=[];for(let i=0;i<D.n_;i++)if(a[i]==k&&!(D.wa&&D.wa[i]))o.push(i);return o}
 const priKey=(C,l,U=nmU(l.map(c=>c[1])))=>key(...l.slice(0,7).map(c=>[css(C[c[1]]),esc(U(c[1]))]));
 /* ---------- one primary ---------- */
 const priBox=(...a)=>boxPri(...a);

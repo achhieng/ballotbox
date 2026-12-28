@@ -23,10 +23,10 @@ const gw45=()=>{const U=nUs('cc').P;return U?gk45(U):[]},gct45=si=>{const c=xCut
 const gm45=(col,h)=>{const Q=nUsS(),si=nNsi(),nat=NX.st.map((_,i)=>Q.P[i+1]).filter(Boolean).map(d=>kzS(d)),sb=Q.bb[si]||kzB(...nat.map(z=>z.b)),c=xCutY();return{nat,sub:gct45(si),tg:[kzS(c.out,col)],v0:sb,v2:h?c.bb:sb}};
 gv46=(o=>function(E,S_){const q=o.apply(this,arguments);if(!q||!NG_)return q;const my=E.k=='my',w=E.c.find(c=>c[0]===E.win),fl=E.b4&&E.b4!=w[2],f=q.f,si=my?nNsi():+E.k.slice(2);if(si<0||!NX.st[si])return q;let s=null;
  if(my)q.f=function(){try{s??=gc45(gw45(),xCutY().out,{in:1})}catch(e){console.error(e);s=''}const h=f.apply(this,arguments);return /<svg class="fss/.test(h)?gx45(h,s):h.replace(/(<img|<svg|<div|<span)[^>]*class="[^"]*fsp/,m=>s+m)};
- q.z=()=>{const at0=n3E(),X=my?gm45({a:fl?nCol(E.b4):null,c:nCol(w[2])},at0&&/^(my|cc)$/.test(at0.k)):null,Q=nUsS(),nat=NX.st.map((_,i)=>Q.P[i+1]).filter(Boolean).map(d=>kzS(d)),all=kzB(...nat.map(z=>z.b)),sb=Q.bb[si]||all,col={a:fl?nCol(E.b4):null,c:nCol(w[2])},at=n3E(),ls=/^(s[ls]|gv)/.test(at&&at.k||'');
+ q.z=()=>{const at0=n3E(),X=my?gm45({a:fl?nCol(E.b4):null,c:nCol(w[2])},at0&&/^(my|cc)$/.test(at0.k)):null,Q=nUsS(),nat=NX.st.map((_,i)=>Q.P[i+1]).filter(Boolean).map(d=>kzS(d)),all=kzB(...nat.map(z=>z.b)),sb=Q.bb[si]||all,col={a:fl?nCol(E.b4):null,c:nCol(w[2])},at=n3E(),ls=/^(s[lsm]|gv)/.test(at&&at.k||'');
   return{...(my?{...X,v2:/^(my|cc|s[ls]|gv)/.test(at&&at.k||'')?X.v2:all}:{nat,sub:[],tg:[kzS(Q.P[si+1],col)],v0:all,v2:ls?sb:all}),f:fl,c:nCol(w[2]),s:my?nMyC():NX.gv.t,n:my?nCyN():NX.st[si].n,t:`${w[1]}, ${nP(w[2]).a}${fl?' Gain':''}`}};return q})(gv46);
 /* ---------- the mayor of your city is always called on television ---------- */
 crAdd=(o=>function(E){const T=NT.tv,R=T&&crNew(T),k=E.k!='primary'&&T&&tvIt(E).map(z=>z.k).find(k=>typ(k)=='my'),was=!k||R.seen.has(k),out=o.apply(this,arguments);
  if(k&&!was&&R.seen.has(k)&&!out.has(k)){const p=T.M[k],g=p&&tvG(p);if(g&&g.called&&!(g.av>1)&&mm1(E,k)){out.add(k);fsAdd(fsRace(E,k,p,g))}}return out})(crAdd);
 /* ---------- map charts name the place that counted the votes ---------- */
-nSheet=(o=>function(E){const Q=o.apply(this,arguments);if(Q&&E&&/^(cc|my|s[ls]\d|gv\d)/.test(E.k)&&Q.src===(NX.ful||NX.n))Q.src=cvWh(E);return Q})(nSheet);
+nSheet=(o=>function(E){const Q=o.apply(this,arguments);if(Q&&E&&/^(cc|my|s[lsm]\d|gv\d)/.test(E.k)&&Q.src===(NX.ful||NX.n))Q.src=cvWh(E);return Q})(nSheet);

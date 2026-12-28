@@ -1,7 +1,7 @@
 // THE BALLOT BOX: general elections by their proper names, a page of results for every chamber chosen by state, and party lists you can open and read like any other table
 /* ---------- what a place on the ballot is called ---------- */
 // A seat for a whole state is a state, not a district
-const u8=(k,E)=>{if(k=='cc')return'Ward';if(k=='lo'||k=='up'){const C=E&&NG_?nChE(k,E):NX.W&&NX.W.ch[k],U=C&&C.U;if(U&&U.length>1&&U.length==NX.st.length){const s=new Set;for(const u of U){if(u.st<0||s.has(u.st))return'District';s.add(u.st)}return'State'}}return'District'};
+const u8s=(k,E)=>/^sm/.test(k)?'Cities':u8(k,E)+'s',u8=(k,E)=>{if(/^sm/.test(k))return'City';if(k=='cc')return'Ward';if(k=='lo'||k=='up'){const C=E&&NG_?nChE(k,E):NX.W&&NX.W.ch[k],U=C&&C.U;if(U&&U.length>1&&U.length==NX.st.length){const s=new Set;for(const u of U){if(u.st<0||s.has(u.st))return'District';s.add(u.st)}return'State'}}return'District'};
 /* ---------- the name of an election ---------- */
 // Where parliament chooses the government, voting for it is the general election. The other chamber is named after it
 const t8Sh=k=>{const n=(nCfg(k)||{}).n||'';return k[0]=='s'?n.replace(/^State /,''):n},t8=(E,pl)=>{const k=E.k,y=E.y,up=k=='up'||k.slice(0,2)=='ss'?` (${t8Sh(k)})`:'';if(NX.gov=='pres')return null;if(k=='lo'||k=='up')return pl?`${y} General Election${up} in ${pl}`:`${y} ${NX.n} General Election${up}`;if(/^s[ls]\d/.test(k))return pl?`${y} State Election${up} in ${pl}`:`${y} ${NX.st[+k.slice(2)].n} State Election${up}`;return null};

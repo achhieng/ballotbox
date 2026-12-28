@@ -12,7 +12,7 @@ const mv45=(q,M)=>{const p=new Path2D;p.addPath(q.p,M);const P_=[[0,1],[2,3],[0,
 const cf45=T=>T.cf&&T.cfk===T.key?T.cf:null,CNT45=[[38,43,56],[236,214,150]];
 // The layers on top of the big map: counties of the state, precincts of a county, a district or a ward
 function sub45(E){const T=NT&&NT.tv,k=T&&T.key,b=T&&T.board;if(!k||!T.M||!T.M[k]||T.shf||!E.r[k.split('|')[0]])return null;const cf=cf45(T),id=[E.y,E.w,E.k,b,k,cf||'',G.mv||0,G.wv||0,NT.pty||'',T.auto?1:0].join();if(T.sb&&T.sb.id==id&&T.sb.ok)return T.sb;const o=T.M[k],S=o.st,L=[],nat=!isSub(b)&&b!='home',t=typ(k);let ok=1;
- const pre=c=>{/* the camera on its own never fetches a state’s precincts */if(T.auto&&!PRE[S])return;const sp=preL(S)&&shp(S)?in45(E,k,c,()=>nMap(E,k)):null;if(!sp){ok=0;return}const M=nat?toUS(S):null;L.push({c,sp,w:.22,pf:'q|',sh:sp.shapes.map(q=>({k:'q|'+q.k,q:q.k,...(M?mv45(q,M):{p:q.p,bb:q.bb})}))})};
+ const pre=c=>{/* the camera on its own never fetches a state’s precincts */if(T.auto&&!PRE[S])return;const sp=preL(S)&&shp(S)?in45(E,k,c,()=>nMap(E,k)):null;if(!sp){ok=0;return}const D=PRE[S],M=nat?toUS(S):null;L.push({c,sp,w:.22,pf:'q|',sh:sp.shapes.map(q=>({k:'q|'+q.k,q:q.k,...(M?D&&D.g[q.k]&&D.P&&D.P[q.k]===q.p?pU46(S,D,q.k):mv45(q,M):{p:q.p,bb:q.bb})}))})};
  if(o.cty){if(nat){const c={},sp=shp(S)?in45(E,k,c,()=>nMap(E,k)):null;if(!sp)ok=0;L.push({c,sp,w:.7,pf:'c|',ct:1,sh:Object.keys(GEO[S].c).map(f=>{const d=GEO[S].c[f][14];return{k:'c|'+f,q:f,p:p2(d),bb:bbOf(d)}})})}if(cf)pre({cty:cf})}
  else if(t=='my'){if(cf)pre({wd:cf.slice(2)})}else if(b!='home')pre({});
  return T.sb={id,ok,L,o:null}}
