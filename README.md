@@ -251,6 +251,23 @@ The game is plain JavaScript with no build step. `game/index.html` loads the scr
 | `pref45` | First preferences and the two-candidate count together in the stories, tables and boxes of the main game |
 | `adv45` | Limits on ads for each race, ad pictures that are drawn once, and removing ads |
 | `cty45` | Calls for mayors on the county that votes, with the flight there and back, and the same for governors in your own nation |
+| `geo46` | Exact map projection, so district lines and state borders line up |
+| `news46` | Stories that keep their place while you read |
+| `house46` | The chamber in three dimensions on election television, with its cameras |
+| `close46` | The full screen and countdown when polls close |
+| `hall46` | City Hall and the governor’s mansion on the ticker |
+| `mmp46` | The ticker for mixed-member voting, and party names that fit |
+| `ally46` | Add All and automatic help for allies |
+| `lead46` | Leaders’ contests in the key race choices |
+| `hist46` | Chamber History: who held each chamber, election by election |
+| `mus46` | The music of election night: five songs and the list to choose from |
+| `mayr46` | Your own nation: every mayor in a state as one list, with maps, calls and pages |
+| `omap46` | Election Maps for mayors and governors, and ward or district borders over precincts |
+| `mayb46` | Main game: every mayor in the state, on the night, in the archive and under Races |
+| `loc46` | Local Elections: mayor and council on one page, and the story in the paper |
+| `how46` | Guide pages for round 46 |
+| `lib/three.min.js` | three.js r128 (MIT license beside it), which draws the chamber |
+| `snd/` | Five election night songs, two files each: the beginning, then the rest. They were written for this game and are played on the public domain instruments of the VSCO 2 Community Edition (CC0) |
 | `log18` | What each update brought |
 | `nightmap` | Web results menu, district zoom and locator map. Loads last and starts the game |
 | `moves` | Compare Elections, Voter Shifts and the Shift Editor |
