@@ -10,15 +10,17 @@ const ceOK=(ce,ok)=>{const o={};if(ce&&typeof ce=='object')for(const S in ce){if
 // The state you live in is changed in place, and put back when another game opens
 let CEK='';const CE0={},ceBk=S=>(PBS[S]||PRE[S]);
 const ceHm=(S,i)=>{const D=S==(CE&&CE.S0)?CE.D0:ceBk(S);return D.f[D.c[i]]};
-function ceSync(){if(typeof bgIs=='function'&&bgIs())return;const g=G,S=g&&g.st,k=g&&g.ce&&g.ce[S]?S+'|'+hsh(JSON.stringify(g.ce)):'';if(k===CEK&&(!k||PRE[S]&&PRE[S].ce9===k))return;if(k&&(!PRE[S]||!SHP[S]))return;let ch=0;
+// In a nation of your own the pages of your career read the same new lines. Only the map changes there: the nation keeps its own books of people and votes
+let CEG=0;const ceOf=()=>{if(CEG)return null;const b=typeof bgG=='function'&&bgG();if(b&&(!G||bgIs()))return NX.ce?{st:b.st,ce:NX.ce,sc:1}:null;return G};
+function ceSync(){const g=ceOf(),sc=g&&g.sc,S=g&&g.st,k=g&&g.ce&&g.ce[S]?S+'|'+hsh(JSON.stringify(g.ce)):'';if(k===CEK&&(!k||PRE[S]&&PRE[S].ce9===k))return;if(k&&(!PRE[S]||!SHP[S]))return;let ch=0;
  for(const s in CE0){GEO[s].c=CE0[s].g;if(SHP[s])SHP[s].c=CE0[s].s;if(PRE[s]&&PRE[s].ce9)PRE[s]=PRE[s].ce0;delete CE0[s];ch=1}
  if(k){const D=PRE[S],B=ceBk(S),m=c9Mp(g.ce)[S],ix=new Map(D.f.map((f,i)=>[f,i])),c=Uint16Array.from(D.c),dl={};const src=i=>{let n=0;while(i>=B.n_&&D.pr&&n++<9)i=D.pr[i];return i};for(let i=0;i<D.n_;i++){const f=m.get(src(i)),t=f&&ix.get(f);if(t==null||t==c[i])continue;const a=D.f[c[i]];for(const[q,s]of[[a,-1],[f,1]]){const z=dl[q]??=[0,0,0];z[0]+=s*D.q[i];z[1]+=s*D.d[i];z[2]+=s*D.r[i]}c[i]=t}
-  CE0[S]={g:GEO[S].c,s:SHP[S].c};PRE[S]={...D,c,ce9:k,ce0:D};const P_=ringsS(PRE[S],Uint16Array.from(c,v=>v+1),.004,10),s={...SHP[S].c},C={...GEO[S].c},U_=u46(S);D.f.forEach((f,i)=>{if(P_[i+1])s[f]=P_[i+1]});SHP[S].c=s;const us=t=>t.replace(/(-?\d*\.?\d+)[ ,]+(-?\d*\.?\d+)/g,(_,a,b)=>{const p=U_(+a,+b);return p[0].toFixed(2)+' '+p[1].toFixed(2)});for(const f in dl){const o=C[f];if(!o)continue;const r=o.slice(),z=dl[f];r[1]=Math.max(1,Math.round(o[1]+z[0]));r[2]=Math.max(0,Math.round(o[2]+z[1]));r[3]=Math.max(0,Math.round(o[3]+z[2]));r[4]=Math.max(1,Math.round(o[4]+z[1]+z[2]));if(o[13]!=null)r[13]=o[13];r[14]=us(P_[ix.get(f)+1]||'')||o[14];C[f]=r}GEO[S].c=C;ch=1}
- CEK=k;if(ch){wipe();for(const q of[memo,pmemo])for(const z in q)delete q[z];scope.k={};if(g)g.mv=(g.mv||0)}}
+  CE0[S]={g:GEO[S].c,s:SHP[S].c};PRE[S]={...D,c,ce9:k,ce0:D};window.CEP=sc?Object.fromEntries(Object.entries(dl).map(([f,z])=>[f,z[0]])):null;const P_=ringsS(PRE[S],Uint16Array.from(c,v=>v+1),.004,10),s={...SHP[S].c},C={...GEO[S].c},U_=u46(S);D.f.forEach((f,i)=>{if(P_[i+1])s[f]=P_[i+1]});SHP[S].c=s;const us=t=>t.replace(/(-?\d*\.?\d+)[ ,]+(-?\d*\.?\d+)/g,(_,a,b)=>{const p=U_(+a,+b);return p[0].toFixed(2)+' '+p[1].toFixed(2)});for(const f in dl){const o=C[f];if(!o)continue;const r=o.slice(),z=dl[f];if(sc){r[14]=us(P_[ix.get(f)+1]||'')||o[14];C[f]=r;continue}r[1]=Math.max(1,Math.round(o[1]+z[0]));r[2]=Math.max(0,Math.round(o[2]+z[1]));r[3]=Math.max(0,Math.round(o[3]+z[2]));r[4]=Math.max(1,Math.round(o[4]+z[1]+z[2]));if(o[13]!=null)r[13]=o[13];r[14]=us(P_[ix.get(f)+1]||'')||o[14];C[f]=r}GEO[S].c=C;ch=1}
+ CEK=k;if(ch){wipe();for(const q of[memo,pmemo])for(const z in q)delete q[z];scope.k={}}if(!k)window.CEP=null}
 draw=(o=>function(){try{ceSync()}catch(e){console.error(e)}return o.apply(this,arguments)})(draw);
 tick=(o=>function(){try{ceSync()}catch(e){console.error(e)}const r=o.apply(this,arguments);try{if(!bgIs())ceWk()}catch(e){console.error(e)}return r})(tick);
 /* ---------- your own nation ---------- */
-nGeo=(o=>async function(){ceSync();return o.apply(this,arguments)})(nGeo);
+nGeo=(o=>async function(){CEG++;try{ceSync();return await o.apply(this,arguments)}finally{CEG--}})(nGeo);
 const ceRdy=()=>!!(NG_&&NX&&NG_.key.split('|').slice(0,3).join('|')==nGk());
 // People and voters who changed counties, for the numbers shown before the map is built
 nPop=(o=>l=>{const d=NX&&NX.cp;return o(l)+(d?sum(l.map(f=>(d[f]||[0])[0])):0)})(nPop);

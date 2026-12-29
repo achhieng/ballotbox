@@ -1,0 +1,43 @@
+// THE BALLOT BOX 2.2.1: where Independents stand, one turnout for everything on the same day, every mayoral race before the vote, and the last two in the list of seats of every map chart
+/* ---------- Independents stand where there is room for one ---------- */
+// Some places have always sent their own people. A small town, a mayor's office and a seat an Independent already holds draw one more often than a safe seat for parliament
+const in47=(k,u,ev)=>{const W=NX.W;if(((W.rcd||{})[k]||{})[u]&&W.rcd[k][u].I!=null)return true;const C=nCh_(k),y=ev?nY(W.w):O1(['in47y',NX.id,k,W.w].join(),()=>nY(nNextW(k)));if(C&&(C.seats||[]).some(s=>s.u==u&&s.p=='I'&&!s.l))return true;if(k=='my'||/^gv/.test(k)){const h=nQ(k=='my'?W.mayor:(W.gv||[])[+k.slice(2)]);if(h&&h.p=='I')return true}
+ const b=/^sl/.test(k)?.2:/^ss/.test(k)?.16:{lo:.24,up:.3,cc:.36,my:.5}[k]??(/^sm/.test(k)?.34:.3),c=C&&C.U[u],n=c?c.n:1,h=NX.id+k+u+'I';return hsh(h+y)<Math.min(.92,b*(.35+1.3*hsh(h))*(n>1?1+Math.min(n,8)*.22:1))};
+/* ---------- one day, one turnout ---------- */
+// Whoever takes one paper takes the other. Races on the same day differ by a point or less, and by the papers left blank or filled in wrongly
+const nf47=E=>E&&E.nf!=null?E.nf:.011;
+function to47(){const W=NX.W;if(!W||!W.el||W.t47===W.eid)return;if(!W.mq&&smOn())smInit();W.t47=W.eid;const D={},hm=W.cty?W.cty.si:-1,nat=k=>k=='pr'||k=='lo'||k=='up',st=k=>/^(gv|sl|ss)\d/.test(k)?+k.slice(2):-1,lc=k=>k=='my'||k=='cc'?hm:/^sm\d/.test(k)?+k.slice(2):-1,cl=v=>+clamp(v,14,97.5).toFixed(1),ro=k=>['pr','lo','up'].indexOf(k),z=(E,s,w)=>(hsh(NX.id+E.id+s)-.5)*w;
+ for(const E of W.el)if(E.to!=null&&!E.sp)(D[E.w]??=[]).push(E);
+ for(const w in D){const L=D[w];if(L.every(E=>E.t7))continue;const own=l=>{const q=l.find(E=>E.t7);return q?q.to:null},N=L.filter(E=>nat(E.k)).sort((a,b)=>ro(a.k)-ro(b.k)),T0=N.length?own(N)??N[0].to:null,put=(E,t)=>{if(!E.t7){E.to=cl(t);E.t7=1}if(E.nf==null)E.nf=+clamp((E.k=='my'||E.k=='pr'||/^gv/.test(E.k)?.009:E.k=='cc'||/^sm/.test(E.k)?.017:.012)+z(E,'nf',.007)+(E.rk=='all'?.016:0)+(NX.lx&&NX.lx.cv?.021:0),.004,.07).toFixed(4)};
+  N.forEach(E=>put(E,E===N[0]?T0:T0+z(E,'t',1)));const S={},off=i=>(hsh(NX.id+'to'+i)-.5)*5;
+  for(const E of L){const i=st(E.k);if(i>=0)(S[i]??=[]).push(E)}for(const i in S){const l=S[i].sort((a,b)=>/^gv/.test(b.k)-/^gv/.test(a.k)),t=own(l)??(T0!=null?T0+off(i)-.4:l[0].to);l.forEach((E,j)=>put(E,j?t+z(E,'t',1):t))}
+  const M={};for(const E of L){const i=lc(E.k);if(i>=0)(M[i]??=[]).push(E)}const at=k=>(L.find(E=>E.k==k)||{}).to,sv=i=>(S[i]||[])[0]&&S[i][0].to,base=own((M[hm]||[]))??(at('my')!=null?at('cc')!=null?(at('my')+at('cc'))/2:at('my')-9:at('cc')!=null?at('cc'):50);
+  for(const i in M){const t=own(M[i])??(sv(i)!=null?sv(i)-1.2:T0!=null?T0+off(i)-1.4:+i==hm?base:base+off(i));M[i].sort((a,b)=>(b.k=='my')-(a.k=='my')).forEach(E=>put(E,E.k=='my'?t:t+z(E,'t',1.1)-.3))}}}
+nElDay=(o=>function(){const r=o.apply(this,arguments);try{to47()}catch(e){console.error(e)}return r})(nElDay);
+draw=(o=>function(){if(V&&V.v=='scn'&&NX&&NX.W&&!V.nn&&NX.W.t47!==NX.W.eid)try{to47()}catch(e){console.error(e)}return o.apply(this,arguments)})(draw);
+/* ---------- the list of seats: first preferences or the last two ---------- */
+// f2 is what a row shows when the list is asked for the two-candidate count
+const ix47=v=>v==null||isNaN(v)?null:{v:v.toFixed(Math.abs(v-50)<.05?2:1)+'%'};
+nSheet=(o=>function(E){const q=o.apply(this,arguments);if(!q||!E)return q;let ok=0;try{ok=m5Two(E.id)||!!E.u&&E.u.some(r=>{const T=r.w&&r.w.length==1&&n41Tc(E,r);return T&&!T.ro})}catch(e){}if(!ok)return q;const L=pfRows(q);
+ if(E.u){const at=new Map(E.u.map(r=>[r.u,r]));for(const z of L){const r=z.u==null?null:at.get(z.u),T=r&&n41Tc(E,r);if(!T||T.v[z.p]==null)continue;const o=Object.keys(T.v).find(k=>k!=z.p);z.f2={...ix47(T.v[z.p]),m:T.v[z.p]-(T.v[o]||0)}}}
+ else if(E.c&&E.st&&L.length==E.st.length){const T=tcE(E).st;L.forEach((z,i)=>{const t=T&&T[i]&&m5Top(T[i]);if(!t)return;const c=E.c.find(c=>c[2]==t.p);z.f2={...ix47(t.v),m:t.m,p:t.p,...(c?{wh:c[1],t:(z.dn||z.t2||'')+', '+last({n:c[1]})}:{})}})}
+ return q})(nSheet);
+svData=(o=>function(y,id){const q=o.apply(this,arguments);if(!q||!G)return q;for(const z of pfRows(q)){if(!z.sk)continue;const F=rk5(y,z.sk);if(!F)continue;const g=G.arch[y].g[z.sk],c=g.find(c=>c[1]==z.wh);if(!c||F.v(c)==null)continue;z.f2={...ix47(F.v(c)),m:F.w===c?F.m:-F.m}}return q})(svData);
+
+/* ---------- people you bring along: the last election, the vote today, and a run that takes effect at once ---------- */
+// In your own nation a seat is a place in a chamber: {k, u}
+const pk47=s=>{if(s==='my')return{k:'my',u:0};const q=(BGK||{})[s];if(s&&s[0]=='g'&&s[1]=='-')return{k:'gv'+G.si,u:0,g:G.si};return q&&q[1]&&q[1].u>=0?{k:q[0],u:q[1].u}:null};
+seatLast=(o=>function(s){if(!bgIs())return o.apply(this,arguments);const q=pk47(s);if(!q)return null;const L=NX.W.el.filter(E=>E.k==q.k&&!E.p1);for(let i=L.length-1;i>=0;i--){const E=L[i];if(E.c&&!E.u){const w=E.c.find(c=>c[0]===E.win)||E.c[0],T=n41Tc(E,null),r=E.c.filter(c=>c!==w).sort((a,b)=>b[3]-a[3])[0],o=T&&Object.keys(T.v).find(k=>k!=w[2]);return{y:E.y,w,m:T&&T.v[w[2]]!=null?T.v[w[2]]-(T.v[o]||0):r?w[3]-r[3]:100,p:w[2],un:!r}}
+  const r=(E.u||[]).find(r=>r.u==q.u);if(!r||!r.w.length)continue;if(E.us&&!E.us.includes(q.u))continue;const w=r.w[0],one=r.w.length==1,T=one?n41Tc(E,r):null,v=r.v||{};if(T&&T.v[w[2]]!=null){const o=Object.keys(T.v).find(k=>k!=w[2]);return{y:E.y,w,m:T.v[w[2]]-(T.v[o]||0),p:w[2],un:!o}}const l=Object.keys(v).sort((a,b)=>v[b]-v[a]),p=one?w[2]:l[0]||w[2],b=l.find(k=>k!=p);return{y:E.y,w:r.w.find(z=>z[2]==p)||w,m:(v[p]||0)-(v[b]||0),p,un:!b}}return null})(seatLast);
+// How the seat would vote today, with the last two counted out where voters rank
+const nw47=s=>{const q=pk47(s);if(!q)return null;const k=q.g!=null?'gv':q.k,u=q.g!=null?q.g:q.u,ps=nPs(),a=cmBase(k,u),v=Object.fromEntries(ps.map((p,j)=>[p,a[j]*100]).filter(z=>z[1]>.6)),c=k=='gv'?NX.gv:nCfg(q.k),C=NX.W.ch[k],n=C&&C.U[u]?C.U[u].n:1;let l=v;if(n==1&&nDr(c)=='irv'&&Object.keys(v).length>2)l=n41Two(v,NX.id+q.k+u,c.rk);const t=Object.keys(l).sort((x_,y)=>l[y]-l[x_]);return t.length?{p:t[0],m:l[t[0]]-(l[t[1]]||0)}:null};
+const now47=s=>{if(!bgIs())return`<b>${pdl(seatNow(s))}</b>`;let z=null;try{z=nw47(s)}catch(e){console.error(e)}return z?`<b class="${z.p}">${esc(nP(z.p).ab)}+${z.m.toFixed(1)}</b>`:'<b>No Poll Yet</b>'};
+const lst47=s=>{const L=seatLast(s);if(L)return`<div><small>${L.y} Election</small>${lastTx(L)}</div>`;if(bgIs())return'<div><small>Last Election</small><b>New Seat</b></div>';const v=pres20(s);return`<div><small>2020 President</small><b class="${v>0?'D':'R'}">${v==null?'No Data':(v>0?'D':'R')+'+'+Math.abs(v).toFixed(1)}</b></div>`};
+// Your word settles a nomination nobody holds. Against a sitting member of the same party the members still choose, and the card says whom
+let RD47=null;
+riseDo=(o=>function(id,s,y,how){if(!bgIs()||how=='no')return o.apply(this,arguments);const p=P(id);if(!p)return{e:'They have moved on.'};if(how=='yes'&&G.pc<4)return{e:'You need 4 political capital to endorse.'};const on=running()[id];if(on!=null){const r=G.races[on];return{id,m:`${p.n} already stands${r?' in '+seatName(r.s):''}.`}}
+ const r=cxBy(s),c0=r&&r.c.find(c=>!c.out&&c.p==p.p),h=c0&&P(c0.id);RD47={yes:how=='yes',inc:!!(c0&&c0.inc)};const x0=G.prot.find(q=>q.id===id);let e;try{e=file(s,y,id)}finally{RD47=null}
+ if(e=='The party members chose someone else'){const x_=G.prot.find(q=>q.id===id);if(x_)x_.loy=clamp(x_.loy+(how=='yes'?5:-2),0,100);return{id,m:`${p.n} asked to stand in ${seatName(s)}. The members kept ${h?h.n+(c0.inc?', who holds the seat':''):'someone else'}.`}}if(e)return{e};
+ const r2=cxBy(s),n=x0?x0.id:id,c=r2&&(r2.c.find(c=>!c.out&&c.id===n)||r2.c.find(c=>!c.out&&(P(c.id)||{}).n==p.n)),x_=x0,q=P(n)||p;if(how=='yes'){G.pc-=4;G.stats.end=(G.stats.end||0)+1;if(c)c.end=(c.end||0)+slWt(s)*9;if(r2)r2.en=r2.end_=n;if(x_)x_.loy=clamp(x_.loy+12,0,100);q.r=clamp((q.r||0)+12,-100,100);return{id:n,m:`${q.n} stands in ${seatName(s)} with your endorsement.`}}if(x_)x_.loy=clamp(x_.loy-3,0,100);if(r2&&r2.en===n)r2.en=null;return{id:n,m:`${q.n} stands in ${seatName(s)}. You stay out of it for now.`}})(riseDo);
+// Who sits there, and whether anybody who sits there stands again
+protRaces=(o=>function(){const l=o.apply(this,arguments);if(!bgIs())return l;for(const z of l){const r=cxBy(z.s),ic=r&&r.c.find(c=>!c.out&&c.inc),h=P(G.seats[z.s]);z.open=!ic;z.i=ic&&P(ic.id)||h||null;const p=P(arguments[0]);if(r&&p){z.riv=r.c.filter(c=>!c.out&&c.p==p.p&&c.id!==p.id).length;if(ic&&ic.p==p.p&&ic.id!==p.id&&!z.same){z.same=true;z.pp*=.4;z.od=100*z.pp*z.gp}}}return l.sort((a,b)=>b.od-a.od)})(protRaces);

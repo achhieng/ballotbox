@@ -10,7 +10,9 @@ const rbWho=(y,s)=>c=>`<button class="lk raw" ${x('whon',c[0],c[1],y,s)}>${esc(c
  rbTop=(l,w,m)=>[w,...l.filter(c=>c!==w)].filter((c,i)=>i<m||c&&c[3]>=5).slice(0,9);
 const rbYr=(y,s,f)=>{const k=Object.keys(G.arch).filter(f);return[k.filter(z=>+z<+y).pop(),k.filter(z=>+z>+y)[0]]};
 // 2026 U.S. Senate Election in Texas
-const elN=s=>{const t=typ(s);return t=='p'?'United States Presidential Election':t=='s'?'U.S. Senate Election in '+SNAME[stOf(s)]:t=='g'?'Governor Election in '+SNAME[stOf(s)]:seatName(s)+' Election'};
+// Mayor of a city becomes a mayoral election
+const mrl=t=>/\b[Mm]ayor$/.test(t=String(t||''))?t+'al':t;
+const elN=s=>{const t=typ(s);return t=='my'||t=='mc'?`${seatName(s).replace(/^Mayor of /,'')} Mayoral Election`:t=='p'?'United States Presidential Election':t=='s'?'U.S. Senate Election in '+SNAME[stOf(s)]:t=='g'?'Governor Election in '+SNAME[stOf(s)]:seatName(s)+' Election'};
 const pp_=(a,b)=>{const d=a-b;return Math.abs(d)<.05?'':` <span class="${d>0?'up':'dn'}">${d>0?'▲':'▼'}${Math.abs(d).toFixed(1)} pp</span>`};
 function boxGen(A_,s,y,l,w){const tv=oTot(A_,s),run=s=='p'&&A_.vps,top=rbTop(l,w,l.length>2&&l.filter(c=>c!==w)[1][3]>=5?3:2),[prv,nx]=rbYr(y,s,z=>G.arch[z].g[s]),pv=prv&&oTot(G.arch[prv],s),tr=tv&&tv[2]?(tv[0]+tv[1])/tv[2]*100:null,car=c=>String(Object.keys(EVS).filter(z=>(A_.sw?A_.sw[z]:A_.sr[z]>50?'D':'R')==c[2]).length);
  return resBox({t:`${y} ${elN(s)}`,y,s,top,win:w,prv,nx,date:edate(elecW(+y)),col:c=>solid(c[2]),facts:tr?[['Registered',nf(tv[2])],['Turnout',`${nf(tv[0]+tv[1])}<br>${tr.toFixed(1)}%${pv&&pv[2]?pp_(tr,(pv[0]+pv[1])/pv[2]*100):''}`]]:[],

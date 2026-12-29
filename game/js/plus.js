@@ -42,7 +42,7 @@ function sdLean(t,i){const s=G.st,X=G.mapx2&&G.mapx2[t],d=SLD[s][sdK[t]][i]||[],
 /* ---------- population and registration ---------- */
 const yrs=()=>2023+G.w/52.18-2019.5;
 function grow(f){const s=fst(f);return Math.exp((clamp((GR[f]||0)/100,-.02,.034)*.8+((G.gsh||{})[s]||0))*yrs())}
-const popC=f=>{const c=cty(fst(f),f);return c?c[1]*grow(f):0};
+const popC=f=>{const c=cty(fst(f),f);return c?c[1]*grow(f)+(window.CEP&&bgIs()&&CEP[f]||0):0};
 const PSC={};function popS(s){const k=G.w>>2;if(!PSC[s]||PSC[s][0]!=k||PSC[s][2]!==G.pols[0].f)PSC[s]=[k,s=='DC'?7e5*Math.exp(.006*yrs()):sum(Object.keys(GEO[s].c).map(popC)),G.pols[0].f];return PSC[s][1]}
 // registered voters, estimated from population and how the place votes
 function regOf(pop,d,s){const ind=clamp(.2+.16*hsh(s+'ind')+(hsh(s+'x')>.5?.03:0),.18,.4),n=pop*.77*(.84+.06*hsh(s+'rg')+((G.law||{}).s&&G.law.s.reg&&s==G.st?.04:0)),q=clamp(50+(d-50)*.94+((G.rg||{})[s]||0),4,96);return{n,D:(1-ind)*q,R:(1-ind)*(100-q),I:ind*100}}

@@ -19,7 +19,7 @@ draw=(o=>function(){if(V&&V.v=='scn'&&NX&&NX.W&&!NX.W.mq&&!V.nn&&smOn())try{smIn
 // People and borders change: a new census counts every county again
 gwMix=(o=>function(){const r=o.apply(this,arguments),W=NX.W;if(W&&W.mq&&NG_)try{for(const k in W.mq){const C=W.mq[k],as=nAsg(k),ids=[];for(let q=0;q<as.length;q++)if(as[q])ids.push(q);C.cmp=gwSum(as,C.U.length,ids)}}catch(e){console.error(e)}return r})(gwMix);
 /* ---------- names ---------- */
-a7Tt=(o=>(E,u)=>{if(!smIs(E.k))return o(E,u);const s=NX.st[smSi(E.k)].n,t=nCfg(E.k).mt;return u!=null&&E.u?`${E.y} ${t} of ${nChE(E.k,E).nm[u]} Election`:`${E.y} ${s} Local Elections`})(a7Tt);
+a7Tt=(o=>(E,u)=>{if(!smIs(E.k))return o(E,u);const s=NX.st[smSi(E.k)].n,t=nCfg(E.k).mt;return u!=null&&E.u?`${E.y} ${nChE(E.k,E).nm[u]} ${mrl(t)} Election`:`${E.y} ${s} Local Elections`})(a7Tt);
 nEn=(o=>E=>smIs(E.k)?a7Tt(E):o(E))(nEn);
 // Nobody has a majority of mayors
 n3St=(o=>function(E){const r=o.apply(this,arguments);if(r&&E&&smIs(E.k))r.sm=1;return r})(n3St);n3Mj=(o=>q=>q&&q.sm?SM9:o(q))(n3Mj);

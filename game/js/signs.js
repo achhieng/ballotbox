@@ -91,7 +91,7 @@ function signSvg(b,ed){const W=b.w||600,H=b.h||340;return`<svg xmlns="http://www
 // The background: a color or a blend, and a piece of art in any two of the design’s colors
 let bgSvg=(b,W,H)=>`<rect width="${W}" height="${H}" fill="${b.pal[0]}"/>${(SART[b.bg]||SART.none)[1](b)}`;
 /* ---------- whose sign is it ---------- */
-const offFor=s=>({cc:'City Council',my:'Mayor',sh:'State House',ss:'State Senate',tr:'State Treasurer',sos:'Secretary of State',ag:'Attorney General',g:'Governor',h:'Congress',s:'Senate',p:'President',vp:'Vice President',np:'President',nl:'the Party List'})[typ(s)];
+const offFor=s=>({cc:'City Council',my:'Mayor',mc:'Mayor',sh:'State House',ss:'State Senate',tr:'State Treasurer',sos:'Secretary of State',ag:'Attorney General',g:'Governor',h:'Congress',s:'Senate',p:'President',vp:'Vice President',np:'President',nl:'the Party List'})[typ(s)];
 const slogans=()=>{const r=myRace(),X=r?offFor(r.s):'Office',S=G.st,T=r&&['cc','my'].includes(typ(r.s))?G.city:r&&typ(r.s)=='p'?'America':SNAME[S];return SLOGAN.map(s=>s.replace(/{L}/g,nm1(me().n)).replace(/{F}/g,me().nick||me().n.split(' ')[0]).replace(/{X}/g,X).replace(/{Y}/g,r?r.y:year()).replace(/{S}/g,T))};
 let lvT=l=>STPL.map((q,i)=>[q,i]).filter(z=>z[0][0]==l).map(z=>z[1]);
 // A lasting design for any politician: same person, same race, same sign
