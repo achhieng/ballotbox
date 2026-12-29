@@ -1,151 +1,127 @@
-# 2.2 Chambers and City Halls
+# 2.2.1 The Old House and the New
 
-![Version 2.2: Chambers and City Halls](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/22-hero.jpg)
+![Version 2.2.1: The Old House and the New](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/221-hero.jpg)
 
-The game has been updated to **Version 2.2**. This update focuses primarily on election night, with a chamber you can look into and music of its own, adding a three-dimensional room where members take their seats, a countdown as the polls close, every mayor in the state on one map, and five songs to choose from, and adding more: a line chart of every chamber since the first election, leaders who can lose their seats on a full screen, a ticker for mixed-member voting, and help for every ally at once.
+The game has been updated to **Version 2.2.1**. This update focuses primarily on what happens after the last seat is called, and on getting the details right, adding a story in three dimensions that shows the previous chamber, the members who lose their seats and the new house, a precinct map for every single race, and a page for every mayor on the ballot, and adding more: government and opposition side by side for every election on record, party leaders for every state and every house, the first election night music, and a long list of repairs.
 
-| **5** | **5** | **6** | **1** |
+| **5** | **10** | **6** | **2** |
 | :---: | :---: | :---: | :---: |
-| places to stand in the chamber, from the gallery to the floor | songs to choose from on election night | kinds of leaders in the key race choices | screen for every map layer, with no scrolling |
+| chapters in the story of a chamber | seconds between first preferences and the last two candidates | songs for election night, the original one first | counts for every ranked race, first preferences and the last two |
 
 ## Highlights
 
 | | |
 | --- | --- |
-| **The Chamber in 3D** | Seen from the upper gallery |
-| **Polls Closing** | A full screen with a countdown |
-| **Election Night Songs** | Five to choose from |
-| **Every Mayor** | One map for the whole state |
-| **Local Elections** | Mayor first, then the council |
-| **Chamber History** | Every house, council and governor |
-| **Leaders’ Contests** | Speakers, leaders, whips and ministers |
-| **Mixed-Member Ticker** | Party vote and seats, side by side |
-| **City Hall and Mansion** | Symbols of their own on the ticker |
-| **Vote and Swing** | The last result as a shadow |
-| **Stories Stay Put** | No more jumping while you read |
-| **Compact Layers** | Everything in one small panel |
+| **The Story of the Chamber** | Previous, going out, coming in, new |
+| **Every Race, by Precinct** | Both counts take turns |
+| **A True Pendulum** | It leans toward the party that gains |
+| **Historic Composition** | Left, right and government |
+| **Mayoral Races** | Every one on the ballot |
+| **Leaders of Every State** | One for each house |
+| **Precincts Reporting** | The first song is back |
+| **Presets That Fill the Ballot** | Every box, when the rules ask for it |
+| **Your County Lines** | On campaigns and projects too |
+| **Tidy Front Page** | Columns that keep their distance |
+| **Protégés at Once** | Told to run, and running |
+| **Independents Where They Belong** | Not in every district |
 
-## Look Down on the Chamber
+## The Story of the Chamber
 
-![Look Down on the Chamber](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/22-hero.jpg)
+![The Story of the Chamber](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/221-hero.jpg)
 
-The Chamber graphic on election television is now a real room in three dimensions, with a figure in every seat. You see it from the middle of the upper gallery, so the whole house is in view as the seats fill. Each room fits what it is: a horseshoe for a parliament, a fan for a State House, a council room at City Hall.
+When the last seat is called, the room tells you what happened. The previous chamber takes its seats. The members who lost turn gray and leave. Their successors drop into the empty places, and the new house sweeps into its order. At the end, columns show what the votes were worth.
 
-- Stand in the gallery, at the chair, on the floor or straight above, or choose the flat chart
-- Drag to look around
-- Figures wear the color of their party, paler when a seat is only leaning and an empty chair when nobody is called
+- Seats, vote share, two-party preferred and swing beside the room, with the faces of members who lost
+- It starts by itself with Auto Camera, and The Story under Graphics, Chamber plays it again
+- For every chamber in the main game and in your own nations, also when its size has changed
 
-## Every Mayor in the State
+## One Race, Up Close
 
-![Every Mayor in the State](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/22-mayr.jpg)
+![One Race, Up Close](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/221-race.jpg)
 
-When your city chooses a mayor, so does the largest city of every other county. The whole list works like a State House: a county map, results on the web and on television, calls, party totals and a page for every race.
+One Race on election television has a map of the district by precinct. Where voters rank the candidates it changes between first preferences and the last two candidates every ten seconds. The swing dial is a proper pendulum now: it leans toward the party that gains, and a mark shows the swing that was needed.
 
-- In the main game and in your own nations, with a list of mayors for each state
-- Election Maps for mayors and governors: precincts, precincts with ward borders, wards, or the borders alone
-- Results are filed as Local Elections, with the mayors first and the city council below or on a page of its own
+- Suburb names on the map, and how many precincts each candidate leads
+- The margin of the last election, on the same count
+- Buttons to stay with one of the two counts
 
-## The Polls Close
+## Government and Opposition, Every Time
 
-![The Polls Close](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/22-close.jpg)
+![Government and Opposition, Every Time](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/221-hist.jpg)
 
-When voting ends in a state or a group of states, a full screen shows them on the map and counts down the last five seconds. Then it says what starts counting there and when the next polls close.
+In a parliament, Chamber History has a second view. Historic Composition draws one bar for every election from left to right, with the seats of both sides at the ends, a line above for each camp, a line below for the government, and the name of its head.
 
-- In every general election and primary of the main game, and in your own nations
-- Switch it off under Full Screens with Polls Closing
+- For both national houses, every state house and the city council
+- Click a year for the full results
+- The line graph fits a chamber that got smaller or larger, and marks when it happened
 
-## Who Held Each Chamber
-
-![Who Held Each Chamber](https://raw.githubusercontent.com/achhieng/ballotbox/main/game/art/notes/22-hist.jpg)
-
-Chamber History in the Almanac draws one line for every party, from election to election. A circle marks an election, a diamond a member who changed party, and a square a seat that changed hands in between. Point at the chart for the seats on any date.
-
-- U.S. House, U.S. Senate, State House, State Senate, city council and governors
-- In your own nations, both national houses and the houses of every state
-- Milestones lists every election and change below the chart, with links to the results
-
-### Added (13)
+### Added (8)
 
 **Election Night**
 
-- Five original songs: National Desk, The Long Campaign, History Tonight, National Desk (Variant) and First Results. Each opens the night with a clock and a fanfare, plays on while the votes come in, answers a big result and ends when the last vote is counted. National Desk plays unless you choose another, with the note button on the night or under Options
-- Leaders’ Contests in the key race choices: Speakers, majority and minority leaders or heads of government and opposition leaders, party leaders, whips, caucus and faction leaders, and ministers, in both games
-- City Hall for council and mayor races on the ticker, and a governor’s mansion for races for governor
-- Mayors have a tab of their own on election night, on the web and on television, with a map of every county
-- A ticker for mixed-member voting: the party vote and the party seats take turns, and each district shows its candidates, who leads and by how much
+- The Story of the Chamber: the previous chamber, members who lose their seats, seats that change hands, the new chamber, and votes against seats
+- A precinct map on One Race, with first preferences and the last two candidates taking turns
+- Precincts Reporting, the original election night music, is song 1. The others are numbered after it, and National Desk still plays unless you choose another
 
-**Campaigns**
+**Elections**
 
-- Add All when you help allies, by chamber or by place, and Automate It All to have your team do it every week
-- The sign designs under Parliament in every campaign, in both games
+- Mayoral Races under Elections, Races, Local, with every mayor on the ballot, a county map, the candidates and a page for each race
 
 **Almanac**
 
-- Chamber History, and a button for it on every chamber and every chamber election
-- Pages for mayors across the state, and a story in the paper about who won the city halls
+- Historic Composition for parliaments in Chamber History
+- Every party has a leader in each state, and in each house where it has members
 
 **Election Maps**
 
-- Mayors and governors in the map tool, with precincts, wards, ward borders over precincts, or borders alone
-- Precincts With District Borders and District Borders Only for every chamber
-- Votes Shown switches between first preferences and the last two candidates where voters rank them
-- Ward Borders on the maps you can move and zoom
+- In the List of Seats chooses between First Preferences and Two-Candidate where voters rank the candidates
 
-### Changed (8)
+**Protégés**
+
+- Cards and the seat picker show the last election by year, party and margin, and the margin today
+
+### Changed (9)
 
 **Election Night**
 
-- Vote and Swing shows the last result as a shadow bar behind the new one
-- Full-frame calls name the chamber the way you named it, such as Massachusetts State House
-- Long party names on the ticker get smaller or use their letters when the room is short, and are never cut off
+- The Chamber graphic has no flat view any more. A computer that cannot draw the room still gets a chart
+- The swing dial leans toward the party that gains, in the color of that party, with a mark for the swing needed to win
+- Votes stand below the percentages on the last two candidates of a result card
+
+**Elections**
+
+- Races for mayor are called mayoral: 2031 Boston Mayoral Election
+- Independents stand where they have a chance or a cause, and no longer in every district
+- A mayor and a council elected on the same day have the same turnout
+
+**Parliaments**
+
+- Only members of the lower house can be prime minister, premier or leader of the opposition. A leader who wants a seat in the upper house resigns first
+- A party has one leader in each house, and never the same person in both. Leaders of a state party are kept apart from national leaders
+
+**Protégés**
+
+- Someone you tell to run enters the race at once, and the screen shows it
+
+### Fixed (6)
 
 **Maps**
 
-- The Layers panel fits on one screen: one row for the background, two small buttons for the lines and names of each layer, and lists for the colors and the results
+- The campaign map and Major Projects follow the county lines you have changed
+- Every district has its border on election maps, also along the water, as in Manhattan
 
-**Campaign Sounds**
+**Ballots**
 
-- Crowds and talking are gone. A chime tells you that support went up, and a knock tells you that you are at the doors
-
-**Local Elections**
-
-- Results for mayor and council are filed together under names such as 2023 Boston Local Elections, and you can also open the council on its own
-
-**Primaries**
-
-- Tables and stories about primaries say Incumbent Candidate for a member who is running again
-
-**Titles**
-
-- Mayor of Boston and other titles have their capitals in results articles
-
-### Fixed (8)
-
-**Maps**
-
-- District lines and state borders line up exactly on full-frame maps in every state, North Carolina and Nevada included
-
-**Phones**
-
-- The map buttons on election night stand above the map and no longer cover it
-
-**Type**
-
-- The swing dial on the web results, race pages, polls and campaign pages use the type of the rest of the game, not the type of election television
+- Marks sit in the middle of the oval or box on every paper
+- Presets and My Picks number every box when the rules ask voters to number all of them
 
 **News**
 
-- Stories about a city council name its wards as wards
-- Articles and the front page stay where you scrolled when you point at a story or a map, and when a new week begins
-
-**Campaign Signs**
-
-- Parliament designs are shown again for every office, also when you are not running for a seat
+- Stories in the right column of The Elected Times no longer touch the edge
 
 **Almanac**
 
-- Pages for elections before your career began show the right number of seats after the vote
-- The page of a former politician opens in your own nation
+- Chamber History fits its scale to the size the chamber had at each election
 
 Careers from 1.0 and later keep working.
 

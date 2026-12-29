@@ -4,7 +4,7 @@
 
 ## [▶ Play now in your browser](https://achhieng.github.io/ballotbox/)
 
-**Version 2.1.** A turn-based game of American politics. Start on a city council, or anywhere else, and work toward the White House.
+**Version 2.2.** A turn-based game of American politics. Start on a city council, or anywhere else, and work toward the White House.
 
 - Real states, counties, precincts, districts and election rules, starting in 2023, with fictional politicians
 - 2024 and 2026 end the way they really did, then every county keeps moving with policy, government and the mood of the country
@@ -48,6 +48,8 @@
 - Empty seats, special elections, leadership races you can lobby, running mates and conventions, in the main game and in your own nations
 - Swing beside every vote share, a wall of every seat in a chamber, full-frame graphics you can choose from, key race alerts and exit polls, in the main game and in your own nations
 - Primaries on television in nations of your own, a swing dial that starts even, a camera that flies to each seat after a call, and election charts down to the precinct
+- Chambers in three dimensions on election night, with a story at the end: the previous chamber, the members who lose, and the new house taking its seats
+- Every mayor in the state on one map, local elections filed together, and a chart of who held each chamber since the first election
 - Parliaments with a prime minister in one house and a Senate leader in the other, elected Speakers, whips, votes of confidence and leadership contests after a defeat
 - Voters who judge a government by its record and its years in power, and split their tickets for governors, mayors and state chambers
 - An almanac with a page for every person, party, law, election, district and ward
@@ -260,14 +262,22 @@ The game is plain JavaScript with no build step. `game/index.html` loads the scr
 | `ally46` | Add All and automatic help for allies |
 | `lead46` | Leaders’ contests in the key race choices |
 | `hist46` | Chamber History: who held each chamber, election by election |
-| `mus46` | The music of election night: five songs and the list to choose from |
+| `mus46` | The music of election night: six songs and the list to choose from |
 | `mayr46` | Your own nation: every mayor in a state as one list, with maps, calls and pages |
 | `omap46` | Election Maps for mayors and governors, and ward or district borders over precincts |
 | `mayb46` | Main game: every mayor in the state, on the night, in the archive and under Races |
 | `loc46` | Local Elections: mayor and council on one page, and the story in the paper |
 | `how46` | Guide pages for round 46 |
+| `cty47` | County lines you have changed, on the campaign map and in Major Projects |
+| `rnd47` | Where independents stand, one turnout for elections on the same day, and protégés who run at once |
+| `myr47` | Mayoral Races: every mayor on the ballot, with a map and a page for each race |
+| `one47` | One Race by precinct, with first preferences and the last two candidates taking turns |
+| `chh47` | Historic Composition: government and opposition for every election of a parliament |
+| `ldr47` | Leaders of parties in each house and each state, and who may lead a government |
+| `cst47` | The story of the chamber: previous, going out, coming in, new, and votes against seats |
+| `how47` | Guide pages for round 47 |
 | `lib/three.min.js` | three.js r128 (MIT license beside it), which draws the chamber |
-| `snd/` | Five election night songs, two files each: the beginning, then the rest. They were written for this game and are played on the public domain instruments of the VSCO 2 Community Edition (CC0) |
+| `snd/` | Five of the six election night songs, two files each: the beginning, then the rest. The first song is made by the game itself. These five were written for this game and are played on the public domain instruments of the VSCO 2 Community Edition (CC0) |
 | `log18` | What each update brought |
 | `nightmap` | Web results menu, district zoom and locator map. Loads last and starts the game |
 | `moves` | Compare Elections, Voter Shifts and the Shift Editor |
